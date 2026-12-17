@@ -53,16 +53,25 @@ export function draw(canvas:HTMLCanvasElement,cut:Cut,time:number,running=false)
  if(s.fade){c.globalAlpha=1-Math.min(1,t*5,(s.seconds-t)*5);c.fillStyle='#000';c.fillRect(0,0,w,h);c.globalAlpha=1}
 }
 export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:number,exporting:boolean,tick:(t:number)=>void,finish:(blob?:Blob)=>void,fail:()=>void){
- const end=lengthOf(cut),dest=ctx.createMediaStreamDestination(),master=ctx.createDynamicsCompressor(),sources:AudioBufferSourceNode[]=[]
- master.threshold.value=-6;master.ratio.value=14;master.connect(dest);if(!exporting)master.connect(ctx.destination)
+ const end=lengthOf(cut)
+ const mimeType=exporting&&typeof MediaRecorder!=='undefined'&&typeof canvas.captureStream==='function' ? ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):undefined
+ if(exporting&&!mimeType){
+  const controller=new AbortController(),signal=controller.signal
+  import('./portable').then(m=>m.portable(canvas,cut,tick,signal)).then(blob=>{if(!signal.aborted)finish(blob)}).catch(()=>{if(!signal.aborted)fail()})
+  return ()=>controller.abort()
+ }
+ const dest=exporting?ctx.createMediaStreamDestination():null,master=ctx.createDynamicsCompressor(),sources:AudioBufferSourceNode[]=[]
+ master.threshold.value=-6;master.ratio.value=14;master.connect(dest??ctx.destination)
  let recorder:MediaRecorder|undefined,stream:MediaStream|undefined,frame=0,cancelled=false,ended=false
  const parts:Blob[]=[]
  function stop(abort=true){cancelled=abort;ended=true;cancelAnimationFrame(frame);sources.forEach(s=>s.stop());master.disconnect();cut.media.forEach(a=>a.video?.pause());if(recorder&&recorder.state!=='inactive')recorder.stop();else if(!abort)finish();stream?.getTracks().forEach(t=>t.stop())}
  draw(canvas,cut,from)
- if(exporting){
- const mimeType=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));if(!mimeType)throw Error()
+ if(exporting&&mimeType&&dest){
  stream=canvas.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0]);recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:4200000});
- recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{if(!cancelled){if(parts.length)finish(new Blob(parts,{type:mimeType.split(';')[0]}));else fail()}};recorder.onerror=()=>{stop();fail()};recorder.start(500)
+ recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{if(!cancelled){if(!parts.length){fail();return}
+ const blob=new Blob(parts,{type:mimeType.split(';')[0]})
+ if(blob.type==='video/webm')void import('@fix-webm-duration/fix').then(m=>m.fixWebmDuration(blob,end*1000,{logger:false})).catch(()=>blob).then(movie=>{if(!cancelled)finish(movie)})
+ else finish(blob)}};recorder.onerror=()=>{stop();fail()};recorder.start(500)
  }
  const base=ctx.currentTime
  function add(name:string,start:number,span:number,level:number,loop=false,offset=0){

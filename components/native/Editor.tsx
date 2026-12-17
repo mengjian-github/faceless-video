@@ -1,7 +1,6 @@
 "use client"
 import {useEffect,useRef,useState} from 'react'
 import {PrimaryAction} from '../Layout'
-import {SiteEvents} from '../SiteEvents'
 import {type Cut,type Scene,type Media,draw,load,locate,lengthOf,runFilm} from './film'
 const blank:Cut={scenes:[],media:[],music:'',narration:'',bed:.25,speech:1,brand:'',ink:'#ffffff',ground:'#073d47'}
 const key='faceless-cut'
@@ -27,7 +26,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  function run(exporting=false){if(!canvas.current)return;stop();warn('');if(exporting)save(null);const ctx=audio();void ctx.resume();state(exporting?'working':'playing');const fail=()=>{state('error');warn(u.errorExportFailed)}
  try{cancel.current=runFilm(canvas.current,cut,ctx,exporting||time>=total?0:time,exporting,seek,(blob?:Blob)=>{state(blob?'result':'idle');if(blob)save({url:URL.createObjectURL(blob),ext:blob.type.includes('mp4')?'mp4':'webm'});seek(0)},fail)}catch{fail()}}
  const options=(visual=false)=>media.filter(m=>visual?(m.video||m.image):m.audio).map(m=><option key={m.url} value={m.name}>{m.name}</option>)
- return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}><SiteEvents/>
+ return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
  <div className={ready?'desk editing':'desk'}>
  <fieldset className="script" disabled={busy}>
  <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" className="quiet" onClick={()=>{setScript(u.sampleScript);warn('')}}>{u.trySample}</button>}</div>

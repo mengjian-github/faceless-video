@@ -16,12 +16,14 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@fix-webm-duration/fix": "^1.0.1",
     "@opennextjs/cloudflare": "1.20.16",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "webm-muxer": "^5.1.4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261006.1",

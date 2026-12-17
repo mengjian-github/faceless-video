@@ -19,127 +19,127 @@
     {
       "id": "editor",
       "title": "Start with a script",
-      "body": "The editor is free to use, with no sign-up or watermark.",
+      "body": "A faceless video can tell a story through captions, sound and close-ups of what you’re explaining. Paste your script to see it in motion before you record a voice or choose a single shot.",
       "items": [
         {
           "title": "From text to scenes",
-          "body": "Here, generator means the editor splits the words you provide into timed, editable scenes. It does not write the script, invent footage or record a voice for you."
+          "body": "Leave a blank line wherever the picture should change. Each paragraph becomes a scene with its own caption. Without footage, the words appear over a moving pattern of rings."
         },
         {
           "title": "Use what you have",
-          "body": "Bring local images, clips, narration and music together in one import. Assign them to scenes, or use the bundled original motion graphics when you need a simple visual without looking for footage."
+          "body": "Choose several photos, clips and audio files together. The editor assigns the pictures in order and repeats them if the script has more scenes. You can change the picture for any line."
         },
         {
-          "title": "Work after loading",
-          "body": "After the editor and its assets load, the work happens in your browser, even without a connection. See the [privacy policy](/privacy/) for what stays on the device."
+          "title": "Keep the originals",
+          "body": "The work happens in your browser. Autosave keeps the script and scene settings here when local storage is available, but not the media itself. Reopen the original files with the same names after a reload."
         }
       ]
     },
     {
       "id": "workflow",
       "title": "Build the first cut",
-      "body": "Try a short explainer about what happens when ice melts. Give each scene one job so you can spot a weak shot without recutting the whole sequence.",
+      "body": "Try a short demonstration. For a coffee recipe, show the grind, the pour and the finished cup. Give each shot one action the viewer can follow with the sound off.",
       "steps": [
         {
           "title": "Break the script at changes in meaning",
-          "body": "Open with a close-up of an ice cube and the line ‘Where does the ice go?’ Give the explanation its own scene and save the puddle for the payoff. A paragraph that sets up a question and answers it usually needs more than one visual beat."
+          "body": "Split the three paragraphs into scenes. The first timing estimate allows about three words a second, with a minimum of three seconds. Change the seconds beside each scene if the action needs more time."
         },
         {
           "title": "Match each shot to its line",
-          "body": "Put the clip of the puddle under the answer rather than the opening question. If the reveal comes too soon, reorder scenes by dragging or using the keyboard. Adjust the duration of the explanation so the viewer has time to notice the change in the ice."
+          "body": "Open a scene to change its caption or picture. Set the clip offset to skip the wait before the water starts flowing. Scrub through the shot to check where it ends."
         },
         {
           "title": "Time captions to the voice",
-          "body": "Use the script as the starting point for caption timing, then compare it with the recorded narration. If you pause before ‘liquid water,’ move those words to match when you say them. Break a long line at a natural phrase boundary so it is easier to read at a glance."
+          "body": "Delay the caption if the speaker pauses first. Keep its start earlier than the end of the scene. Longer captions appear in groups of up to three lines, so watch the last group for reading time."
         },
         {
           "title": "Choose where to cut",
-          "body": "A plain cut works when the next shot answers the previous one. Try a simple transition when you want to signal elapsed time, such as the gap between the ice cube and the puddle. Keep the caption readable across the change."
+          "body": "Use the arrows to move the finished cup to the front. Preview the new order before adding a fade. Edit individual scenes to keep your timing; splitting the original script again rebuilds the scene list."
         }
       ]
     },
     {
       "id": "sound",
       "title": "Make the voice clear",
-      "body": "Set the audio mix around the narration. The background track should be quiet enough that you can understand the softest words without turning up the whole video.",
+      "body": "Use a recording of your own. The editor doesn’t read the script aloud. You can use one take across the whole video or attach separate takes to individual scenes.",
       "steps": [
         {
           "title": "Listen to the voice first",
-          "body": "Use the preview to hear the narration without the music. Check the start and end of each sentence for clipped words or a long silence left over from the recording. For the ice example, leave a short pause after the question so the visual has time to register."
+          "body": "Open More options. The first audio file starts as music, so set music to none before assigning that file as narration. A full take plays from the beginning of the video. A scene recording starts at that cut and stops when the scene ends."
         },
         {
           "title": "Bring in the background",
-          "body": "Add music and listen through the explanation at a comfortable level. If the beat covers the end of a sentence, lower the music rather than making the whole video louder. Listen on the phone speaker you expect to use for the final check; a mix can sound clearer on headphones than it does there."
+          "body": "Select a music track and try the default 25% level under the voice. Music loops across the cut. Listen at the repeat point and during a quiet word. Lower the music if it masks the voice, especially when a video clip already has sound."
         }
       ]
     },
     {
       "id": "shorts",
       "title": "Cut for YouTube Shorts",
-      "body": "For a vertical video explainer, use a 9:16 aspect ratio. If the same project is for a horizontal player, 16:9 gives you room to show a subject beside a label instead of stacking them.",
+      "body": "Start in the default 9:16 frame. A wide shot fills the vertical picture by cropping its sides, so check that the detail you’re talking about still appears on screen.",
       "steps": [
         {
           "title": "Lead with the evidence",
-          "body": "For a short on cleaning a foggy mirror, begin with the mirror and a clearly visible wipe rather than a channel title. Then show the steps in the order the viewer should try them. Keep the framing close enough that the change is visible when the video is small."
+          "body": "For a repair video, open on the loose part moving under a fingertip. If the action falls outside the crop, choose a tighter shot with the part near the centre."
         },
         {
           "title": "Check the text placement",
-          "body": "Put captions and any important labels inside the safe zone, the part of the frame you keep clear of the edges. Leave extra space near the bottom and right for player overlays. Watch the cut with sound off and check that the wipe and its explanation still make sense together."
+          "body": "Captions sit lower on photos and clips than they do on a generated background. Pause on the busiest frame. Choose contrasting text and background colours, then check the caption against the channel controls in a posting preview."
         }
       ]
     },
     {
       "id": "tiktok",
       "title": "Cut for TikTok",
-      "body": "For a hands-only demonstration, build the cut around an action someone can recognize before hearing the explanation.",
+      "body": "For a before-and-after sequence, use the same angle twice. Keep the object in roughly the same place so the change is easy to spot on a small screen.",
       "steps": [
         {
           "title": "Show what changes",
-          "body": "In a desk cable tidy-up, start with the tangled cables and end with the finished routing from the same angle. Between those shots, show the one move that makes the difference. If the hand covers the clip at the key moment, use a clearer take instead of adding a longer caption."
+          "body": "Try a direct cut between the two shots. Jump to the second scene and drag the playhead back a little. If you notice the camera moving before you notice the change, try another picture."
         },
         {
           "title": "Leave room for the ending",
-          "body": "Hold the finished shot long enough to compare it with the opening. Trim the lead-in where nothing changes before shortening that final hold. If you need a label, put it beside the cable rather than over the connection the viewer is trying to see."
+          "body": "Play the last line at normal speed. Give the viewer time to see the finished result after reading the caption. For a looping post, compare the final frame with the opening shot before downloading."
         }
       ]
     },
     {
       "id": "limits",
       "title": "Check the downloaded file",
-      "body": "A browser can support a recording format and still run out of resources while encoding, as [MDN’s browser recording documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains. The editor labels the actual download as MP4 or WebM.",
+      "body": "Choose Export video and keep the tab in front. Recording takes about as long as the cut plays. Wait for the download link before closing the page.",
       "steps": [
         {
           "title": "Choose a size your device can handle",
-          "body": "On a phone, start with the lower-resolution export if memory is tight. Follow the export progress and cancel if you need to stop. If your browser cannot write a supported video with sound, keep the draft and try from a browser with compatible export support. There is no server fallback."
+          "body": "Start with 720p. In More options, choose 1080p for greater detail. The short side sets the size: a 720p vertical video is 720 × 1280, a square is 720 × 720 and a 16:9 landscape cut is 1280 × 720. Try a shorter cut at 720p if the browser runs out of memory."
         },
         {
           "title": "Play it outside the editor",
-          "body": "Open the download in a separate player. Check the frame dimensions and duration, then play through a scene change and listen to a section with both voice and music. This catches blank frames or missing sound that a good-looking in-editor playback cannot rule out."
+          "body": "The browser records MP4 or WebM depending on support. The download link names the format. Open the saved file in a compatible player and listen through the final cut. Check that the destination accepts the format before making a longer version."
         }
       ]
     },
     {
       "id": "finish",
       "title": "Start your first cut",
-      "body": "[Turn script into scenes](/#editor)"
+      "body": "Write one line for the opening shot and another for the reveal. Separate them with a blank line to see how the cut feels."
     }
   ],
   "faq": [
     {
       "question": "Will this publish to my channel?",
-      "answer": "No. You download the finished file and decide where to publish it. The editor does not connect to your social accounts."
+      "answer": "No. Download your video, then upload it yourself using your channel’s publishing tools. The editor doesn’t need access to your channel."
     },
     {
       "question": "Can I use any clip or song I find online?",
-      "answer": "Use material you made or have permission to use in the finished video. Downloading a clip or finding a song in another creator’s post does not give you that permission. See the [terms of use](/terms/) before sharing material you did not make."
+      "answer": "Use material you made or have permission to publish. Check the licence covers your intended use, including commercial posts, and keep any required credit with the video."
     },
     {
       "question": "When would I need a paid plan?",
-      "answer": "Creator and Studio are for repeat production: use reusable style presets and save batches of tailored versions from one edit. Ordinary downloads stay free. See [pricing](/pricing/) for the plan allowances and the separate checkout."
+      "answer": "You don’t need one to edit, preview or download a video here. The [plans page](/pricing/) lists the proposed batch and style allowances separately."
     },
     {
       "question": "What should I include in an export bug report?",
-      "answer": "Use the [contact form](/contact/) to send your browser, device, selected output size, and what happened in a separate player. If it only happens at a certain point, give the timestamp. You do not need to send private footage or the full script."
+      "answer": "Send the device, browser version, frame shape, resolution and cut length through the [contact form](/contact/). Note the last percentage you saw and whether a shorter scene exported. Leave private scripts and footage out of the message."
     }
   ],
   "schema": {
