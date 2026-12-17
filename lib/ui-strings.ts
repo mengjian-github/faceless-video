@@ -119,7 +119,7 @@ const primary = {
   checkoutCreator: "Start Creator",
   checkoutStudio: "Start Studio",
   freeCta: "Open the editor",
-  recommended: "Recommended",
+  recommended: "Recommended", selectTier:"Choose", existingBuyer:"Already subscribed?", manageBuyer:"Manage or cancel subscription", pricingPortal: "Manage or cancel subscription", pricingChecked: "Last checked", pricingYear: "Yearly", pricingMonth: "Monthly",
   currentPlan: "Current plan",
   manageBilling: "Manage billing",
   // contact

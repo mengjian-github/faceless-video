@@ -54,8 +54,9 @@ export function draw(canvas:HTMLCanvasElement,cut:Cut,time:number,running=false)
 }
 export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:number,exporting:boolean,tick:(t:number)=>void,finish:(blob?:Blob)=>void,fail:()=>void){
  const end=lengthOf(cut)
- const mimeType=exporting&&typeof MediaRecorder!=='undefined'&&typeof canvas.captureStream==='function' ? ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):undefined
- if(exporting&&!mimeType){
+ const offline=exporting&&typeof VideoEncoder!=='undefined'
+ const mimeType=exporting&&!offline&&typeof MediaRecorder!=='undefined'&&typeof canvas.captureStream==='function' ? ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):undefined
+ if(exporting&&(offline||!mimeType)){
   const controller=new AbortController(),signal=controller.signal
   import('./portable').then(m=>m.portable(canvas,cut,tick,signal)).then(blob=>{if(!signal.aborted)finish(blob)}).catch(()=>{if(!signal.aborted)fail()})
   return ()=>controller.abort()

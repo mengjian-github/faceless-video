@@ -82,5 +82,11 @@ export async function payment(request,env,url) {
     params[prefix+'[shipsite_tier_id]']=plan;
   }
   if(tier.coupon && !row.paid && !(await stripe(`subscriptions?customer=${customer}&status=all&limit=1`)).data.length) params['discounts[0][coupon]']=tier.coupon;
-  return redirect((await stripe('checkout/sessions',params)).url);
+  const session = await stripe('checkout/sessions',params);
+  if (!session.url) return redirect('/pricing/');
+  const tags = { tier: plan, moment: 'page', offer: plan };
+  await db.prepare('INSERT INTO shipsite_events(id,name,path,props,created_at) VALUES(?,?,?,?,?)')
+    .bind(crypto.randomUUID(),'checkout_started','/pricing/',JSON.stringify(tags),new Date().toISOString())
+    .run().catch(() => console.warn('Checkout analytics unavailable'));
+  return redirect(session.url);
 }

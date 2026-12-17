@@ -6,12 +6,12 @@
   "ctas": [
     {
       "label": "Start free in the editor",
-      "href": "/",
+      "href": "/#film",
       "primary": false
     },
     {
       "label": "Choose Creator",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=creator",
       "primary": true,
       "action": "checkout",
       "product": "creator",
@@ -19,15 +19,15 @@
     },
     {
       "label": "Choose Creator yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=creator-year",
       "primary": false,
       "action": "checkout",
-      "product": "creator_yearly",
+      "product": "creator-year",
       "provider": "stripe"
     },
     {
       "label": "Choose Studio",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
       "product": "studio",
@@ -35,10 +35,10 @@
     },
     {
       "label": "Choose Studio yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio-year",
       "primary": false,
       "action": "checkout",
-      "product": "studio_yearly",
+      "product": "studio-year",
       "provider": "stripe"
     }
   ],
@@ -54,11 +54,19 @@
         },
         {
           "title": "Creator — for one channel, posted weekly",
-          "body": "Cloud AI drafts videos for you to finish by hand. $7 for your first month for new customers, then $9/month. 30 uses a month · 2 versions per batch · 3 style presets. Yearly: $7.50/mo, save 17%, billed $90 yearly."
+          "body": "$7 for your first month for new customers, then $9/month. Cloud AI drafts videos for you to finish by hand. 30 uses a month · 2 versions per batch · 3 style presets."
+        },
+        {
+          "title": "Creator — for one channel, posted weekly",
+          "body": "$7.50/mo, save 17%, billed $90 yearly. Cloud AI drafts videos for you to finish by hand. 30 uses a month · 2 versions per batch · 3 style presets."
         },
         {
           "title": "Studio — for several channels or client work",
-          "body": "Draft a week of posts in one sitting. $18/month. 90 uses a month · 4 versions per batch · 12 style presets. Yearly: $15/mo, save 17%, billed $180 yearly."
+          "body": "$18/month. Draft a week of posts in one sitting. 90 uses a month · 4 versions per batch · 12 style presets."
+        },
+        {
+          "title": "Studio — for several channels or client work",
+          "body": "$15/mo, save 17%, billed $180 yearly. Draft a week of posts in one sitting. 90 uses a month · 4 versions per batch · 12 style presets."
         }
       ]
     },
@@ -69,6 +77,7 @@
       "table": {
         "caption": "Cloud AI allowances by plan",
         "columns": [
+          "Allowance",
           "Free",
           "Creator",
           "Studio"
@@ -78,21 +87,24 @@
             "cells": [
               "Cloud AI uses per month",
               "—",
-              "30"
+              "30",
+              "90"
             ]
           },
           {
             "cells": [
               "Versions per batch",
               "—",
-              "2"
+              "2",
+              "4"
             ]
           },
           {
             "cells": [
               "Style presets",
               "—",
-              "3"
+              "3",
+              "12"
             ]
           }
         ],

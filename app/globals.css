@@ -93,3 +93,7 @@ body .ss-primary:active{background:#041f1b;transform:translateY(2px)}
 body .ss-primary[aria-disabled=true]{background:#50746e;color:white;opacity:1}
 .short-answer{padding-block:var(--space-l);background:var(--surface)}
 .short-answer p{max-width:76ch;justify-self:center;text-wrap:pretty}
+/* Align full-width section containers. Keep the editor's inner field inset. */
+main>.ss-section.ss-lines:first-child>.ss-container,main .ss-section.ss-lines:has(.ss-primary[href="#film"])>.ss-container{inline-size:100%;max-inline-size:none;margin-inline:0;justify-self:stretch}
+.short-answer p{grid-column:feature;margin-inline:auto;text-align:center;text-wrap:balance}
+footer.ss-footer .ss-footer-columns{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:var(--space-l)}
