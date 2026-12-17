@@ -193,24 +193,68 @@ export async function handlePaymentRelay(request, env) {
 }
 
 export async function handlePortal(request, env) {
-  const account = await readAccount(request, env);
-  if (!account) return json({ error: "unauthorized" }, 401);
-  const record = await env.DB.prepare("SELECT customer FROM billing_accounts WHERE account=?1").bind(account.account).first();
+  const me = await handleAuth(request, env, "/api/auth/me");
+  if (me.status >= 500) return json({ error: "portal_unavailable" }, 503);
+  const email = me.ok && (await me.json()).user?.email;
+  if (!email) return json({ error: "unauthorized" }, 401);
+  const record = await env.DB.prepare("SELECT customer FROM billing_accounts WHERE account=?1").bind(email).first();
   if (!record?.customer) return json({ error: "no_subscription" }, 404);
   const url = new URL(request.url);
   const session = await stripeRequest(env, "POST", "billing_portal/sessions", { customer: record.customer, return_url: `${url.origin}/pricing/` });
   return json({ url: session.url });
 }
 
+async function portalResponse(request, env) {
+  const navigation = request.method === "GET" && (
+    request.headers.get("Sec-Fetch-Mode") === "navigate" ||
+    /(?:^|,)\s*text\/html\s*(?:;|,|$)/i.test(request.headers.get("Accept") || "")
+  );
+  const headers = { "Cache-Control": "private, no-store", Vary: "Accept, Sec-Fetch-Mode, Cookie" };
+  const redirect = (status, Location) => new Response(null, { status, headers: { ...headers, Location } });
+  const help = (title, detail) => new Response(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} | Faceless Video</title>
+<style>body{font:1.1rem/1.6 system-ui;color:#20212b;background:#fafafa}main{max-width:34em;margin:10vh auto;padding:1.5em}h1{line-height:1.2}a{color:#4231a6}</style></head>
+<body><main><h1>${title}</h1><p>${detail}</p>
+<p>Need help managing or canceling your subscription? <a href="/contact/">Contact support</a> with the email address on your Stripe receipt and the purchase date. Don’t send card details.</p>
+<a href="/pricing/">Back to pricing</a></main></body></html>`,
+    { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
+
+  try {
+    const result = await handlePortal(request, env);
+    if (result.ok) {
+      const target = new URL((await result.json()).url);
+      if (target.protocol === "https:" && target.host === "billing.stripe.com" && !target.username && !target.password) {
+        return redirect(303, target.href);
+      }
+    } else if (!navigation) {
+      return new Response(result.body, { status: result.status, headers: { ...headers, "Content-Type": "application/json" } });
+    } else if (result.status === 401) {
+      // A canceled Google login returns here. Don't start another OAuth round trip.
+      if (new URL(request.url).searchParams.has("auth_error")) {
+        return help("Sign-in didn’t finish", "Return to pricing and choose Manage or cancel subscription to try again with the account you used at checkout.");
+      }
+      const config = await handleAuth(request, env, "/api/auth/config");
+      if (config.ok && (await config.json()).sign_in_ready) {
+        return redirect(302, "/api/auth/google/start?returnTo=%2Fapi%2Fpay%2Fportal");
+      }
+      return help("Find your purchase", "Sign-in is temporarily unavailable. Check your inbox for your Stripe receipt to confirm which email you used at checkout.");
+    } else if (result.status === 404) {
+      return help("No subscription found for this account", "Check your receipt. If you used a different email at checkout, sign out on the pricing page and sign in with that account.");
+    }
+  } catch {
+    // Never forward storage errors or provider messages to the visitor.
+  }
+  return navigation
+    ? help("We couldn’t open billing", "Please try again from the pricing page in a few minutes.")
+    : Response.json({ error: "portal_unavailable" }, { status: 503, headers });
+}
+
 export async function payment(request, env, url = new URL(request.url)) {
   if (url.pathname === "/api/pay/relay") return handlePaymentRelay(request, env);
   if (url.pathname === "/api/pay/webhook") return handlePaymentWebhook(request, env);
   if (url.pathname === "/api/pay/return") return handlePaymentReturn(request, env);
-  if (url.pathname === "/api/pay/portal") {
-    const result = await handlePortal(request, env);
-    if (result.status === 200) { const data = await result.json(); return new Response(null, { status: 303, headers: { Location: data.url, "Cache-Control": "no-store" } }); }
-    return result;
-  }
+  if (url.pathname === "/api/pay/portal") return portalResponse(request, env);
   if (url.pathname === "/api/pay/checkout") return handlePaymentRequest(request, env);
   if (url.pathname === "/api/pay/status") {
     const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
