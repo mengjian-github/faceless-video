@@ -1,4 +1,9 @@
 {
+  "path": "/",
+  "index": true,
+  "role": "home",
+  "canonical": "https://facelessvideo.org/",
+  "primary_keyword": "faceless video",
   "title": "Faceless Video — Free Script-to-Video Maker",
   "description": "Turn a script into a captioned faceless video in your browser. Free, no sign-up, no watermark. Add local shots and music, preview, and download MP4 or WebM.",
   "h1": "Faceless Video Maker",
@@ -7,126 +12,174 @@
     {
       "label": "Make a video",
       "href": "/#editor",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
       "label": "See how it works",
       "href": "/#workflow",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "what-is-a-faceless-video",
       "title": "What is a faceless video?",
-      "body": "A faceless video tells a story without putting a presenter on camera. A wide shot can show what changed, a close-up can show how, and a short caption can tell viewers what to try themselves. For a desk tutorial, your hands and the cables are enough."
+      "body": "A faceless video explains or demonstrates something without putting the creator’s face on screen. Viewers watch the subject itself while your hands, a screen recording, captions, or a recorded voice carry the explanation.",
+      "items": [
+        {
+          "title": "Hands-only demonstrations",
+          "body": "Film your hands repairing a cable, plating a dish, or assembling a part. Open on the finished result, then show the steps that get there."
+        },
+        {
+          "title": "Narrated explainers",
+          "body": "Record your own voice over photos, charts, or original motion graphics when the idea is easier to hear than to film in a single shot."
+        },
+        {
+          "title": "Screen walkthroughs",
+          "body": "Record a software task or a document as you talk through it, cropping tightly so small text stays readable on a phone."
+        },
+        {
+          "title": "Text-led stories",
+          "body": "Pair short written beats with licensed clips and background music for viewers watching quietly, holding each line long enough to read comfortably."
+        }
+      ]
     },
     {
       "id": "editor",
-      "title": "From script to scenes",
-      "body": "Leave a blank line between paragraphs and choose Split into scenes. Each paragraph becomes a caption with its own time on screen. A single line break keeps two lines in the same scene.",
+      "title": "From script to editable scenes",
+      "body": "Paste a draft and Faceless Video splits it into editable scenes, using blank lines as boundaries and keeping your original words intact. You can also open the playable original example beside the editor to inspect a finished cut first.",
       "items": [
         {
-          "title": "Check the order",
-          "body": "Use the arrows to move a scene up or down. Select its words to jump to that part of the preview. Open the numbered scene to change its text without splitting the whole script again."
+          "title": "Reorder scenes, not whole projects",
+          "body": "Drag a scene into a new position or move it with your keyboard. Split a crowded paragraph into two scenes or merge short ones to fix pacing."
         },
         {
-          "title": "Match each shot",
-          "body": "Add your pictures or clips together. Check which file appears in each scene and choose a different one where necessary. For a clip that starts too early, adjust the starting offset."
+          "title": "Bring your own media",
+          "body": "Import images, video clips, recorded narration, and music together in one batch, then assign or swap them across scenes as the story takes shape."
         },
         {
-          "title": "Set the pace",
-          "body": "Change the seconds beside a scene to give readers more time. Preview the cut and pause where an action feels rushed. If the words arrive before the action, delay the caption start."
+          "title": "Fill gaps with original graphics",
+          "body": "Use bundled animated backgrounds and text cards made for this editor when a line has no photo or clip of its own."
+        },
+        {
+          "title": "Choose 9:16 or 16:9",
+          "body": "Pick a 9:16 aspect ratio for vertical Shorts and Reels, or 16:9 for a landscape lesson. Adjust each scene’s duration to fit its action."
+        },
+        {
+          "title": "Resume a saved draft",
+          "body": "Local projects save automatically in your browser so you can return later. Repeat creators can compare [paid plans](/pricing/) for batch versions and extra style presets."
         }
       ]
     },
     {
       "id": "workflow",
       "title": "Plan a 20-second desk demo",
-      "body": "Try a vertical cable-management tutorial with four shots and no narration. The captions should make sense even to someone watching on a muted phone.",
+      "body": "A clear short video starts with what each shot must show, not with effects. Here is how to shape a twenty-second, four-scene desk cable-management demo with no narration, letting captions and music carry the steps.",
       "steps": [
         {
-          "title": "Write four short paragraphs",
-          "body": "Start with the tidy desk. Then show how to lift the monitor stand, route the cables and check that the stand sits flat. Separate those four actions with blank lines before splitting the script."
+          "title": "Write one action per scene",
+          "body": "Break your script into four short paragraphs: the tidy finished desk, lifting the monitor stand, routing the cables, and the final check. Paste it into the editor and split any crowded paragraph in two."
         },
         {
-          "title": "Set the frame and duration",
-          "body": "Choose 9:16 and set each scene to 5 seconds. Look for a total of 20 seconds beside the playback position. These are your timings, not a fixed length for every script."
+          "title": "Open on the finished result",
+          "body": "Give the first scene a wide shot of the tidy desk for two to three seconds. Seeing the payoff early gives viewers a reason to watch your hands repeat the process."
         },
         {
-          "title": "Follow the hands",
-          "body": "Use a wide shot for the finished desk and close-ups for the two middle shots. In the last scene, show the base of the stand so viewers can see that no wire is trapped underneath."
+          "title": "Match close-ups to each line",
+          "body": "Match your hands-only clips to the four scenes, keeping only your hands and the gear in frame. Trim each clip’s duration so the action finishes at the same moment as its caption."
         },
         {
-          "title": "Watch without a voice track",
-          "body": "Leave narration unassigned in the scenes and under More options. Music is optional. Read each caption during Preview and shorten any line that takes longer to read than the shot lasts."
+          "title": "Keep captions inside the safe zone",
+          "body": "Let the editor time captions from your script, then slow down any line that changes too fast. Keep text in the central safe zone so platform buttons and progress bars do not cover it."
         },
         {
-          "title": "Check the saved video",
-          "body": "Choose Export video and keep the tab open while it records. Download the finished file and reopen it. Check all four cuts, the upright frame, the last caption and the running time. Listen for unwanted audio before posting."
+          "title": "Mix sound, then check muted playback",
+          "body": "Adjust the audio mix so music sits under any spoken line, and add a simple transition only where a cut feels abrupt. Preview with sound on, then play it once with your phone muted to test the captions alone."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What your browser can export",
-      "body": "Choose 9:16 for portrait, 1:1 for a square or 16:9 for landscape. More options offers 720p and 1080p. A higher resolution cannot bring back detail missing from the original shot.",
+      "title": "Preview, export, and browser limits",
+      "body": "Once the page has loaded, editing, previewing, saving, and rendering run on your own device, even with the network blocked. Your script and clips stay local; read [how browser storage works](/privacy/) if you want the details.",
       "items": [
         {
-          "title": "Leave time to record",
-          "body": "The editor records the timeline as it plays. Follow the progress readout and keep your device awake. If you spot a mistake, cancel the recording and correct that scene before exporting again."
+          "title": "Preview before you render",
+          "body": "Play the cut with picture and sound together to catch rushed lines, covered captions, or a loud music bed before you render."
         },
         {
-          "title": "Keep the originals",
-          "body": "Save the download before closing the page. Keep your source files and a copy of the script separately. The finished video plays the captions as part of the picture, not as editable text."
+          "title": "Download real MP4 or WebM",
+          "body": "Browser support for MP4 and WebM depends on the codecs inside each container, as [MDN’s media format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains. The editor checks support first and labels the actual file format."
+        },
+        {
+          "title": "Use a lighter phone export",
+          "body": "On a mobile browser, choose a lower resolution for a smaller file that still fits your frame. Watch real rendering progress, or cancel if you need to adjust a scene."
+        },
+        {
+          "title": "Keep the draft on failure",
+          "body": "If your device lacks a supported audio-and-video combination, the editor keeps your project and explains why instead of falling back to a cloud service or showing a fake success screen."
+        },
+        {
+          "title": "Reopen the downloaded file",
+          "body": "Check the exported video in a separate player for non-blank frames, exact duration, pixel dimensions, readable captions, and audible music. If a file plays wrong, [report the result](/contact/) with your browser version."
         }
       ]
     },
     {
       "id": "shoot-for-the-cut",
-      "title": "Frame the action for a small screen",
-      "body": "Before recording the whole tutorial, take a test shot from the angle you plan to use. Watch where your hand enters the frame and where it rests. If it hides the connector at the important moment, move the camera to the other side.",
+      "title": "Film footage that edits cleanly",
+      "body": "Good faceless footage gives you room to cut. A few habits while recording make each scene easy to swap without reshooting the whole video.",
       "items": [
         {
-          "title": "Leave room for words",
-          "body": "Keep the key detail away from the edges and check it against the caption in the preview. Reframe the original shot if the text covers the part you need to explain."
+          "title": "Record the ending first",
+          "body": "Capture a steady shot of the completed dish, repaired device, or clean desk before taking anything apart. That shot gives your opening scene a clear promise."
         },
         {
-          "title": "Look beyond the subject",
-          "body": "Check reflections in the monitor, labels on packages and papers near the desk. Move anything that could reveal a face, name or address before filming."
+          "title": "Hold still at both ends",
+          "body": "Leave two quiet seconds before and after each hand movement, giving you room to trim a cut or place a simple transition."
+        },
+        {
+          "title": "Frame away from captions",
+          "body": "Keep the main action in the upper or middle part of the frame, leaving uncluttered space near the bottom for subtitles and platform controls."
+        },
+        {
+          "title": "Lock light and camera position",
+          "body": "Mount your phone on a stand and avoid moving the lamp mid-take, so two clips in the same scene do not jump in brightness or scale."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Start with the first shot",
-      "body": "Describe what the viewer should see, then leave a blank line for the next action."
+      "title": "Cut your first scene",
+      "body": "Paste your lines above and give each one a shot. [Make a video](/#editor)"
     }
   ],
   "faq": [
     {
       "question": "Does Faceless Video generate footage or voices?",
-      "answer": "The free editor divides the text you supply into scenes. It does not film the actions in your script or turn the captions into speech. Add your own footage and, if you want a voice, a recording."
+      "answer": "No. It turns the script you paste into editable scenes, not synthetic footage, stock clips, or spoken audio. You bring your own images, video clips, narration, and music, then assemble and caption them here, so the pacing and final wording stay under your control."
     },
     {
-      "question": "Can I publish directly to YouTube or TikTok?",
-      "answer": "No. Download the file, play it back on your device and upload it through the platform where you want to publish. Check the platform’s preview for controls that cover your captions."
+      "question": "Can I publish my faceless video directly to YouTube or TikTok?",
+      "answer": "No. You download the finished file and upload it to each platform yourself. Faceless Video never connects to social accounts, schedules posts, or publishes on your behalf. Before posting, check the platform’s rules on licensed music and label any altered or synthetic media you added elsewhere."
     },
     {
-      "question": "Why did I get WebM instead of MP4?",
-      "answer": "The available recording format depends on your browser. The download link names the format it produced. If your destination requires MP4, use a compatible converter rather than just renaming the file."
+      "question": "Why did my download come out as WebM instead of MP4?",
+      "answer": "The editor saves the container your browser can encode reliably on that device. [MDN’s MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains how browsers check support for a specific media type before recording. Both MP4 and WebM play with sound in modern players; reopen your download in a separate player to confirm it works before uploading."
     },
     {
       "question": "Can I use copyrighted music or movie clips?",
-      "answer": "Use material you own or have permission to publish. Check whether the licence covers the platform, commercial use and any required attribution. Being able to open a file in the editor does not give you publishing rights."
+      "answer": "Only when you own the material or hold permission that covers your use. Importing a track or clip into the editor does not clear its rights, and a social platform can still mute or remove your post. Use your own recordings, bundled original graphics, or media whose license permits your project, as required by our [terms of use](/terms/)."
     },
     {
       "question": "Can I make a video longer than twenty seconds?",
-      "answer": "Yes. Add more paragraphs before splitting or increase the duration beside individual scenes. Longer recordings and larger source files put more demand on the device. Test a short section first if playback stutters."
+      "answer": "Yes. Twenty seconds is just the worked example on this page, not a cap on your project. Scene durations are adjustable, so you can build a quick vertical clip or a longer landscape lesson. Longer videos use more device memory and take longer to render, so test a short section first on an older phone."
     },
     {
       "question": "Who runs Faceless Video?",
-      "answer": "Faceless Video is an independent, owner-run site. It is not affiliated with Faceless.video or other similarly named services. Use the [contact form](/contact/) to report a problem with your cut."
+      "answer": "Faceless Video is an independent site run by its owner, made for creators who want to turn a written script into a finished short video while keeping control of their footage. It is not affiliated with Faceless.video or any other similarly named service."
     }
   ],
   "schema": {

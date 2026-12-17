@@ -114,7 +114,7 @@ export async function handleApi(request, env) {
   }
   if(path.startsWith('/api/pay/')) {
     try { return await payment(request,env,url); }
-    catch { return path.endsWith('/webhook') ? fail(503,'provider_unavailable') : html('Billing unavailable','Please try again shortly.',503,'/pricing/'); }
+    catch { return path.endsWith('/webhook') || path.endsWith('/relay') ? fail(503,'provider_unavailable') : html('Billing unavailable','Please try again shortly.',503,'/pricing/'); }
   }
   return fail(404,'not_found');
 }
