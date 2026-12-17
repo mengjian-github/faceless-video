@@ -1018,11 +1018,13 @@
     }
   ],
   "footerNote": "Faceless Video is independent of Faceless.video, YouTube and TikTok.",
+  "contactEmail": "hello@facelessvideo.org",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }
