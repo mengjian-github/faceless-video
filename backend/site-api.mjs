@@ -1,6 +1,8 @@
 // Faceless Video's own API. The launch is free-first: no sign-in or checkout
 // control is shown, and the paid routes answer honestly until the owner adds
 // the provider keys and approves sales. Contact and aggregate events work now.
+import { handleAuth } from './auth.mjs';
+
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
 });
@@ -108,13 +110,8 @@ export async function handleApi(request, env) {
   const url = new URL(request.url), path = url.pathname;
   if (path === '/api/_site/contact') return contact(request, env);
   if (path === '/api/_site/events') return events(request, env);
-  if (path === '/api/auth/config') return json({ ok: true, enabled: false, provider: 'google', reason: 'free_first_launch' });
-  if (path === '/api/auth/me') return json({ ok: true, user: null });
-  if (path === '/api/auth/logout') return request.method === 'POST' ? json({ ok: true }) : fail(405, 'invalid_request');
-  if (path === '/api/auth/google/start' || path === '/api/auth/google/callback') {
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return html('Sign-in is not available yet', 'Faceless Video is free to use without an account. Sign-in will open once the owner connects it.', 503, '/');
-    return fail(503, 'provider_unavailable');
-  }
+  const auth = await handleAuth(request, env, path);
+  if (auth) return auth;
   if (path === '/api/pay/status') return json(payStatus(env));
   if (path === '/api/pay/plan') return json(plans());
   if (path === '/api/pay/checkout' || path === '/api/pay/portal') {
