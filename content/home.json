@@ -1,0 +1,202 @@
+{
+  "title": "Faceless Video — Free Script-to-Video Maker",
+  "description": "Make a faceless video for free. Turn your script into editable scenes, add your own footage and sound, and download a captioned video.",
+  "h1": "Faceless Video Maker",
+  "heroText": "Faceless Video turns a written script into a short video without a talking-head shoot. Start with what you want to say rather than an empty timeline, then decide what the viewer should see and hear in each scene.",
+  "ctas": [
+    {
+      "label": "Turn script into scenes",
+      "href": "/#editor",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "Start with a script",
+      "body": "The editor is free to use, with no sign-up or watermark.",
+      "items": [
+        {
+          "title": "From text to scenes",
+          "body": "Here, generator means the editor splits the words you provide into timed, editable scenes. It does not write the script, invent footage or record a voice for you."
+        },
+        {
+          "title": "Use what you have",
+          "body": "Bring local images, clips, narration and music together in one import. Assign them to scenes, or use the bundled original motion graphics when you need a simple visual without looking for footage."
+        },
+        {
+          "title": "Work after loading",
+          "body": "After the editor and its assets load, the work happens in your browser, even without a connection. See the [privacy policy](/privacy/) for what stays on the device."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Build the first cut",
+      "body": "Try a short explainer about what happens when ice melts. Give each scene one job so you can spot a weak shot without recutting the whole sequence.",
+      "steps": [
+        {
+          "title": "Break the script at changes in meaning",
+          "body": "Open with a close-up of an ice cube and the line ‘Where does the ice go?’ Give the explanation its own scene and save the puddle for the payoff. A paragraph that sets up a question and answers it usually needs more than one visual beat."
+        },
+        {
+          "title": "Match each shot to its line",
+          "body": "Put the clip of the puddle under the answer rather than the opening question. If the reveal comes too soon, reorder scenes by dragging or using the keyboard. Adjust the duration of the explanation so the viewer has time to notice the change in the ice."
+        },
+        {
+          "title": "Time captions to the voice",
+          "body": "Use the script as the starting point for caption timing, then compare it with the recorded narration. If you pause before ‘liquid water,’ move those words to match when you say them. Break a long line at a natural phrase boundary so it is easier to read at a glance."
+        },
+        {
+          "title": "Choose where to cut",
+          "body": "A plain cut works when the next shot answers the previous one. Try a simple transition when you want to signal elapsed time, such as the gap between the ice cube and the puddle. Keep the caption readable across the change."
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Make the voice clear",
+      "body": "Set the audio mix around the narration. The background track should be quiet enough that you can understand the softest words without turning up the whole video.",
+      "steps": [
+        {
+          "title": "Listen to the voice first",
+          "body": "Use the preview to hear the narration without the music. Check the start and end of each sentence for clipped words or a long silence left over from the recording. For the ice example, leave a short pause after the question so the visual has time to register."
+        },
+        {
+          "title": "Bring in the background",
+          "body": "Add music and listen through the explanation at a comfortable level. If the beat covers the end of a sentence, lower the music rather than making the whole video louder. Listen on the phone speaker you expect to use for the final check; a mix can sound clearer on headphones than it does there."
+        }
+      ]
+    },
+    {
+      "id": "shorts",
+      "title": "Cut for YouTube Shorts",
+      "body": "For a vertical video explainer, use a 9:16 aspect ratio. If the same project is for a horizontal player, 16:9 gives you room to show a subject beside a label instead of stacking them.",
+      "steps": [
+        {
+          "title": "Lead with the evidence",
+          "body": "For a short on cleaning a foggy mirror, begin with the mirror and a clearly visible wipe rather than a channel title. Then show the steps in the order the viewer should try them. Keep the framing close enough that the change is visible when the video is small."
+        },
+        {
+          "title": "Check the text placement",
+          "body": "Put captions and any important labels inside the safe zone, the part of the frame you keep clear of the edges. Leave extra space near the bottom and right for player overlays. Watch the cut with sound off and check that the wipe and its explanation still make sense together."
+        }
+      ]
+    },
+    {
+      "id": "tiktok",
+      "title": "Cut for TikTok",
+      "body": "For a hands-only demonstration, build the cut around an action someone can recognize before hearing the explanation.",
+      "steps": [
+        {
+          "title": "Show what changes",
+          "body": "In a desk cable tidy-up, start with the tangled cables and end with the finished routing from the same angle. Between those shots, show the one move that makes the difference. If the hand covers the clip at the key moment, use a clearer take instead of adding a longer caption."
+        },
+        {
+          "title": "Leave room for the ending",
+          "body": "Hold the finished shot long enough to compare it with the opening. Trim the lead-in where nothing changes before shortening that final hold. If you need a label, put it beside the cable rather than over the connection the viewer is trying to see."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Check the downloaded file",
+      "body": "A browser can support a recording format and still run out of resources while encoding, as [MDN’s browser recording documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains. The editor labels the actual download as MP4 or WebM.",
+      "steps": [
+        {
+          "title": "Choose a size your device can handle",
+          "body": "On a phone, start with the lower-resolution export if memory is tight. Follow the export progress and cancel if you need to stop. If your browser cannot write a supported video with sound, keep the draft and try from a browser with compatible export support. There is no server fallback."
+        },
+        {
+          "title": "Play it outside the editor",
+          "body": "Open the download in a separate player. Check the frame dimensions and duration, then play through a scene change and listen to a section with both voice and music. This catches blank frames or missing sound that a good-looking in-editor playback cannot rule out."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Start your first cut",
+      "body": "[Turn script into scenes](/#editor)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will this publish to my channel?",
+      "answer": "No. You download the finished file and decide where to publish it. The editor does not connect to your social accounts."
+    },
+    {
+      "question": "Can I use any clip or song I find online?",
+      "answer": "Use material you made or have permission to use in the finished video. Downloading a clip or finding a song in another creator’s post does not give you that permission. See the [terms of use](/terms/) before sharing material you did not make."
+    },
+    {
+      "question": "When would I need a paid plan?",
+      "answer": "Creator and Studio are for repeat production: use reusable style presets and save batches of tailored versions from one edit. Ordinary downloads stay free. See [pricing](/pricing/) for the plan allowances and the separate checkout."
+    },
+    {
+      "question": "What should I include in an export bug report?",
+      "answer": "Use the [contact form](/contact/) to send your browser, device, selected output size, and what happened in a separate player. If it only happens at a certain point, give the timestamp. You do not need to send private footage or the full script."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Faceless Video",
+        "url": "https://facelessvideo.org/",
+        "applicationCategory": "MultimediaApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Faceless Video"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will this publish to my channel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You download the finished file and decide where to publish it. The editor does not connect to your social accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use any clip or song I find online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use material you made or have permission to use in the finished video. Downloading a clip or finding a song in another creator’s post does not give you that permission. See the terms of use before sharing material you did not make."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When would I need a paid plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Creator and Studio are for repeat production: use reusable style presets and save batches of tailored versions from one edit. Ordinary downloads stay free. See pricing for the plan allowances and the separate checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I include in an export bug report?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form to send your browser, device, selected output size, and what happened in a separate player. If it only happens at a certain point, give the timestamp. You do not need to send private footage or the full script."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

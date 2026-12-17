@@ -1,0 +1,29 @@
+{
+  "title": "Faceless Video — Refunds",
+  "description": "Find out what to do if you see a charge you believe came from Faceless Video.",
+  "h1": "Refunds",
+  "heroText": "The browser editor does not charge for exports. If you see an unexpected charge that you believe came from this site, ask the site owner to check it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "identify-charge",
+      "title": "Identify the charge",
+      "body": "Check the merchant name on the receipt against the site where you made the purchase. For a charge from a different merchant, contact that merchant or your payment provider."
+    },
+    {
+      "id": "request-review",
+      "title": "Ask for a review",
+      "body": "Use the [contact form](/contact/) and include the charge date, amount and receipt reference if you have it. Do not send your full card number or security code."
+    },
+    {
+      "id": "refund-rights",
+      "title": "Your refund rights",
+      "body": "Nothing on this page limits any refund rights you have under applicable law. See the [terms of use](/terms/) for the editor's usage terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://facelessvideo.org/refund/"
+  }
+}

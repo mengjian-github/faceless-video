@@ -1,0 +1,52 @@
+{
+  "title": "Faceless Video — Privacy Policy",
+  "description": "What Faceless Video keeps in your browser, what Stripe handles at checkout, and how to remove local drafts or make a privacy request.",
+  "h1": "Privacy Policy",
+  "heroText": "Faceless Video is an independent site run by its owner. This policy explains what happens to the information you use in the editor or provide when you buy a plan or contact the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor-data",
+      "title": "Projects on your device",
+      "body": "The [editor](/) processes your script, imported media and project settings in your browser. That material is not uploaded for editing, rendering or analytics.",
+      "items": [
+        {
+          "title": "Drafts and downloads",
+          "body": "Autosave keeps drafts in this browser’s site data on your device. Clear this site’s data in your browser to remove its local drafts. Files you downloaded are separate; delete those from your device if you no longer want them."
+        }
+      ]
+    },
+    {
+      "id": "billing-data",
+      "title": "Checkout and receipts",
+      "body": "Stripe processes payment details in hosted checkout; Faceless Video does not store your card details. Checkout email and transaction records are used to issue receipts, manage billing and verify paid access without an editor account.",
+      "items": [
+        {
+          "title": "Billing records",
+          "body": "Records are kept as needed for subscriptions, refunds and legal obligations. Paid access uses a signed receipt. Clearing your browser data does not cancel a subscription or delete Stripe’s records."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Your privacy requests",
+      "body": "Use the [contact form](/contact/) to ask for access, correction or deletion where applicable. For a purchase-related request, include the checkout email or receipt reference, but do not send payment card numbers or private project files.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "The site keeps your message and reply details to respond and follow up. For browser storage and cookies, see the [cookie policy](/cookies/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://facelessvideo.org/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Faceless Video"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Faceless Video — Contact",
+  "description": "Send a message about an editor issue, a plan question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to send a message to the site owner. Include a reply address if you want a response; there is no fixed response time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor-help",
+      "title": "Editor issues and suggestions",
+      "body": "For an issue in the [script-to-video editor](/), include your browser, device, what you tried and what you expected instead. If you suggest a change, describe the editing task it would help you finish."
+    },
+    {
+      "id": "billing-privacy",
+      "title": "Plan and privacy questions",
+      "body": "For a question about [paid plans](/pricing/), name the plan and billing period. For a request about information you sent us, say what you want done and which earlier message it relates to; do not include payment details or private media."
+    },
+    {
+      "id": "publishing-support",
+      "title": "Publishing support",
+      "body": "For a rejected upload or an account issue on a publishing platform, contact that platform directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://facelessvideo.org/contact/"
+  }
+}

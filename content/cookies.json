@@ -1,0 +1,24 @@
+{
+  "title": "Faceless Video — Cookies and Browser Storage",
+  "description": "Find out why the editor stores project data in your browser and what happens if you clear it.",
+  "h1": "Cookies and browser storage",
+  "heroText": "The editor uses local storage on this device to help you pick up where you left off. A saved project is not a backup you can retrieve from another browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser-data",
+      "title": "What stays in your browser",
+      "body": "Project autosave is separate from cookies. Read the [privacy policy](/privacy/) for what happens to the scripts and files you use in the editor."
+    },
+    {
+      "id": "clear-site-data",
+      "title": "Clearing site data",
+      "body": "Clearing this site's data in your browser settings can erase saved work. Download your finished videos from the [editor](/) first; clearing site data does not remove video files you already downloaded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://facelessvideo.org/cookies/"
+  }
+}

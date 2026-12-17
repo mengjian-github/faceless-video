@@ -1,0 +1,34 @@
+{
+  "title": "Faceless Video — Terms of Use",
+  "description": "Read the terms for using your own media and exporting videos with Faceless Video.",
+  "h1": "Terms of use",
+  "heroText": "Faceless Video is an independent site run by its owner. It is not affiliated with Faceless.video.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "media-rights",
+      "title": "Rights to your media",
+      "body": "Use only scripts, images, clips, narration and music you have permission to use. Check that your licenses cover the way you plan to publish or distribute the finished video."
+    },
+    {
+      "id": "check-your-export",
+      "title": "Review before publishing",
+      "body": "Open each video export before posting it. For vertical video, check that captions stay in the safe zone, the area clear of platform overlays, and confirm that the destination accepts your file format, including WebM if that is what your browser produced."
+    },
+    {
+      "id": "questions",
+      "title": "Questions about these terms",
+      "body": "Read the [privacy policy](/privacy/) for how project data is handled, or [contact the site](/contact/) with a question about these terms. Nothing in these terms limits rights you cannot waive under applicable law."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of use",
+    "url": "https://facelessvideo.org/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Faceless Video"
+    }
+  }
+}
