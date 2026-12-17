@@ -37,6 +37,11 @@
           "body": "The site keeps your message and reply details to respond and follow up. For browser storage and cookies, see the [cookie policy](/cookies/)."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

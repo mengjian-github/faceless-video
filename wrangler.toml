@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-11fa7477-eee-faceless-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_11fa7477-eee"
 
 [env.preview]
 name = "facelessvideo-org-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-11fa7477-eee-faceless-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_11fa7477-eee"
 
 [env.production]
 name = "facelessvideo-org"
@@ -61,3 +63,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-11fa7477-eee-faceless-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_11fa7477-eee"
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "facelessvideo-org-preview"
+database_id = "36fac930-b66b-46dd-910e-483aeeae8a3b"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "facelessvideo-org-production"
+database_id = "2b48ff83-c29a-42a9-ac20-e2f131763e9c"

@@ -10,15 +10,133 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  billingHelp:"Ask about a charge", editorHome:"Open the video editor", messageField:"Message", emailField:"Reply email (optional)", contactSubmit:"Send message", contactBusy:"Sending…", contactOk:"Your message was saved for the site owner.", contactError:"Your message was not saved. Check your details and try again.", monthlyLabel:"Monthly", annualLabel:"Annual", comingSoon:"Coming soon",
+  faqTitle: "Frequently asked questions",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  mainNav: "Main navigation",
+  footerNav: "Site pages",
+  // editor: script
+  scriptLabel: "Your script",
+  scriptPlaceholder: "Paste the words you want to say. Each paragraph becomes a scene you can time, reorder and caption.",
+  scriptHint: "One paragraph per scene. Nothing is uploaded.",
+  splitNotReady: "Add your script",
+  splitReady: "Split into scenes",
+  trySample: "Try a sample",
+  sampleScript: "Where does the ice go?\n\nWhen an ice cube warms up, it melts into liquid water. The water spreads into a puddle, but none of it disappears.\n\nIf you let the puddle dry, the water turns into vapour and rises into the air. Later it cools, forms clouds, and falls again as rain or snow.\n\nThe ice never vanishes. It just changes form, again and again.",
+  sampleLoaded: "Sample script loaded. Split it into scenes to start.",
+  // editor: scenes
+  scenesLabel: "Scenes",
+  sceneWord: "Scene",
+  sceneDuration: "Duration",
+  secondsUnit: "s",
+  moveUp: "Move scene up",
+  moveDown: "Move scene down",
+  removeScene: "Remove scene",
+  sceneText: "Caption text",
+  captionStart: "Caption starts at",
+  sceneFade: "Fade at the edges",
+  sceneAsset: "Visual for this scene",
+  assetGenerated: "Generated motion graphic",
+  assetNone: "No visual yet",
+  sceneOffset: "Clip start offset",
+  totalDuration: "Total length",
+  sceneCount: "{count} scenes",
+  // editor: media
+  mediaLabel: "Your images, clips and sound",
+  mediaHint: "Pick several files at once: images and clips become visuals, audio becomes narration or music.",
+  chooseFiles: "Choose files",
+  dropFiles: "or drop them here",
+  mediaRemove: "Remove file",
+  assignNarration: "Narration track",
+  assignMusic: "Music track",
+  assignNone: "Not used as sound",
+  narrationLevel: "Narration volume",
+  musicLevel: "Music volume",
+  // editor: look
+  lookLabel: "Caption look",
+  inkLabel: "Caption colour",
+  groundLabel: "Background colour",
+  brandLabel: "Corner label (optional)",
+  brandPlaceholder: "Your channel name",
+  aspectLabel: "Frame shape",
+  aspectVertical: "Vertical 9:16",
+  aspectSquare: "Square 1:1",
+  aspectWide: "Wide 16:9",
+  moreOptions: "More options",
+  // editor: preview and export
+  previewLabel: "Preview",
+  previewEmpty: "Your cut appears here once you split a script.",
+  play: "Preview",
+  stop: "Stop",
+  pause: "Pause",
+  restart: "Start again",
+  seekLabel: "Preview position",
+  exportVideo: "Export video",
+  exportSize: "Output size",
+  exportWorking: "Recording your video",
+  exportScene: "Scene {current} of {total}",
+  exportDone: "Your video is ready.",
+  exportFormat: "Format",
+  exportCancel: "Cancel export",
+  downloadAgain: "Download again",
+  resetEditor: "Start over",
+  // errors
+  errorNoScript: "Paste a script first, then split it into scenes.",
+  errorFileTooLarge: "That file is over {limit}. Trim it or pick a smaller one.",
+  errorUnsupported: "This browser cannot read that file. Try a JPG, PNG, MP4, WebM, MP3 or WAV.",
+  errorDecode: "That file could not be decoded. Try another copy of it.",
+  errorExportUnsupported: "This browser cannot record video with sound. Keep your draft and try Chrome, Edge or Firefox.",
+  errorExportFailed: "The recording stopped before it finished. Try the smaller output size.",
+  errorNoScenes: "Add at least one scene before previewing.",
+  // paywall and plans
+  offerTitle: "Keep the momentum going",
+  offerResultTitle: "Your cut is ready — make the next one faster",
+  offerBulletPresets: "Reusable style presets for your series",
+  offerBulletVersions: "Save up to 3 tailored versions of an edit",
+  offerBulletBatch: "Up to 30 finished versions each month",
+  offerTerms: "Then {price}/month. Cancel anytime.",
+  offerCta: "Start Creator — {price} first month",
+  offerDismiss: "Not now",
+  waitLine: "Free exports record in real time (about {free}s). Creator's lane finishes in about {paid}s.",
+  waitCta: "Skip the wait",
+  limitTitle: "You have reached the free plan's limit",
+  limitLine: "Free: {free} {unit}. Creator: {paid} {unit}.",
+  limitWorkaround: "Or trim the file and stay on the free plan.",
+  planBadge: "Plan",
+  perMonth: "/month",
+  perYear: "/year",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  billedYearly: "Billed {price} yearly",
+  saveYearly: "Save {amount} a year",
+  checkoutCreator: "Start Creator",
+  checkoutStudio: "Start Studio",
+  freeCta: "Open the editor",
+  recommended: "Recommended",
+  currentPlan: "Current plan",
+  manageBilling: "Manage billing",
+  // contact
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored. We reply to your email address.",
+  contactFailed: "The message could not be stored. Try again in a moment.",
+  contactInvalid: "Add a valid email address and a message before sending.",
+  // account
+  signIn: "Sign in",
+  signOut: "Sign out",
+  accountMenu: "Account",
+  // misc
+  loading: "Loading…",
+  close: "Close",
+  backToEditor: "Turn script into scenes",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,7 +156,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.errorFileTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
