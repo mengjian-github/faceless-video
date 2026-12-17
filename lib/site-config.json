@@ -1,298 +1,386 @@
 {
-  "title": "Faceless Video — Make a video from your script",
+  "title": "Faceless Video",
   "description": "Turn a script into editable scenes, add your own media and sound, and download a video from your browser. No sign-in or watermark.",
   "brandName": "Faceless Video",
   "domain": "facelessvideo.org",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Faceless Video — Free Script-to-Video Maker",
-      "description": "Make a faceless video for free. Turn your script into editable scenes, add your own footage and sound, and download a captioned video.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Editor",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "3282c4b545bf490b5134bcd13277b63a4d2063c9cfc9545cac91c6e7b89fa15c",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:43cf495c0469c44f696f61ba1c7b19c6f992c52e8ab4c80f1fd1f52848a64a72",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Faceless Video — Privacy Policy",
-      "description": "What Faceless Video keeps in your browser, what Stripe handles at checkout, and how to remove local drafts or make a privacy request.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "68d613ac521733990277ba263ad2a710fd184a84375226bd34e440de96c950d5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:bcdf5316e32e96d96d9ec94bc390ddfc3027860533fe2c0f7237b2ec20d72958",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Faceless Video — Terms of Use",
-      "description": "Read the terms for using your own media and exporting videos with Faceless Video.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f8a3e0a8dced4b3b304360664f04594936522e075ae893967cf0aca391a6b70c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:51acf71821f4f7c55532c8b1873628059dea0434325af60e868ea1a4dacf34bd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Faceless Video — Contact",
-      "description": "Send a message about an editor issue, a plan question or a privacy request.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Faceless Video — Contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "8b648b3e0d574c0bbc9b4c55834a4186b1858a76fdc9ded4a097b1d39e0aecbf",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:95eee8b427b3682d0c1da88dadafac188293cc54dbfcb81a655767bdb774c7d1",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Faceless Video — Pricing",
-      "description": "Compare the free browser editor with Creator and Studio plan options and see their monthly and yearly prices.",
-      "index": false,
-      "canonical": "/pricing/",
-      "navLabel": "Faceless Video — Pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "c60b033d9e87657757ff7de3e02fd905db9c1e301f0d46a56acf950fc066a33b",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:00ffebecdf2d8e67d3b76df798a5625f2a3ea887aa154486d41c95e58bb29ed0",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Faceless Video — Cookies and Browser Storage",
-      "description": "Find out why the editor stores project data in your browser and what happens if you clear it.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Faceless Video — Cookies and Browser Storage",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "bbf36f4bc2f97e80fa0d5f5ccb026ba2ec1d1b7d23f49e90f7b1ec3a64496867",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:10a8d54133291b98427a1a74304336c0151f03efff34dec66ac4a7a81715a029",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Faceless Video — Refunds",
-      "description": "Find out what to do if you see a charge you believe came from Faceless Video.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Faceless Video — Refunds",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "08fd927e4ab52b9dec9cb6aa0e00950f2fb48582588324ca8451eb0b666dacd2",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:22096d655f353141086229fea6ae18b60b88e31ef2338488a10ef87a1addc6dd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Faceless Video — Free Script-to-Video Maker",
+    "description": "Turn a script into a captioned faceless video in your browser. Free, no sign-up, no watermark. Add local shots and music, preview, and download MP4 or WebM.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Editor",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5da406eb3d948290003328d9d5c7fc15d843e5c16c0a8d3b7518029206b8a6f5",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:c513ebc398fb1a78428c6737cf9f8c47335ad145c716b31d137644601f0d350a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Faceless Video — Privacy Policy",
+    "description": "How Faceless Video handles scripts, local media, browser drafts, account email, cookies, and payment records when you edit and export videos.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f2b6f3e5883bfecbaac9be816366cf93f3fd56e16b9ba0667b1c4ba726ff4aa4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6b01084ef607f4be5a20bc148097c1245abdc65c52b35fdce636428978beb785",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Faceless Video — Terms of Use",
+    "description": "The terms for using Faceless Video: your content stays yours, what the service provides, acceptable use, and how to reach us with questions.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b24503cb086e7aad2aa426b61fcc8fdae2966a57a15e27481ee94363ee4ca225",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c1127070a8877e413fb5528a569daf5e93f39e52ce3288aeba92b962c09ed521",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Faceless Video — Contact",
+    "description": "Reach the person who runs Faceless Video through the message form: wrong results, missing features, billing questions, or privacy requests.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c91a502d9aa1412c605d1cdedbc372a9e0c2fc7a4b184986522a2268218cb7f6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8343bb136ee183cb3962afd4d795dec11f09867ecf0ce4193b581e23bd9503cb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Faceless Video — Pricing: Free Editor, Cloud AI Plans",
+    "description": "Faceless Video pricing: the browser editor is free; paid plans add cloud AI drafting with monthly or yearly billing and an intro first month.",
+    "index": false,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "098a19a0e3d78e1ed5cfdbdb56c2da26e76a0a6f436dedcba5fb24dfd4560ad9",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:114231a1ff863ba445967b0c7c3779c9715747c4b130518ca48ac8049265f748",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Faceless Video — Cookies and Browser Storage",
+    "description": "What Faceless Video stores in your browser: saved projects in local storage, sign-in and checkout cookies, and how to clear them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b556cab9064b46af4429ac4bab6680193c61b9e6763a4b5b9bdaddd50191086b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:62d198d545fa383541e73123d44db7ce1b8102a0df518a90477e25805ab5f03f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Faceless Video — Refunds",
+    "description": "The Faceless Video refund policy: what we refund, how to request one through the contact form, and how the money returns to you.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a24831e572e82daeda29f886cb0ffb9abf49236b2d4e0a74fe89d4ce31831a5d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:22096d655f353141086229fea6ae18b60b88e31ef2338488a10ef87a1addc6dd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  }
+],
   "nav": [
-    {
-      "label": "Editor",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Editor",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#43e1cd",
-    "surface": "#dcfaf6",
-    "text": "#052d36",
-    "accent": "#073d47",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#57dfbf",
+  "surface": "#f3fffa",
+  "text": "#092e2a",
+  "accent": "#103c35",
+  "font": "Public Sans, sans-serif"
+},
   "visual": {
-    "navigationModel": "Brand left, Pricing and Contact grouped with 28px gap, Edito",
-    "radiusFamily": "16px frame, 8px controls, square caption ends",
-    "buttonGeometry": "Kit heights at least 44px with 8px radius",
-    "surfaceTreatment": "Ice-light editing surface against pool cyan; ink surround fo",
-    "backgroundTexture": "Flat colour without texture",
-    "iconLanguage": "Solid geometric cut ends on playback shapes; stroke controls",
-    "sectionSequence": [],
-    "density": "comfortable",
-    "motion": "responsive",
-    "motionMotifs": [
-      "Active phrase cuts with narration timing",
-      "Frame enters in 160ms; reduced motion immediate"
-    ],
-    "typeScale": 1.25,
-    "headingWeight": 800,
-    "headingCase": "none",
-    "contentMeasure": 80,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#43e1cd",
-      "surface": "#dcfaf6",
-      "text": "#052d36",
-      "accent": "#073d47",
-      "secondary": "#466d72",
-      "gradient": {
-        "angle": 180,
-        "from": "#3ccdbd",
-        "to": "#31b0a5"
-      },
-      "font": "'DM Sans', sans-serif",
-      "headingFont": "'Barlow Condensed', sans-serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    ""
+  ],
+  "typeScale": 1.28,
+  "headingWeight": 800,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#57dfbf",
+    "surface": "#f3fffa",
+    "text": "#092e2a",
+    "accent": "#103c35",
+    "secondary": "#406860",
+    "gradient": {
+      "angle": 180,
+      "from": "#4ecbae",
+      "to": "#42ae96"
     },
-    "variantDefaults": {
-      "primary": "Primary button (.ss-primary): deep teal white words, darker",
-      "secondary": "Secondary button (.ss-secondary): dark 2px outline, mint hov",
-      "upload": "Upload area (.ss-drop): dashed edge, Choose file secondary b",
-      "input": "Text input and textarea: white 2px teal edge, mint hover, of",
-      "select": "Select dropdown: match text input states, custom drawn chevr",
-      "slider": "Slider (input[type=range]): dark rail and round thumb with v",
-      "faq": "One expandable question and inline answer, no dividers",
-      "actions": "Underlined Turn script into scenes to #editor",
-      "tool": "One persistent script input, primary and mixed file picker;",
-      "table": "Tabular comparison with labeled rows on phone. Creator: 30 u"
-    },
-    "aestheticDirection": "cut on the word",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1
-      },
-      "headingTracking": "-0.02em",
-      "textureOpacity": 0
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Start with a script",
-      "lede": "Faceless Video turns a written script into a short video without a talking-head shoot."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "Public Sans, sans-serif",
+    "headingFont": "Figtree, sans-serif"
   },
+  "variantDefaults": {
+    "primary": "",
+    "secondary": "",
+    "upload": "",
+    "input": "",
+    "select": "",
+    "slider": "",
+    "faq": "",
+    "actions": "",
+    "tool": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1
+    },
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A blank line changes the shot.",
+    "lede": "Turn your script into editable scenes with your own clips and download a captioned video."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero"
+      },
+      {
+        "type": "tool",
+        "variant": "空行转成动环上的逐幕字幕",
+        "capability": "cut"
+      },
+      {
+        "type": "prose"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-is-a-faceless-video"
+              },
+              {
+                "type": "cards",
+                "source": "what-is-a-faceless-video"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "editor",
+            "span": 6
+          }
+        ]
+      },
+      {
+        "type": "timeline",
+        "source": "workflow"
+      },
+      {
+        "type": "prose",
+        "source": "limits"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "source": "shoot-for-the-cut",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "source": "shoot-for-the-cut",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
     "root": {
       "type": "shell",
       "children": [
@@ -300,90 +388,19 @@
           "type": "nav"
         },
         {
-          "type": "group",
-          "variant": "Script becoming a captioned cut",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "tool",
-              "variant": "Unbroken script well becomes editable beats beside the real",
-              "source": "editor",
-              "capability": "film"
-            },
-            {
-              "type": "prose"
-            }
-          ]
+          "type": "hero"
         },
         {
-          "type": "dataGrid",
-          "source": "editor"
+          "type": "actions",
+          "variant": "真实联系表单及回执"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "source": "workflow"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "workflow"
-                },
-                {
-                  "type": "steps",
-                  "source": "sound"
-                }
-              ]
-            }
-          ]
+          "type": "cards",
+          "source": "what-to-write-about"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "source": "shorts",
-              "span": 6
-            },
-            {
-              "type": "steps",
-              "source": "tiktok",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "source": "limits"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "finish"
-            },
-            {
-              "type": "actions",
-              "source": "finish"
-            }
-          ]
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
         },
         {
           "type": "footer"
@@ -391,633 +408,522 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "cards",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "source": "compare",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "actions",
-            "variant": "Working contact form with delivery status"
-          },
-          {
-            "type": "prose",
-            "source": "editor-help"
-          },
-          {
-            "type": "prose",
-            "source": "billing-privacy"
-          },
-          {
-            "type": "prose",
-            "source": "publishing-support"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "editor-data"
-          },
-          {
-            "type": "prose",
-            "source": "billing-data"
-          },
-          {
-            "type": "prose",
-            "source": "privacy-requests"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "media-rights"
-          },
-          {
-            "type": "prose",
-            "source": "check-your-export"
-          },
-          {
-            "type": "prose",
-            "source": "questions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "browser-data"
-          },
-          {
-            "type": "prose",
-            "source": "clear-site-data"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "identify-charge"
-          },
-          {
-            "type": "prose",
-            "source": "request-review"
-          },
-          {
-            "type": "prose",
-            "source": "refund-rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "variant": "Script becoming a captioned cut",
-            "children": [
-              {
-                "type": "hero"
-              },
-              {
-                "type": "tool",
-                "variant": "Unbroken script well becomes editable beats beside the real",
-                "source": "editor",
-                "capability": "film"
-              },
-              {
-                "type": "prose"
-              }
-            ]
-          },
-          {
-            "type": "dataGrid",
-            "source": "editor"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "workflow"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "workflow"
-                  },
-                  {
-                    "type": "steps",
-                    "source": "sound"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "source": "shorts",
-                "span": 6
-              },
-              {
-                "type": "steps",
-                "source": "tiktok",
-                "span": 6
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "source": "limits"
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "finish"
-              },
-              {
-                "type": "actions",
-                "source": "finish"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-process"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-and-consent"
+        },
+        {
+          "type": "prose",
+          "source": "retention-and-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "your-content"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "changes-and-contact"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "whats-stored"
+        },
+        {
+          "type": "prose",
+          "source": "no-tracking"
+        },
+        {
+          "type": "prose",
+          "source": "your-controls"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-request"
+        },
+        {
+          "type": "prose",
+          "source": "what-happens-next"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "空行转成动环上的逐幕字幕",
+          "capability": "cut"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-is-a-faceless-video"
+                },
+                {
+                  "type": "cards",
+                  "source": "what-is-a-faceless-video"
+                }
+              ]
+            },
+            {
+              "type": "steps",
+              "source": "editor",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "source": "workflow"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "source": "shoot-for-the-cut",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "shoot-for-the-cut",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "film",
-      "title": "Faceless Video Maker",
-      "jtbd": "Split a pasted script into reorderable timed scenes, mix local images, clips, narration and music, and preview and export captioned 9:16 or 16:9 video with sound as a supported MP4 or WebM file.",
-      "inputs": [
-        {
-          "id": "script",
+  {
+    "id": "cut",
+    "title": "Faceless Video Maker",
+    "jtbd": "Split a pasted script into reorderable timed scenes, mix local images, clips, narration and music, and preview and export captioned 9:16 or 16:9 video with sound as a supported MP4 or WebM file.",
+    "inputs": [
+      {
+        "id": "script",
+        "kind": "text",
+        "label": "Your script",
+        "required": true,
+        "multiline": true,
+        "typical": {
           "kind": "text",
-          "label": "Script",
-          "placeholder": "Paste your script here. Start a new paragraph for each scene.",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "Four short English paragraphs, about 100 words of plain narration"
-          }
-        },
-        {
-          "id": "media",
-          "kind": "file",
-          "label": "Images, clips, narration and music",
-          "required": true,
-          "multiple": true,
-          "typical": {
-            "kind": "video",
-            "profile": "Short 1080p phone MP4, 10 seconds, about 15 MB"
-          }
-        },
-        {
-          "id": "ratio",
-          "kind": "select",
-          "label": "Aspect ratio",
-          "options": [
-            {
-              "value": "9:16",
-              "label": "9:16"
-            },
-            {
-              "value": "16:9",
-              "label": "16:9"
-            }
-          ]
-        },
-        {
-          "id": "resolution",
-          "kind": "select",
-          "label": "Output size",
-          "options": [
-            {
-              "value": "720",
-              "label": "720p"
-            },
-            {
-              "value": "360",
-              "label": "360p"
-            }
-          ]
-        },
-        {
-          "id": "duration",
-          "kind": "number",
-          "label": "Scene seconds"
-        },
-        {
-          "id": "music",
-          "kind": "number",
-          "label": "Music volume"
-        },
-        {
-          "id": "voice",
-          "kind": "number",
-          "label": "Narration volume"
-        },
-        {
-          "id": "caption",
-          "kind": "number",
-          "label": "Caption start in seconds"
-        },
-        {
-          "id": "transition",
-          "kind": "select",
-          "label": "Transition",
-          "options": [
-            {
-              "value": "cut",
-              "label": "Cut"
-            },
-            {
-              "value": "fade",
-              "label": "Fade"
-            }
-          ]
+          "profile": "四段约六十词英文稿，空行分隔"
         }
-      ],
-      "output": {
-        "label": "Captioned video",
-        "description": "Timed editable [data-scene] rows with visible script text and [data-move-down], assigned file rows [data-media], preview canvas, actual audible MP4 or WebM download [data-download] after local encodin"
       },
-      "acceptance": [
-        {
-          "id": "ice",
-          "given": {
-            "script": "Where does the ice go?\n\nHeat melts the ice.\n\nThe water stays here."
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-scene]",
-              "min": 3,
-              "max": 3
-            },
-            {
-              "do": "click",
-              "target": "[data-move-down]",
-              "nth": 0
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-scene]:first-child",
-              "contains": "Heat melts"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-canvas-change"
-            },
-            {
-              "do": "click",
-              "target": "Pause"
-            }
-          ]
-        },
-        {
-          "id": "music-cut",
-          "given": {
-            "script": "Listen for the beat.\n\nNow listen again."
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-media]",
-              "min": 2
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "click",
-              "target": "Stop"
-            },
-            {
-              "do": "click",
-              "target": "Export video"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-download]",
-              "attr": "data-state",
-              "value": "ready",
-              "timeoutMs": 8000
-            }
-          ],
-          "files": {
-            "media": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "wide",
-          "given": {
-            "script": "Here is the first shot.\n\nHold the last frame."
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "upload",
-              "target": "media",
-              "fixture": "video-mp4",
-              "count": 2
-            },
-            {
-              "do": "select",
-              "target": "#ratio",
-              "value": "16:9"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-media]",
-              "min": 2
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-canvas-change"
-            }
-          ]
+      {
+        "id": "media",
+        "kind": "file",
+        "label": "Images, clips, narration and music",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "video",
+          "profile": "手机竖屏十秒1080p MP4及配乐"
         }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Static editor assets and muxer bundled on site; scripts, files and rendering stay in the browser."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Split a pasted script into reorderable timed scenes, mix local images, clips, narration and music, and preview and export captioned 9:16 or 16:9 video with sound as a supported MP4 or WebM file."
+      },
+      {
+        "id": "ratio",
+        "kind": "select",
+        "label": "Aspect ratio",
+        "options": [
+          {
+            "value": "9:16",
+            "label": "9:16"
+          },
+          {
+            "value": "16:9",
+            "label": "16:9"
+          }
+        ]
+      },
+      {
+        "id": "resolution",
+        "kind": "select",
+        "label": "Resolution",
+        "options": [
+          {
+            "value": "720p",
+            "label": "720p"
+          },
+          {
+            "value": "1080p",
+            "label": "1080p"
+          }
+        ]
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
+    "output": {
+      "label": "Video preview",
+      "description": "按空行拆成可排序的 [data-scene]，每幕可调字幕、秒数、偏移、过渡与素材，混音同步预览，录制可能接近片长，可取消，完成后下载真实 MP4 或 WebM。"
+    },
+    "acceptance": [
+      {
+        "id": "desk",
+        "given": {
+          "script": "Clear desk.\n\nLift the stand.\n\nRoute the cables.\n\nCheck the plug."
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Split into scenes"
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-scene]",
+            "min": 4,
+            "max": 4
+          },
+          {
+            "do": "click",
+            "target": "Play preview"
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          }
+        ]
+      },
+      {
+        "id": "music",
+        "given": {
+          "script": "Tidy desk.\n\nCheck the cable."
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Split into scenes"
+          },
+          {
+            "do": "click",
+            "target": "Play preview"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          },
+          {
+            "do": "click",
+            "target": "Export video"
+          },
+          {
+            "do": "download",
+            "target": "Download"
+          }
+        ],
+        "files": {
+          "media": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "shots",
+        "given": {
+          "script": "Hands only.\n\nThe final shot."
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Split into scenes"
+          },
+          {
+            "do": "select",
+            "target": "#ratio",
+            "value": "16:9"
+          },
+          {
+            "do": "click",
+            "target": "Play preview"
+          },
+          {
+            "do": "expect-canvas-change"
+          }
+        ],
+        "files": {
+          "media": {
+            "name": "shipsite-test-video.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "静态资源就绪后本机画布与音频混合、保存和编码，不发送脚本或素材。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Split a pasted script into reorderable timed scenes, mix local images, clips, narration and music, and preview and export captioned 9:16 or 16:9 video with sound as a supported MP4 or WebM file."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "none",
-    "requiresConsent": true
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"none","requiresConsent":true},
   "demandSelectionHash": "72cf73fa32d6df7171425ec43d359f437f173eb5707d298b236877111af92e59",
   "assetPlan": [
-    {
-      "path": "/images/entities/usage-per-month.svg",
-      "subject": "Usage per month",
-      "purpose": "",
-      "alt": "Usage per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Usage per month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/versions-per-batch.svg",
-      "subject": "Versions per batch",
-      "purpose": "",
-      "alt": "Versions per batch",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Versions per batch",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/style-presets.svg",
-      "subject": "Style presets",
-      "purpose": "",
-      "alt": "Style presets",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Style presets",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#43e1cd;--surface:#dcfaf6;--surface-alt:#ffffff;--text:#052d36;--accent:#073d47;--on-accent:#ffffff;--line:#466d72;--radius:16px}body,.ss-header{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif}h1,h2,h3,.ss-brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:-.02em}p{line-height:1.6;text-wrap:pretty}.ss-tool{background:var(--surface);border-radius:var(--radius)}textarea,input,select,.ss-secondary{box-sizing:border-box;background-color:white;color:var(--text);border:2px solid var(--line);border-radius:8px;font:inherit}.ss-primary{background:var(--accent);color:white;border-radius:8px;font-weight:700}.ss-primary:hover{background:#042832}button:enabled:active{transform:translateY(2px)}.ss-primary:active,.ss-secondary:active{background:#02191f;color:white}.ss-primary[aria-disabled=true]{opacity:.65}button:disabled,input:disabled,textarea:disabled,select:disabled{opacity:.55}textarea:hover,input:hover,select:hover,.ss-secondary:hover{border-color:var(--text);background-color:#c5f9f1}:focus-visible,.ss-drop:focus-within{outline:3px solid #052d36;outline-offset:3px}.ss-drop{border:2px dashed var(--line)}.ss-drop:hover{background:#c5f9f1}.ss-drop.drag-over{background:#43e1cd;border:2px solid var(--text)}input[type=range],progress{accent-color:var(--accent)}[data-scene][aria-current=true]{background:#9ff5e8;border-inline-start:5px solid var(--accent);font-weight:700}time,output{font-variant-numeric:tabular-nums}[data-state=success] canvas{animation:cut .16s ease-out}@keyframes cut{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/entities/cloud-ai-uses-per-month.svg",
+    "subject": "Cloud AI uses per month",
+    "purpose": "",
+    "alt": "Cloud AI uses per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud AI uses per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/versions-per-batch.svg",
+    "subject": "Versions per batch",
+    "purpose": "",
+    "alt": "Versions per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Versions per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/style-presets.svg",
+    "subject": "Style presets",
+    "purpose": "",
+    "alt": "Style presets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Style presets",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#57dfbf;--surface:#f3fffa;--surface-alt:#caf6e9;--accent:#103c35;--on-accent:#ffffff;--line:#406860;--text:#092e2a;--radius:18px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:Figtree,sans-serif;font-weight:800;text-wrap:balance}.ss-tool{background:var(--surface);border-radius:var(--radius)}a{color:inherit;text-underline-offset:.2em}button,textarea,input,select,.ss-secondary,.ss-primary{border:2px solid var(--line);border-radius:7px;font:inherit;color:inherit;background:white;box-sizing:border-box}.ss-primary{background:var(--accent);color:white;border-color:var(--accent)}.ss-primary:hover{background:#082d27}.ss-primary:active{background:#041f1c;transform:translateY(2px)}.ss-primary[aria-disabled=true]{opacity:.55;cursor:not-allowed}button:disabled{background:#dae6e2;color:#406860;border-color:#406860}textarea:hover,input:hover,select:hover,.ss-secondary:hover,.ss-drop.dragover{background:#caf6e9;border-color:#092e2a}.ss-secondary:active{background:#103c35;color:white}.ss-drop{border:2px dashed var(--line)}:focus-visible{outline:3px solid #092e2a;outline-offset:3px}input:disabled,textarea:disabled,select:disabled{background:#dae6e2;color:#406860}button[aria-pressed=true]{background:#caf6e9;border-color:#092e2a}button{transition:background-color 140ms ease,transform 140ms ease}select{appearance:none;-webkit-appearance:none;padding-right:36px}.ss-field-control{position:relative}.ss-field-control:has(select)::after{content:\"\";position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}input[type=range]{appearance:none;-webkit-appearance:none;height:44px;background:transparent;border:none;padding:0}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--accent)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);margin-top:-8px}input[type=range]:hover::-webkit-slider-runnable-track{background:#082d27}input[type=range]:hover::-webkit-slider-thumb{background:#caf6e9}input[type=range]:disabled::-webkit-slider-runnable-track{background:#a2ccc1}input[type=range]:disabled::-webkit-slider-thumb{border-color:#a2ccc1}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--accent)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}input[type=range]:hover::-moz-range-track{background:#082d27}input[type=range]:disabled::-moz-range-track{background:#a2ccc1}input[type=range]:focus-visible{outline:3px solid #092e2a;outline-offset:3px}@keyframes settle{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}[data-state=success] canvas{animation:settle 160ms ease-out}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "film"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "cut"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Editing",
-      "links": [
-        {
-          "label": "Editor",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Data and rights",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Faceless Video is independent of Faceless.video, YouTube and TikTok.",
-  "contactEmail": "hello@facelessvideo.org",
-  "attribution": false
+  {
+    "title": "Create",
+    "links": [
+      {
+        "label": "Editor",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Faceless Video is run independently by its owner and is not affiliated with Faceless.video, YouTube or TikTok."
 }

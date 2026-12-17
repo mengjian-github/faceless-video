@@ -4,8 +4,8 @@
   "description": "Turn a script into editable scenes, add your own media and sound, and download a video from your browser. No sign-in or watermark.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#43e1cd",
-  "theme_color": "#43e1cd",
+  "background_color": "#57dfbf",
+  "theme_color": "#57dfbf",
   "icons": [
     {
       "src": "/favicon.svg",

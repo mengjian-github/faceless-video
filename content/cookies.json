@@ -1,25 +1,45 @@
 {
-  "title": "Cookie Policy — Faceless Video",
-  "description": "Cookie Policy for Faceless Video: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Faceless Video. Practices change only after this page is updated.",
+  "title": "Faceless Video — Cookies and Browser Storage",
+  "description": "What Faceless Video stores in your browser: saved projects in local storage, sign-in and checkout cookies, and how to clear them.",
+  "h1": "Cookies and Browser Storage",
+  "heroText": "Faceless Video keeps your work on your device. This page lists what is stored in your browser, what is not, and how to clear it.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. This site does not measure visits."
+      "id": "whats-stored",
+      "title": "What is stored",
+      "body": "Three things, each with one job.",
+      "items": [
+        {
+          "title": "Saved projects",
+          "body": "Your editor projects autosave to local storage in your browser so you can close the tab and come back. They never leave your device."
+        },
+        {
+          "title": "Sign-in session",
+          "body": "If you sign in for a paid plan, a strictly necessary cookie keeps you signed in."
+        },
+        {
+          "title": "Checkout",
+          "body": "Stripe sets its own cookies during payment to prevent fraud; they belong to the checkout, not to the editor."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "We set no advertising cookies and run no third-party trackers. Your scripts and media are not uploaded to analytics."
+    },
+    {
+      "id": "your-controls",
+      "title": "Clearing storage",
+      "body": "Your browser's site-data settings clear everything above. Clearing site data also deletes saved projects, and they cannot be recovered because no copy exists on our servers. More in the [privacy policy](/privacy/); questions via the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-17"
+    "name": "Faceless Video — Cookies and Browser Storage",
+    "url": "https://facelessvideo.org/cookies/",
+    "inLanguage": "en"
   }
 }

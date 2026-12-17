@@ -1,60 +1,65 @@
 {
-  "title": "Terms of Service — Faceless Video",
-  "description": "Terms of Service for Faceless Video: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for Faceless Video. Practices change only after this page is updated.",
+  "title": "Faceless Video — Terms of Use",
+  "description": "The terms for using Faceless Video: your content stays yours, what the service provides, acceptable use, and how to reach us with questions.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of Faceless Video, an independent site not affiliated with Faceless.video or any other video service. Using the site means you accept them.",
   "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
-    },
-    {
-      "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
-    },
-    {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using Faceless Video you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy.\nTo stop renewal, select “Manage or cancel subscription” on [Pricing](/pricing/#billing) and sign in with the account you used to subscribe."
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "Faceless Video turns a pasted script into editable scenes you can rearrange, preview and export in your browser. Paid plans add cloud AI drafting, described on the [pricing page](/pricing/)."
     },
     {
       "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+      "title": "Your content stays yours",
+      "body": "You keep ownership of your scripts, images, clips, narration and music, and of every video export you make. You are responsible for having the rights to whatever you import and publish."
     },
     {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Faceless Video or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site lawfully.",
+      "items": [
+        {
+          "title": "No infringing material",
+          "body": "Do not import or publish content you have no right to use, including other people's videos, music or voices."
+        },
+        {
+          "title": "No impersonation",
+          "body": "Do not present your videos as the work or endorsement of a person or brand you do not represent."
+        },
+        {
+          "title": "No abuse",
+          "body": "Do not attempt to disrupt the site, resell access, or misuse the paid cloud AI features."
+        }
+      ]
     },
     {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+      "id": "liability",
+      "title": "Availability and liability",
+      "body": "The service is provided as is, and export formats depend on your browser: the editor labels what it actually produces, MP4 or WebM. To the extent the law allows, our liability is limited to what you paid in the last twelve months."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and questions",
+      "body": "We may update these terms as the site grows; the current version always lives on this page. Questions go through the [contact form](/contact/), and how we handle data is in the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-17"
+    "@type": "Article",
+    "headline": "Faceless Video — Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Faceless Video",
+      "url": "https://facelessvideo.org/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Faceless Video",
+      "url": "https://facelessvideo.org/"
+    },
+    "mainEntityOfPage": "https://facelessvideo.org/terms/",
+    "inLanguage": "en"
   }
 }

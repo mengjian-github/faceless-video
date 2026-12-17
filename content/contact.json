@@ -1,29 +1,44 @@
 {
   "title": "Faceless Video — Contact",
-  "description": "Send a message about an editor issue, a plan question or a privacy request.",
-  "h1": "Contact",
-  "heroText": "Use the form on this page to send a message to the site owner. Include a reply address if you want a response; there is no fixed response time.",
+  "description": "Reach the person who runs Faceless Video through the message form: wrong results, missing features, billing questions, or privacy requests.",
+  "h1": "Contact Faceless Video",
+  "heroText": "Write to us through the form on this page. One person reads every message, so expect a reply within a few days, to the email address you enter.",
   "ctas": [],
   "sections": [
     {
-      "id": "editor-help",
-      "title": "Editor issues and suggestions",
-      "body": "For an issue in the [script-to-video editor](/), include your browser, device, what you tried and what you expected instead. If you suggest a change, describe the editing task it would help you finish."
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Pick the kind of message and include what it needs so it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include your script or the inputs you used, what you expected instead — for example captions sitting outside the safe zone — and what the exported file did."
+        },
+        {
+          "title": "A feature you miss",
+          "body": "Tell us the job you were trying to do and where the editor stopped you."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Name the plan (see [pricing](/pricing/)), the charge date and what looks wrong. Refund requests follow the [refund policy](/refund/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what data you mean; the [privacy policy](/privacy/) explains what the site holds and how to ask for its removal."
+        }
+      ]
     },
     {
-      "id": "billing-privacy",
-      "title": "Plan and privacy questions",
-      "body": "For a question about [paid plans](/pricing/), name the plan and billing period. For a request about information you sent us, say what you want done and which earlier message it relates to; do not include payment details or private media."
-    },
-    {
-      "id": "publishing-support",
-      "title": "Publishing support",
-      "body": "For a rejected upload or an account issue on a publishing platform, contact that platform directly."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot fix other companies' tools, accounts or charges, publish videos to your social channels for you, or advise on music licensing. For those, contact the service or a professional directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "url": "https://facelessvideo.org/contact/"
+    "name": "Faceless Video — Contact",
+    "url": "https://facelessvideo.org/contact/",
+    "inLanguage": "en"
   }
 }
