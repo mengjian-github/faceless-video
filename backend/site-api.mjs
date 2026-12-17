@@ -66,26 +66,50 @@ async function contact(request, env) {
   }
 }
 
-const EVENTS = new Set(['task_start', 'task_complete', 'task_error', 'cta_click', 'paywall_shown', 'price_view', 'first_paid_use', 'page_view', 'dwell']);
+const EVENTS = new Set(['task_start', 'task_complete', 'task_error', 'cta_click', 'paywall_shown', 'price_view', 'first_paid_use', 'page_view', 'dwell', 'file_selected', 'input_change', 'export', 'download', 'copy', 'signup_started', 'signin_started']);
+// Short-lived, per-isolate abuse protection, separate from stored counts.
+const eventRates = new Map();
+let rateMinute = 0;
+function eventLimited(headers) {
+  const minute = Math.floor(Date.now() / 60000);
+  if (minute !== rateMinute) { eventRates.clear(); rateMinute = minute; }
+  const key = headers.get('x-shipsite-qa-visit') || headers.get('cf-connecting-ip') || 'local';
+  const n = eventRates.get(key) || 0;
+  if (n >= 120 || (!n && eventRates.size >= 20000)) return true;
+  eventRates.set(key, n + 1);
+  return false;
+}
 async function events(request, env) {
   if (request.method !== 'POST') return fail(405, 'invalid_request');
   const body = await readJson(request, 16384);
   if (body instanceof Response) return body;
   const name = text(body.name, 40);
   if (!EVENTS.has(name)) return fail(400, 'invalid_input');
-  const path = safePath(body.path);
-  const props = body.props && typeof body.props === 'object' && !Array.isArray(body.props) ? body.props : {};
+  const props = body.props || {};
+  const marked = (v) => v.probe || v.synthetic || v.qa_probe || v.is_test || v.self_test || v.own_or_test || v.ownOrTest || v.smoke || v.test || v.test_run_id || v.testRunId ||
+    v.livemode === false || /^(test|sandbox)$/i.test(v.mode);
+  if (request.headers.get('DNT') === '1' || request.headers.get('Sec-GPC') === '1')
+    return json({ ok: true, counted: false });
+  if (eventLimited(request.headers)) return fail(429, 'rate_limited');
+  const probe = request.headers.has('x-shipsite-probe') || request.headers.has('x-shipsite-test') ||
+    request.headers.has('x-shipsite-qa-visit') || marked(body) || marked(props);
+  const path = /^\/(?:privacy\/|terms\/|contact\/|pricing\/|cookies\/|refund\/)?$/.test(body.path) && typeof body.path === 'string' ? body.path : '/';
+  // Keep the kit's short scalars (entrance, referrer host, utm_*, probe, job
+  // outcome, plan ids); identifier-shaped keys never reach the row.
   const clean = {};
-  for (const [k, v] of Object.entries(props).slice(0, 24)) {
-    if (/sid|attempt|checkout|session|token|email|ip|user/i.test(k)) continue;
-    if (typeof v === 'string') clean[k] = v.slice(0, 160);
-    else if (typeof v === 'number' && Number.isFinite(v)) clean[k] = v;
-    else if (typeof v === 'boolean') clean[k] = v;
+  if (props && typeof props === 'object' && !Array.isArray(props)) {
+    for (const [key, value] of Object.entries(props).slice(0, 24)) {
+      if (!/^[a-z][a-z0-9_]{0,39}$/.test(key) || /sid|attempt|checkout|session|token|email|ip|user/i.test(key)) continue;
+      if (typeof value === 'string' && value.length <= 80) clean[key] = value;
+      else if (typeof value === 'number' && Number.isFinite(value)) clean[key] = value;
+      else if (typeof value === 'boolean') clean[key] = value;
+    }
   }
+  if (probe) clean.probe = 1;
   // Aggregate mode: no sid, attempt_id or checkout reference is retained.
   try {
-    await db(env).prepare('INSERT INTO shipsite_events (id,name,path,props,created_at) VALUES (?1,?2,?3,?4,?5)')
-      .bind(id('evt_'), name, path, JSON.stringify(clean), now()).run();
+    await db(env).prepare('INSERT INTO shipsite_events (id,name,path,props,created_at,occurred_at,sid) VALUES (?1,?2,?3,?4,?5,?5,?6)')
+      .bind(id('evt_'), name, path, JSON.stringify(clean), now(), null).run();
     return json({ ok: true });
   } catch { return fail(503, 'storage_unavailable'); }
 }

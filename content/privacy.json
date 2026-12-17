@@ -2,7 +2,7 @@
   "title": "Faceless Video — Privacy Policy",
   "description": "How Faceless Video handles scripts, local media, browser drafts, account email, cookies, and payment records when you edit and export videos.",
   "h1": "Faceless Video Privacy Policy",
-  "heroText": "Faceless Video is an independent site run by its owner. Your scripts and media are processed in your own browser, not uploaded to our servers. We keep only the account and checkout records needed for optional paid plans.",
+  "heroText": "Faceless Video is an independent site run by its owner. Your scripts and media are processed in your own browser, not uploaded to our servers. We keep account and checkout records for optional paid plans. We count page views and exports without identifying visitors.",
   "ctas": [],
   "sections": [
     {
@@ -39,7 +39,7 @@
         },
         {
           "title": "Clearing storage and cookies",
-          "body": "You can delete this site’s cookies or drafts in your browser settings anytime. [MDN’s storage guide](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) also notes that private browsing clears site data when the session ends."
+          "body": "You can delete this site’s cookies or drafts in your browser settings anytime. MDN’s storage guide also notes that private browsing clears site data when the session ends."
         }
       ]
     },
@@ -65,7 +65,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "We count page views, export starts, completions and errors on our own site. Each count includes the page and time, never your script, file names, media or a visitor identifier. These counts use no cookies or browser storage. We skip them when your browser signals Do Not Track or Global Privacy Control."
     }
   ],
   "schema": {

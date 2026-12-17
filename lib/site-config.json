@@ -822,7 +822,7 @@
   },
   "publicSalesAllowed": true,
   "runtimePrivacy": {
-    "analytics": "none",
+    "analytics": "aggregate",
     "requiresConsent": true
   },
   "demandSelectionHash": "72cf73fa32d6df7171425ec43d359f437f173eb5707d298b236877111af92e59",
