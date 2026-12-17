@@ -1,41 +1,25 @@
 {
-  "title": "Faceless Video — Refunds",
-  "description": "The Faceless Video refund policy: what we refund, how to request one through the contact form, and how the money returns to you.",
-  "h1": "Refunds",
-  "heroText": "If we take your money and cannot deliver what the plan promises, you get it back. This page says what we refund and how to ask.",
+  "title": "Refund Policy — Faceless Video",
+  "description": "Refund Policy for Faceless Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Faceless Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "when-we-refund",
-      "title": "When we refund",
-      "body": "We refund a charge when the paid service failed you.",
-      "items": [
-        {
-          "title": "Undelivered features",
-          "body": "A paid feature did not work or was never delivered for the period you paid for."
-        },
-        {
-          "title": "Billing mistakes",
-          "body": "A duplicate or wrong charge, including a renewal after you cancelled."
-        }
-      ]
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "how-to-request",
-      "title": "How to request one",
-      "body": "Send a message through the [contact form](/contact/) with the plan name as listed on [pricing](/pricing/), the charge date and what went wrong. If a cloud AI run failed, tell us what you asked it to make."
-    },
-    {
-      "id": "what-happens-next",
-      "title": "What happens next",
-      "body": "Approved refunds go back to your original payment method through Stripe. Your bank sets how long the credit takes to appear; we confirm by email once the refund is sent."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Faceless Video — Refunds",
-    "url": "https://facelessvideo.org/refund/",
-    "inLanguage": "en"
+    "name": "Refund Policy",
+    "dateModified": "2026-12-17"
   }
 }

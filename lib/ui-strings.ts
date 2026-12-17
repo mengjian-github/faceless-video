@@ -22,9 +22,10 @@ const primary = {
   mainNav: "Main navigation",
   footerNav: "Site pages",
   // editor: script
+  googleLogin: "Sign in with Google",
   scriptLabel: "Your script",
   scriptPlaceholder: "Paste the words you want to say. Each paragraph becomes a scene you can time, reorder and caption.",
-  scriptHint: "One paragraph per scene. Nothing is uploaded.",
+  scriptHint: "Leave a blank line between scenes. Your files stay on this device.",
   splitNotReady: "Add your script",
   splitReady: "Split into scenes",
   trySample: "Try a sample",

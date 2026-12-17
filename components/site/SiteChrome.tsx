@@ -10,6 +10,6 @@ export function SiteHeader({config,currentPath}:Chrome){
  const t=uiStringsFor(config.language)
  const pathname=usePathname()
  const here=(pathname||currentPath||'/').replace(/\/?$/,'/')
- return <><a className="skip" href="#main">{t.skipToContent}</a><Header actions={<AccountArea labels={{signIn:"Sign in with Google"}} />} brand={<Brand config={config}/>} menuLabel={t.menu} links={config.nav.map(l=><a key={l.href} href={l.href} aria-current={here===l.href.replace(/\/?$/,'/')?'page':undefined}>{l.label}</a>)}/></>
+ return <><a className="skip" href="#main">{t.skipToContent}</a><Header actions={<AccountArea labels={{signIn:t.googleLogin}} />} brand={<Brand config={config}/>} menuLabel={t.menu} links={config.nav.map(l=><a key={l.href} href={l.href} aria-current={here===l.href.replace(/\/?$/,'/')?'page':undefined}>{l.label}</a>)}/></>
 }
 export function SiteFooter({config}:Chrome){return <Footer smallprint={config.footerNote}><Brand config={config}/>{config.footerGroups?.map(g=><nav key={g.title} aria-label={g.title}><strong>{g.title}</strong>{g.links.map(l=><a key={l.href} href={l.href}>{l.label}</a>)}</nav>)}</Footer>}

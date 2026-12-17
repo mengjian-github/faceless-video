@@ -147,22 +147,24 @@ function decodePart(value) {
   return JSON.parse(new TextDecoder().decode(fromBase64Url(value)));
 }
 
-async function verifyIdToken(token, clientId, nonce) {
+async function verifyIdToken({id_token: token, access_token}, clientId, nonce) {
   const parts = String(token || '').split('.');
   if (parts.length !== 3) throw new Error('invalid_id_token');
   const header = decodePart(parts[0]);
   const claims = decodePart(parts[1]);
   if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new Error('invalid_id_token');
 
-  const certificates = await fetch('https://www.googleapis.com/oauth2/v3/certs', { headers: { accept: 'application/json' } });
-  if (!certificates.ok) throw new Error('google_keys_unavailable');
-  const jwks = await certificates.json();
-  const jwk = jwks.keys?.find(key => key.kid === header.kid && key.alg === 'RS256');
-  if (!jwk) throw new Error('invalid_id_token');
-  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-  const signed = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
-  const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, fromBase64Url(parts[2]), signed);
-  if (!valid) throw new Error('invalid_id_token');
+  // Only used with exchangeCode's authenticated, direct HTTPS response,
+  // never with a browser-supplied JWT. Confirm the same subject at UserInfo.
+  if (!access_token || typeof access_token !== 'string') throw new Error('google_exchange_failed');
+  const identity = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+    redirect: 'manual', headers: { authorization: `Bearer ${access_token}`, accept: 'application/json' },
+  });
+  if (identity.status >= 300 && identity.status < 400) throw new Error('invalid_access_token');
+  if (!identity.ok) throw new Error('invalid_access_token');
+  const profile = await identity.json();
+  if (profile.sub !== claims.sub || profile.email !== claims.email || profile.email_verified !== true)
+    throw new Error('invalid_id_token');
 
   const audience = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   const time = Math.floor(Date.now() / 1000);
@@ -182,6 +184,7 @@ async function verifyIdToken(token, clientId, nonce) {
 
 async function exchangeCode(code, env, callback) {
   const response = await fetch('https://oauth2.googleapis.com/token', {
+    redirect: 'manual',
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
     body: new URLSearchParams({
@@ -195,7 +198,7 @@ async function exchangeCode(code, env, callback) {
   if (!response.ok) throw new Error('google_exchange_failed');
   const body = await response.json();
   if (typeof body.id_token !== 'string') throw new Error('google_exchange_failed');
-  return body.id_token;
+  return body;
 }
 
 async function createSession(env, profile) {

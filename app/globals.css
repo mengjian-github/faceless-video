@@ -79,3 +79,17 @@ main .ss-faq,main .ss-faq-item{border:0}main .ss-faq-item+.ss-faq-item{margin-to
 /* The reading measure applies to FAQ answers, not their parent section. */
 main .ss-section.ss-lines > .ss-container:has(.ss-faq),footer.ss-footer.ss-lines > .ss-container{inline-size:100%;max-inline-size:none;margin-inline:0;justify-self:stretch}
 footer.ss-footer .ss-footer-columns{width:100%;max-width:none;margin-inline:0}
+
+/* Daylight cutting desk */
+html:root{--ground:#57dfbf;--surface:#f3fffa;--accent:#103c35;--text:#092e2a;--line:#406860;--muted:#254e47;--radius:7px}
+html body{font-family:'Public Sans',sans-serif;background:var(--surface);color:var(--text);line-height:1.6}
+body :is(h1,h2,h3,.brand){font-family:Figtree,sans-serif;font-weight:800;text-wrap:balance}
+body :is(.ss-header,#editor){background:var(--ground);color:var(--text)}
+body .ss-footer{background:#caf6e9;color:var(--text)}
+#editor .ss-tool{background:var(--surface);color:var(--text);border-radius:16px}
+body .ss-primary{border-radius:7px;background:var(--accent);color:white}
+body .ss-primary:hover{background:#082d27}
+body .ss-primary:active{background:#041f1b;transform:translateY(2px)}
+body .ss-primary[aria-disabled=true]{background:#50746e;color:white;opacity:1}
+.short-answer{padding-block:var(--space-l);background:var(--surface)}
+.short-answer p{max-width:76ch;justify-self:center;text-wrap:pretty}
