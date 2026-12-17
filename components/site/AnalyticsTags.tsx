@@ -1,50 +1,86 @@
-'use client'
-import { useEffect } from 'react'
-import config from '../../lib/site-config.json'
-import { isPreviewDeployment } from '../../lib/site-config'
-import { privacySignal as doNotTrack, automated } from '../../lib/shipsite-events'
+"use client";
 
-type AnalyticsTagIds = { ga4?: string; plausible?: string | { src: string; domain: string }; clarity?: string; gtm?: string; cloudflare?: string }
+import { useEffect } from "react";
+import { isPreviewDeployment, siteConfig } from "@/lib/site-config";
 
-// The owner's analytics ids live in lib/site-config.json under analyticsTags,
-// kept current by Shipsite from the owner's configuration; no id is written in
-// this file. Tags load on the live site only, never on a preview build, and
-// never against Do Not Track / Global Privacy Control or an automated browser.
-// Every vendor script is appended as an external element inside useEffect (no
-// inline script element, no dangerouslySetInnerHTML, no next/script).
+type AnalyticsTagIds = {
+  ga4?: string;
+  clarity?: string;
+  cloudflare?: string;
+  gtm?: string;
+  plausible?: { src: string; domain: string };
+};
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+  }
+}
+
 export default function AnalyticsTags() {
   useEffect(() => {
-    if (isPreviewDeployment() || doNotTrack() || automated()) return
-    const tags: AnalyticsTagIds = (config as { analyticsTags?: AnalyticsTagIds }).analyticsTags || {}
-    const safeId = (v: unknown) => (typeof v === 'string' && /^[A-Za-z0-9_-]{3,64}$/.test(v) ? v : '')
-    const add = (src: string, attrs: Record<string, string> = {}) => {
-      const el = document.createElement('script')
-      el.async = true
-      el.src = src
-      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
-      document.head.appendChild(el)
-    }
-    const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void }
-    const ga4 = safeId(tags.ga4)
+    if (isPreviewDeployment()) return;
+
+    const tags = (siteConfig as typeof siteConfig & { analyticsTags?: AnalyticsTagIds }).analyticsTags ?? {};
+    const safeId = (value: unknown) =>
+      typeof value === "string" && /^[A-Za-z0-9_-]{3,64}$/.test(value) ? value : "";
+
+    const appendOnce = (src: string, attributes: Record<string, string> = {}) => {
+      const alreadyLoaded = Array.from(document.scripts).some(
+        (script) => script.src === src || script.getAttribute("src") === src,
+      );
+      if (alreadyLoaded) return;
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      for (const [name, value] of Object.entries(attributes)) script.setAttribute(name, value);
+      document.head.appendChild(script);
+    };
+
+    const ga4 = safeId(tags.ga4);
     if (ga4) {
-      w.dataLayer = w.dataLayer || []
-      w.gtag = function () { (w.dataLayer as unknown[]).push(arguments) }
-      w.gtag('js', new Date())
-      w.gtag('config', ga4)
-      add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4))
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", ga4);
+      appendOnce(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`);
     }
-    const gtm = safeId(tags.gtm)
+
+    const clarity = safeId(tags.clarity);
+    if (clarity) {
+      window.clarity = window.clarity || function () {
+        const current = window.clarity;
+        if (!current) return;
+        current.q = current.q || [];
+        current.q.push(arguments);
+      };
+      appendOnce(`https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`);
+    }
+
+    const gtm = safeId(tags.gtm);
     if (gtm) {
-      w.dataLayer = w.dataLayer || []
-      ;(w.dataLayer as unknown[]).push({ 'gtm.start': Date.now(), event: 'gtm.js' })
-      add('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm))
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendOnce(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`);
     }
-    const clarity = safeId(tags.clarity)
-    if (clarity) add('https://www.clarity.ms/tag/' + encodeURIComponent(clarity))
-    if (typeof tags.plausible === 'string') add('https://plausible.io/js/script.js', { 'data-domain': window.location.hostname })
-    else if (tags.plausible) add(tags.plausible.src, { 'data-domain': tags.plausible.domain })
-    const cf = safeId(tags.cloudflare)
-    if (cf) add('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: cf }) })
-  }, [])
-  return null
+
+    const cloudflare = safeId(tags.cloudflare);
+    if (cloudflare) {
+      appendOnce("https://static.cloudflareinsights.com/beacon.min.js", {
+        "data-cf-beacon": JSON.stringify({ token: cloudflare }),
+      });
+    }
+
+    const plausible = tags.plausible;
+    if (plausible?.src && plausible.domain) {
+      appendOnce(plausible.src, { "data-domain": plausible.domain });
+    }
+  }, []);
+
+  return null;
 }
