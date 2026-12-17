@@ -1,0 +1,16 @@
+{
+  "name": "Faceless Video",
+  "short_name": "Faceless Video",
+  "description": "Turn a script into editable scenes, add your own media and sound, and download a video from your browser. No sign-in or watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#43e1cd",
+  "theme_color": "#43e1cd",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

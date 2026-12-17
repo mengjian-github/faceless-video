@@ -1,0 +1,1 @@
+export function PolicyText({text}:{text:string}){return <>{text.split(/\n+/).map((line,i)=><p key={i}>{line.split(/(\[[^\]]+\]\(\/[^)]*\))/).map((part,j)=>{const m=part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);return m?<a key={j} href={m[2]}>{m[1]}</a>:part})}</p>)}</>}

@@ -1,0 +1,96 @@
+{
+  "title": "Faceless Video — Pricing",
+  "description": "Compare the free browser editor with Creator and Studio plan options and see their monthly and yearly prices.",
+  "h1": "Pricing",
+  "heroText": "Use the free editor to turn a script into editable scenes. Creator and Studio are for repeat projects where you want to try more versions and styles.",
+  "ctas": [
+    {
+      "label": "Make a video for free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans and billing periods",
+      "body": "Paid plans are not available to purchase on this site.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Edit and export in your browser without an account or watermark."
+        },
+        {
+          "title": "Creator",
+          "body": "$7 for your first month for new customers, then $9/month."
+        },
+        {
+          "title": "Creator (yearly)",
+          "body": "$7.50/month equivalent, billed $90 yearly. Save about 17% against the regular monthly price."
+        },
+        {
+          "title": "Studio",
+          "body": "$18 a month."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15/month equivalent, billed $180 yearly. Save about 17% against monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare paid allowances",
+      "body": "The allowances apply to both billing periods.",
+      "table": {
+        "columns": [
+          "Allowance",
+          "Creator",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Usage per month",
+              "30",
+              "90"
+            ]
+          },
+          {
+            "cells": [
+              "Versions per batch",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "cells": [
+              "Style presets",
+              "3",
+              "12"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does annual billing mean I pay each month?",
+      "answer": "No. The monthly equivalent helps you compare prices; the yearly price is charged for the full year."
+    },
+    {
+      "question": "How do I ask about cancelling a subscription?",
+      "answer": "Use the [contact form](/contact/) if you have a subscription question. Include the plan and any order reference you have."
+    },
+    {
+      "question": "What if I see a charge I don't recognise?",
+      "answer": "Follow the steps on the [refunds page](/refund/) so the site owner can check whether the charge came from this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://facelessvideo.org/pricing/"
+  }
+}
