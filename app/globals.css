@@ -69,8 +69,11 @@
 .contact aside h2{font-size:24px;margin-bottom:8px}
 .offers .recommended{justify-self:start;background:#073d47;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}.offers article.popular{background:#dcfaf6}
 @media(min-width:900px){.supportLayout{grid-template-columns:1.15fr .85fr;align-items:start}}
-@media(max-width:600px){.policy,.pricing,.contact{padding-inline:18px}.offers{grid-template-columns:1fr}.desk textarea#script{height:150px;font-size:17px;padding:14px}.picker{grid-template-columns:auto 1fr;justify-items:start;align-items:center}.ss-hero{padding-block:20px}.ss-hero h1{font-size:32px}.ss-hero p{font-size:16px}}
+@media(max-width:600px){.offers{grid-template-columns:1fr}.desk textarea#script{height:150px;font-size:17px;padding:14px}.picker{grid-template-columns:auto 1fr;justify-items:start;align-items:center}.ss-hero{padding-block:20px}.ss-hero h1{font-size:32px}.ss-hero p{font-size:16px}}
 main .ss-faq,main .ss-faq-item{border:0}main .ss-faq-item+.ss-faq-item{margin-top:12px}main .ss-section p{max-width:78ch}.monitor small{overflow-wrap:anywhere}
 .desk button.jump{width:100%;text-align:left;overflow-wrap:anywhere;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
 
 :root:root{--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] minmax(0,var(--ss-feature)) [content-end feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
+/* The reading measure applies to FAQ answers, not their parent section. */
+main .ss-section.ss-lines > .ss-container:has(.ss-faq),footer.ss-footer.ss-lines > .ss-container{inline-size:100%;max-inline-size:none;margin-inline:0;justify-self:stretch}
+footer.ss-footer .ss-footer-columns{width:100%;max-width:none;margin-inline:0}
