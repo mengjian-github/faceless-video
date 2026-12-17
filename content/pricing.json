@@ -127,8 +127,12 @@
       "answer": "From your account, anytime. You keep paid access until the end of the period you already paid for, and nothing is charged after that."
     },
     {
+      "question": "Can I get a full refund?",
+      "answer": "Within 14 days of a charge, you can request a full refund through the [contact form](/contact/) if you haven’t used the paid allowance that charge covers. Used periods or allowances aren’t refundable unless required by law. Your consumer rights still apply. See the [refund policy](/refund/)."
+    },
+    {
       "question": "What if a paid feature does not work?",
-      "answer": "We refund what we could not deliver. The [refund policy](/refund/) sets out what qualifies, and you request one through the [contact form](/contact/)."
+      "answer": "If a fault of ours prevents a paid feature from working, you can request a proportional refund. The [refund policy](/refund/) sets out what qualifies, and you request one through the [contact form](/contact/)."
     },
     {
       "question": "Do you see my card details?",
@@ -165,10 +169,18 @@
           },
           {
             "@type": "Question",
+            "name": "Can I get a full refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Within 14 days of a charge, you can request a full refund through the contact form if you haven’t used the paid allowance that charge covers. Used periods or allowances aren’t refundable unless required by law. Your consumer rights still apply. See the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What if a paid feature does not work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We refund what we could not deliver. The refund policy sets out what qualifies, and you request one through the contact form."
+              "text": "If a fault of ours prevents a paid feature from working, you can request a proportional refund. The refund policy sets out what qualifies, and you request one through the contact form."
             }
           },
           {
