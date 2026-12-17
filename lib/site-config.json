@@ -897,9 +897,9 @@
       "Split a pasted script into reorderable timed scenes, mix local images, clips, narration and music, and preview and export captioned 9:16 or 16:9 video with sound as a supported MP4 or WebM file."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "none",
     "requiresConsent": true
@@ -1019,12 +1019,5 @@
   ],
   "footerNote": "Faceless Video is independent of Faceless.video, YouTube and TikTok.",
   "contactEmail": "hello@facelessvideo.org",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  }
+  "attribution": false
 }

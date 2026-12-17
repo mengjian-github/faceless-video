@@ -274,9 +274,9 @@ async function me(request, env) {
   if (!env.DB) return fail(503, 'storage_unavailable');
   try {
     const tokenHash = await digest(token);
-    const row = await env.DB.prepare(`SELECT s.id AS session_id,s.expires_at,s.user_email,u.name,u.picture,u.plan
+    const row = await env.DB.prepare(`SELECT s.id AS session_id,s.expires_at,s.user_email,u.name,u.picture,COALESCE(b.tier,u.plan) AS plan
       FROM shipsite_sessions s LEFT JOIN shipsite_users u
-      ON u.provider='google' AND u.provider_subject=s.user_sub WHERE s.token_hash=?1`).bind(tokenHash).first();
+      ON u.provider='google' AND u.provider_subject=s.user_sub LEFT JOIN billing_accounts b ON b.account=s.user_email WHERE s.token_hash=?1`).bind(tokenHash).first();
     if (!row || new Date(row.expires_at).getTime() <= Date.now()) {
       if (row?.session_id) await env.DB.prepare('DELETE FROM shipsite_sessions WHERE id=?1').bind(row.session_id).run();
       return withCookies(fail(401, 'not_signed_in'), [clearCookie(SESSION_COOKIE), clearCookie(HINT_COOKIE, false)]);
