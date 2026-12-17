@@ -4,7 +4,7 @@ import config from '../../lib/site-config.json'
 import { isPreviewDeployment } from '../../lib/site-config'
 import { privacySignal as doNotTrack, automated } from '../../lib/shipsite-events'
 
-type AnalyticsTagIds = { ga4?: string; plausible?: string; clarity?: string; gtm?: string; cloudflare?: string }
+type AnalyticsTagIds = { ga4?: string; plausible?: { src: string; domain: string }; clarity?: string; gtm?: string; cloudflare?: string }
 
 // The owner's analytics ids live in lib/site-config.json under analyticsTags,
 // kept current by Shipsite from the owner's configuration; no id is written in
@@ -41,7 +41,10 @@ export default function AnalyticsTags() {
     }
     const clarity = safeId(tags.clarity)
     if (clarity) add('https://www.clarity.ms/tag/' + encodeURIComponent(clarity))
-    if (tags.plausible) add('https://plausible.io/js/script.js', { 'data-domain': window.location.hostname })
+    const plausible = tags.plausible
+    if (plausible?.src && plausible.domain && new URL(plausible.src).protocol === 'https:') {
+      add(plausible.src, { 'data-domain': plausible.domain })
+    }
     const cf = safeId(tags.cloudflare)
     if (cf) add('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: cf }) })
   }, [])
