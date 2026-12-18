@@ -8,7 +8,7 @@
     {
       "id": "the-service",
       "title": "What the service is",
-      "body": "Faceless Video turns a pasted script into editable scenes you can rearrange, preview and export in your browser. Paid plans add cloud AI drafting, described on the [pricing page](/pricing/)."
+      "body": "Faceless Video turns a pasted script into editable scenes you can rearrange, preview and export in your browser. Paid plans add local batch editing, described on the [pricing page](/pricing/)."
     },
     {
       "id": "your-content",
@@ -30,7 +30,7 @@
         },
         {
           "title": "No abuse",
-          "body": "Do not attempt to disrupt the site, resell access, or misuse the paid cloud AI features."
+          "body": "Do not attempt to disrupt the site, resell access, or misuse the paid batch features."
         }
       ]
     },

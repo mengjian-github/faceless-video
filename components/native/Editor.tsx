@@ -1,4 +1,5 @@
 "use client"
+import {Batch} from './Batch'
 import {useEffect,useRef,useState} from 'react'
 import {PrimaryAction} from '../Layout'
 import {type Cut,type Scene,type Media,draw,load,locate,lengthOf,runFilm} from './film'
@@ -32,6 +33,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" className="quiet" onClick={()=>{setScript(u.sampleScript);warn('')}}>{u.trySample}</button>}</div>
  <textarea id="script" data-tool-input="script" ref={scriptBox} value={script} placeholder={u.scriptPlaceholder} onChange={e=>{setScript(e.target.value);warn('')}}/>
  {!ready&&<small>{u.scriptHint}</small>}
+ {ready&&<Batch cut={cut} apply={update} disabled={busy||playing||mode==="loading"}/>}
  {error===u.errorNoScript&&<p role="alert">{error}</p>}
  <div className={drag?'picker over':'picker'} onDragOver={e=>{e.preventDefault();hover(true)}} onDragLeave={()=>hover(false)} onDrop={e=>{e.preventDefault();hover(false);void files(e.dataTransfer.files)}}>
  <input hidden ref={pick} data-tool-input="media" id="media" aria-label={u.mediaLabel} type="file" multiple accept="image/*,video/*,audio/*" onChange={e=>e.target.files&&void files(e.target.files)}/>

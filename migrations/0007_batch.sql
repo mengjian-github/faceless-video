@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS batch_usage(account TEXT NOT NULL,month TEXT NOT NULL,uses INTEGER NOT NULL,PRIMARY KEY(account,month));

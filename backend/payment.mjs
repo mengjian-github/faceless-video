@@ -100,14 +100,15 @@ export async function handlePaymentRequest(request, env) {
   const plan = priceFor(env, planKey);
   if (!plan) return json({ error: "invalid_plan" }, 400);
   const account = await readAccount(request, env);
-  if (!account) return new Response(null, { status: 303, headers: { Location: `${url.origin}/api/auth/google?return_to=${encodeURIComponent(`/pricing/?plan=${plan.tier}`)}` } });
+  if (!account && url.searchParams.has("auth_error")) return Response.redirect(`${url.origin}/pricing/`,303);
+  if (!account) return new Response(null, { status: 303, headers: { Location: `${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${planKey}`)}` } });
   if (!env.DB || !env.SHIPSITE_PROJECT_ID) return json({ error: "stripe_not_connected" }, 503);
   const project = env.SHIPSITE_PROJECT_ID;
   const customer = await resolveCustomer(env, account.account, account.email);
   const subscriptions = await stripeRequest(env, "GET", `subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=100`);
   const firstPurchase = !(subscriptions.data || []).some((subscription) => subscription.status !== "incomplete_expired");
-  const coupon = firstPurchase && (plan.tier === "creator" ? env.STRIPE_COUPON_CREATOR_INTRO : env.STRIPE_COUPON_STUDIO_INTRO);
-  const period = planKey.endsWith("-annual") ? "annual" : "monthly";
+  const coupon = firstPurchase && planKey === "creator" && plan.coupon;
+  const period = planKey.endsWith("-year") ? "annual" : "monthly";
   const amount = coupon && plan.tier === "creator" && period === "monthly" ? 700 : normalAmounts[period][plan.tier];
   const regularAmount = normalAmounts[period][plan.tier];
   const localOrder = `fv_${randomUUID()}`;
@@ -127,12 +128,10 @@ export async function handlePaymentRequest(request, env) {
     "line_items[0][price]": plan.price, "line_items[0][quantity]": "1",
     "metadata[shipsite_project_id]": project,
     "subscription_data[metadata][shipsite_project_id]": project,
-    "payment_intent_data[metadata][shipsite_project_id]": project,
   };
   for (const [key, value] of Object.entries(metadata)) {
     params[`metadata[${key}]`] = value;
     params[`subscription_data[metadata][${key}]`] = value;
-    params[`payment_intent_data[metadata][${key}]`] = value;
   }
   if (coupon) params["discounts[0][coupon]"] = coupon;
   const session = await stripeRequest(env, "POST", "checkout/sessions", params);

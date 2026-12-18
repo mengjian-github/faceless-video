@@ -131,8 +131,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Faceless Video — Pricing: Free Editor, Cloud AI Plans",
-      "description": "Faceless Video pricing: the browser editor is free; paid plans add cloud AI drafting with monthly or yearly billing and an intro first month.",
+      "title": "Faceless Video — Pricing: Free Editor, Local Batch Plans",
+      "description": "Faceless Video pricing: the browser editor is free; paid plans add local batch editing with monthly or yearly billing and an intro first month.",
       "index": false,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -829,9 +829,9 @@
   "assetPlan": [
     {
       "path": "/images/entities/cloud-ai-uses-per-month.svg",
-      "subject": "Cloud AI uses per month",
+      "subject": "Batches per month",
       "purpose": "",
-      "alt": "Cloud AI uses per month",
+      "alt": "Batches per month",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -840,7 +840,7 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Cloud AI uses per month",
+      "recordKey": "Batches per month",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null

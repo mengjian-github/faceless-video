@@ -1,8 +1,8 @@
 {
-  "title": "Faceless Video — Pricing: Free Editor, Cloud AI Plans",
-  "description": "Faceless Video pricing: the browser editor is free; paid plans add cloud AI drafting with monthly or yearly billing and an intro first month.",
+  "title": "Faceless Video — Pricing: Free Editor, Local Batch Plans",
+  "description": "Faceless Video pricing: the browser editor is free; paid plans add local batch editing with monthly or yearly billing and an intro first month.",
   "h1": "Faceless Video pricing",
-  "heroText": "For creators who post regularly and want cloud AI to draft videos for them. The browser editor works the same on every plan.",
+  "heroText": "Compare two cuts per batch with Creator or four with Studio. Editing and exporting a single video stays free.",
   "ctas": [
     {
       "label": "Start free in the editor",
@@ -54,26 +54,26 @@
         },
         {
           "title": "Creator — for one channel, posted weekly",
-          "body": "$7 for your first month for new customers, then $9/month. Cloud AI drafts videos for you to finish by hand. 30 uses a month · 2 versions per batch · 3 style presets."
+          "body": "$7 for your first month for new customers, then $9/month. Compare cuts of the same script in your browser. 30 batches a month · 2 versions per batch · 3 style presets."
         },
         {
           "title": "Creator — for one channel, posted weekly",
-          "body": "$7.50/mo, save 17%, billed $90 yearly. Cloud AI drafts videos for you to finish by hand. 30 uses a month · 2 versions per batch · 3 style presets."
+          "body": "$7.50/mo, save 17%, billed $90 yearly. Compare cuts of the same script in your browser. 30 batches a month · 2 versions per batch · 3 style presets."
         },
         {
           "title": "Studio — for several channels or client work",
-          "body": "$18/month. Draft a week of posts in one sitting. 90 uses a month · 4 versions per batch · 12 style presets."
+          "body": "$18/month. Draft a week of posts in one sitting. 90 batches a month · 4 versions per batch · 12 style presets."
         },
         {
           "title": "Studio — for several channels or client work",
-          "body": "$15/mo, save 17%, billed $180 yearly. Draft a week of posts in one sitting. 90 uses a month · 4 versions per batch · 12 style presets."
+          "body": "$15/mo, save 17%, billed $180 yearly. Draft a week of posts in one sitting. 90 batches a month · 4 versions per batch · 12 style presets."
         }
       ]
     },
     {
       "id": "batch-example",
       "title": "One ice-cube video, four scenes",
-      "body": "Try the ice-cube script in the free editor. Each paragraph becomes a scene in the same video. For comparison, suppose you wanted four different cuts of the entire video.",
+      "body": "Try the ice-cube script in the free editor. Each paragraph becomes a scene in the same video. On Creator, open Compare styles in a batch and start with Midnight. One batch gives you two versions: white captions on navy (Midnight) and dark captions on cream (Paper). Select either to preview and export. Each batch counts as one use, not one use per scene.",
       "steps": [
         {
           "title": "Check the arithmetic",
@@ -94,7 +94,7 @@
       "title": "What separates the plans",
       "body": "The paid plans differ only in volume.",
       "table": {
-        "caption": "Cloud AI allowances by plan",
+        "caption": "Local batch allowances by plan",
         "columns": [
           "Allowance",
           "Free",
@@ -104,7 +104,7 @@
         "rows": [
           {
             "cells": [
-              "Cloud AI uses per month",
+              "Batches per month",
               "—",
               "30",
               "90"

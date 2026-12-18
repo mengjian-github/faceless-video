@@ -117,10 +117,10 @@ async function events(request, env) {
 function plans() {
   return { ok: true, plan: 'free', publicSalesAllowed: true, plans: [
     { id: 'free', name: 'Free', price_usd: 0, period: 'month', available: true, limits: { usage_per_month: 0, versions_per_batch: 1, style_presets: 0 }, entitlements: ['Local editing', 'Local exports', 'No account required'] },
-    { id: 'creator', name: 'Creator', price_usd: 9, period: 'month', annual_usd: 90, available: true, limits: { usage_per_month: 30, versions_per_batch: 2, style_presets: 3 }, entitlements: ['30 finished versions a month', '2 tailored versions per batch', '3 reusable style presets'] },
-    { id: 'creator-year', name: 'Creator (annual)', price_usd: 90, period: 'year', available: true, limits: { usage_per_month: 30, versions_per_batch: 2, style_presets: 3 }, entitlements: ['30 finished versions a month', '2 tailored versions per batch', '3 reusable style presets'] },
-    { id: 'studio', name: 'Studio', price_usd: 18, period: 'month', annual_usd: 180, available: true, limits: { usage_per_month: 90, versions_per_batch: 4, style_presets: 12 }, entitlements: ['90 finished versions a month', '4 tailored versions per batch', '12 reusable style presets'] },
-    { id: 'studio-year', name: 'Studio (annual)', price_usd: 180, period: 'year', available: true, limits: { usage_per_month: 90, versions_per_batch: 4, style_presets: 12 }, entitlements: ['90 finished versions a month', '4 tailored versions per batch', '12 reusable style presets'] },
+    { id: 'creator', name: 'Creator', price_usd: 9, period: 'month', annual_usd: 90, available: true, limits: { usage_per_month: 30, versions_per_batch: 2, style_presets: 3 }, entitlements: ['30 batches a month', '2 tailored versions per batch', '3 reusable style presets'] },
+    { id: 'creator-year', name: 'Creator (annual)', price_usd: 90, period: 'year', available: true, limits: { usage_per_month: 30, versions_per_batch: 2, style_presets: 3 }, entitlements: ['30 batches a month', '2 tailored versions per batch', '3 reusable style presets'] },
+    { id: 'studio', name: 'Studio', price_usd: 18, period: 'month', annual_usd: 180, available: true, limits: { usage_per_month: 90, versions_per_batch: 4, style_presets: 12 }, entitlements: ['90 batches a month', '4 tailored versions per batch', '12 reusable style presets'] },
+    { id: 'studio-year', name: 'Studio (annual)', price_usd: 180, period: 'year', available: true, limits: { usage_per_month: 90, versions_per_batch: 4, style_presets: 12 }, entitlements: ['90 batches a month', '4 tailored versions per batch', '12 reusable style presets'] },
   ] };
 }
 
@@ -130,6 +130,18 @@ export async function handleApi(request, env) {
   if (path === '/api/_site/events') return events(request, env);
   const auth = await handleAuth(request, env, path);
   if (auth) return auth;
+  if (path === '/api/pay/batch') {
+    if (request.method !== 'POST' || request.headers.get('origin') !== new URL(request.url).origin) return json({ok:false},403);
+    const session = await handleAuth(new Request(request.url,{headers:request.headers}),env,'/api/auth/me');
+    if (!session.ok) return json({ok:false},401);
+    const {user,plan} = await session.json();
+    const limit = plans().plans.find(p=>p.id===plan)?.limits.usage_per_month;
+    if (!user?.email || !limit) return json({ok:false},403);
+    const row = await env.DB.prepare(`INSERT INTO batch_usage(account,month,uses) VALUES(?1,?2,1)
+      ON CONFLICT(account,month) DO UPDATE SET uses=uses+1 WHERE uses<?3 RETURNING uses`)
+      .bind(user.email.toLowerCase(),new Date().toISOString().slice(0,7),limit).first();
+    return row ? json({ok:true,remaining:limit-row.uses}) : json({ok:false},429);
+  }
   if (path === '/api/pay/plan') {
     const result=plans();
     const session=await handleAuth(request,env,'/api/auth/me');
