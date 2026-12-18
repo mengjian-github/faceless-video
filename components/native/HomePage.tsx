@@ -21,12 +21,23 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   </div>
 </Section>
 <Section title="Try it with your own recording" band>
+  <h3>How to make faceless TikTok videos from a screen recording</h3>
+  <p>Show one action and give viewers time to check the result. Here’s how the two captions line up with the 9:16 cut above.</p>
+  <div className="ss-scroll">
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Script</th><th scope="col">On screen</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0–2 s</th><td>Split the script.</td><td>“Plan the route.” and “Pack the bags.” appear as separate paragraphs.</td></tr>
+        <tr><th scope="row">2–6 s</th><td>Check both scenes.</td><td>The recording scrolls to <strong>Scenes (2)</strong> and holds on the two entries.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <ol className="steps">
-    <li><strong>Paste your script</strong><p>Leave a blank line between captions. For this cut, the first paragraph is “Split the script.” and the second is “Check both scenes.”</p></li>
-    <li><strong>Match each scene</strong><p>Use Choose files to import your screen clips, then select Split into scenes. Open each scene and pick its recording under Visual for this scene.</p></li>
+    <li><strong>Paste your script</strong><p>Copy the two caption paragraphs, not the travel plans in the recording:</p><p>Split the script.<br /><br />Check both scenes.</p></li>
+    <li><strong>Match each scene</strong><p>Use Choose files to import your screen clips together, then select Split into scenes. Open each scene and pick its recording under Visual for this scene.</p></li>
     <li><strong>Time the change</strong><p>Adjust each scene’s duration in seconds. We used the same file twice: 2 seconds for the action, then 4 seconds for the result. Set Clip start offset to 2 in the second scene so the recording continues instead of restarting.</p></li>
   </ol>
-  <p>Select <strong>Preview</strong> and check that the result stays visible long enough to read.</p>
+  <p>Check that the frame is <strong>9:16</strong>, then select <strong>Preview</strong>. Export and download the video. Play it on mute. Can you read each caption before it changes and count both scenes before the video ends?</p>
   <p><a href="#film">Add your script in the editor</a></p>
   <small>Updated <time dateTime="2026-12-18">December 18, 2026</time></small>
 </Section>
