@@ -10,7 +10,7 @@
       "primary": false
     },
     {
-      "label": "Choose Creator",
+      "label": "Get Creator — $7 first month, then $9/month",
       "href": "/api/pay/checkout?plan=creator",
       "primary": true,
       "action": "checkout",
@@ -26,7 +26,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Choose Studio",
+      "label": "Get Studio — $18/month",
       "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
@@ -43,25 +43,6 @@
     }
   ],
   "sections": [
-    {
-      "id": "batch-example",
-      "title": "Four versions of one ice-cube script",
-      "body": "Before choosing a paid plan, see what its published allowance means for a four-version project. The calculations use the comparison table below; they are not cloud jobs or recorded generation results. The same ice-cube script remains a free local sample.",
-      "steps": [
-        {
-          "title": "Check the arithmetic",
-          "body": "Each version appears once. Add the group sizes to confirm they total four, then compare the division formula with the batch count."
-        },
-        {
-          "title": "Separate grouping from billing",
-          "body": "A batch is a group of versions, not a charge or a cloud job. Billing follows the monthly or yearly terms of the plan you select."
-        },
-        {
-          "title": "Reproduce the source locally",
-          "body": "Open the [editor](/#film) and choose Try a sample. Split the ice-cube script into four scenes, then preview and export in your browser. No account, upload or paid call is required."
-        }
-      ]
-    },
     {
       "id": "plans",
       "title": "Plans",
@@ -86,6 +67,25 @@
         {
           "title": "Studio — for several channels or client work",
           "body": "$15/mo, save 17%, billed $180 yearly. Draft a week of posts in one sitting. 90 uses a month · 4 versions per batch · 12 style presets."
+        }
+      ]
+    },
+    {
+      "id": "batch-example",
+      "title": "One ice-cube video, four scenes",
+      "body": "Try the ice-cube script in the free editor. Each paragraph becomes a scene in the same video. For comparison, suppose you wanted four different cuts of the entire video.",
+      "steps": [
+        {
+          "title": "Check the arithmetic",
+          "body": "Count complete cuts, not scenes. Divide the number of cuts you want by the versions per batch and round up. Changing a scene’s length doesn’t change that estimate."
+        },
+        {
+          "title": "Separate grouping from billing",
+          "body": "A batch is a group of versions, not a charge or a cloud job. Billing follows the monthly or yearly terms of the plan you select."
+        },
+        {
+          "title": "Reproduce the source locally",
+          "body": "Open the [editor](/#film) and choose Try a sample. Split the ice-cube script into four scenes, then preview and export in your browser. No account, upload or paid call is required."
         }
       ]
     },
