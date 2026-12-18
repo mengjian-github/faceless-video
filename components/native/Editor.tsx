@@ -40,7 +40,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  <button className={!ready&&!script.trim()&&!media.length?"ss-primary":undefined} disabled={mode==='loading'} onClick={()=>pick.current?.click()}>{mode==='loading'?u.loading:u.chooseFiles}</button><small>{u.mediaHint}</small></div>
  {error&&error!==u.errorNoScript&&mode!=='error'&&<p role="alert">{error}</p>}
  {media.length>0&&<div className="assets">{media.map(m=><div key={m.url} data-media className="inline">{m.name}<button aria-label={u.mediaRemove+' '+m.name} onClick={()=>{URL.revokeObjectURL(m.url);update({media:media.filter(a=>a!==m),music:cut.music===m.name?'':cut.music,narration:cut.narration===m.name?'':cut.narration,scenes:scenes.map(s=>({...s,asset:s.asset===m.name?'':s.asset,voice:s.voice===m.name?'':s.voice}))})}}>×</button></div>)}</div>}
- {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={split}>{script.trim()?u.splitReady:u.splitNotReady}</PrimaryAction>:<button onClick={split}>{u.splitReady}</button>}
+ {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={split}><span className="action-label" data-ready-label={u.splitReady}><span>{script.trim()?u.splitReady:u.splitNotReady}</span></span></PrimaryAction>:<button onClick={split}>{u.splitReady}</button>}
  </fieldset>
  {ready&&<><div className="monitor" data-tool-output>
  {cut.music&&media.some(m=>m.name===cut.music)&&<small data-media>{u.assignMusic}: {cut.music}</small>}<canvas ref={canvas} width={w} height={h} aria-label={u.previewLabel}/>

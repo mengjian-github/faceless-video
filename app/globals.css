@@ -111,7 +111,10 @@ body .ss-footer{background:#caf6e9;color:var(--text)}
 body .ss-primary{border-radius:7px;background:var(--accent);color:white}
 body .ss-primary:hover{background:#082d27}
 body .ss-primary:active{background:#041f1b;transform:translateY(2px)}
-body .ss-primary[aria-disabled=true]{background:transparent;color:#466d72;opacity:1;justify-self:center;padding:8px 14px;cursor:not-allowed}.desk fieldset:has(.assets) textarea#script:placeholder-shown{border-color:var(--accent);outline:2px solid var(--accent)}
+.ss-primary .action-label{display:grid;place-items:center}
+.ss-primary .action-label::before{content:attr(data-ready-label);visibility:hidden}
+.ss-primary .action-label::before,.ss-primary .action-label>span{grid-area:1/1}
+body .ss-primary[aria-disabled=true]{background:transparent;color:#466d72;opacity:1;justify-self:center;cursor:not-allowed}.desk fieldset:has(.assets) textarea#script:placeholder-shown{border-color:var(--accent);outline:2px solid var(--accent)}
 .short-answer{padding-block:var(--space-l);background:var(--surface)}
 .short-answer p{max-width:76ch;justify-self:center;text-wrap:pretty}
 /* Align full-width section containers. Keep the editor's inner field inset. */
