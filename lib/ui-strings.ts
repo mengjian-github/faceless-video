@@ -85,7 +85,7 @@ const primary = {
   exportDone: "Your video is ready.",
   exportFormat: "Format",
   exportCancel: "Cancel export",
-  downloadAgain: "Download again",
+  downloadAgain: "Download",
   resetEditor: "Start over",
   // errors
   errorNoScript: "Paste a script first, then split it into scenes.",
