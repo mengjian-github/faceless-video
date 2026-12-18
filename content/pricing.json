@@ -44,6 +44,25 @@
   ],
   "sections": [
     {
+      "id": "batch-example",
+      "title": "Four versions of one ice-cube script",
+      "body": "Before choosing a paid plan, see what its published allowance means for a four-version project. The calculations use the comparison table below; they are not cloud jobs or recorded generation results. The same ice-cube script remains a free local sample.",
+      "steps": [
+        {
+          "title": "Check the arithmetic",
+          "body": "Each version appears once. Add the group sizes to confirm they total four, then compare the division formula with the batch count."
+        },
+        {
+          "title": "Separate grouping from billing",
+          "body": "A batch is a group of versions, not a charge or a cloud job. Billing follows the monthly or yearly terms of the plan you select."
+        },
+        {
+          "title": "Reproduce the source locally",
+          "body": "Open the [editor](/#film) and choose Try a sample. Split the ice-cube script into four scenes, then preview and export in your browser. No account, upload or paid call is required."
+        }
+      ]
+    },
+    {
       "id": "plans",
       "title": "Plans",
       "body": "Pick the plan that matches how often you post. Billing opens monthly; yearly is shown as a monthly equivalent.",
