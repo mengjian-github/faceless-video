@@ -145,7 +145,10 @@ export async function handleApi(request, env) {
   if (path === '/api/pay/plan') {
     const result=plans();
     const session=await handleAuth(request,env,'/api/auth/me');
-    if(session.ok) result.plan=(await session.json()).plan;
+    const id=session.ok ? (await session.json()).plan : 'free';
+    const current=result.plans.find(p=>p.id===id) ?? result.plans.find(p=>p.id==='free');
+    result.plan=current.id;
+    result.limits=current.limits;
     return json(result);
   }
   if(path.startsWith('/api/pay/')) {

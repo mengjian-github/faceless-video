@@ -27,8 +27,8 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
     <table>
       <thead><tr><th scope="col">Time</th><th scope="col">Script</th><th scope="col">On screen</th></tr></thead>
       <tbody>
-        <tr><th scope="row">0–2 s</th><td>Split the script.</td><td>“Plan the route.” and “Pack the bags.” appear as separate paragraphs.</td></tr>
-        <tr><th scope="row">2–6 s</th><td>Check both scenes.</td><td>The recording scrolls to <strong>Scenes (2)</strong> and holds on the two entries.</td></tr>
+        <tr><th scope="row" className="time-label">0–2 s</th><td>Split the script.</td><td>“Plan the route.” and “Pack the bags.” appear as separate paragraphs.</td></tr>
+        <tr><th scope="row" className="time-label">2–6 s</th><td>Check both scenes.</td><td>The recording scrolls to <strong>Scenes (2)</strong> and holds on the two entries.</td></tr>
       </tbody>
     </table>
   </div>
