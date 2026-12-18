@@ -21,7 +21,7 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   </div>
 </Section>
 <Section title="Try it with your own recording" band>
-  <h3>How to make faceless TikTok videos from a screen recording</h3>
+  <details className="ss-faq-item"><summary>How to make faceless TikTok videos from a screen recording</summary><div className="ss-faq-answer">
   <p>Show one action and give viewers time to check the result. Here’s how the two captions line up with the 9:16 cut above.</p>
   <div className="ss-scroll">
     <table>
@@ -39,7 +39,7 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   </ol>
   <p>Check that the frame is <strong>9:16</strong>, then select <strong>Preview</strong>. Export and download the video. Play it on mute. Can you read each caption before it changes and count both scenes before the video ends?</p>
   <p><a href="#film">Add your script in the editor</a></p>
-  <small>Updated <time dateTime="2026-12-18">December 18, 2026</time></small>
+  <small>Updated <time dateTime="2026-12-18">December 18, 2026</time></small></div></details>
 </Section>
-{c.sections.map((s,i)=><Section key={s.id} id={s.id} title={s.title} band={i%2!==0}><p>{inline(s.body)}</p>{s.steps&&<ol className="steps">{s.steps.map((text,j)=><li key={j}><strong>{text.title}</strong><p>{inline(text.body)}</p></li>)}</ol>}{s.items&&<Points items={(s.items as unknown as (string|{title?:string;body?:string})[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/>}</Section>)}
+<Section><div className="ss-faq">{c.sections.map(s=><details className="ss-faq-item" key={s.id} id={s.id}><summary>{s.title}</summary><div className="ss-faq-answer"><p>{inline(s.body)}</p>{s.steps&&<ol className="steps">{s.steps.map((text,j)=><li key={j}><strong>{text.title}</strong><p>{inline(text.body)}</p></li>)}</ol>}{s.items&&<Points items={(s.items as unknown as (string|{title?:string;body?:string})[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/>}</div></details>)}</div></Section>
 {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}<Closing title="Ready to make your first cut?" action={<a className="ss-primary" href="#film">Add your script</a>}/></main><SiteFooter config={config}/></>}

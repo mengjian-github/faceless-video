@@ -37,7 +37,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  {error===u.errorNoScript&&<p role="alert">{error}</p>}
  <div className={drag?'picker over':'picker'} onDragOver={e=>{e.preventDefault();hover(true)}} onDragLeave={()=>hover(false)} onDrop={e=>{e.preventDefault();hover(false);void files(e.dataTransfer.files)}}>
  <input hidden ref={pick} data-tool-input="media" id="media" aria-label={u.mediaLabel} type="file" multiple accept="image/*,video/*,audio/*" onChange={e=>e.target.files&&void files(e.target.files)}/>
- <button disabled={mode==='loading'} onClick={()=>pick.current?.click()}>{mode==='loading'?u.loading:u.chooseFiles}</button><small>{u.mediaHint}</small></div>
+ <button className={!ready&&!script.trim()&&!media.length?"ss-primary":undefined} disabled={mode==='loading'} onClick={()=>pick.current?.click()}>{mode==='loading'?u.loading:u.chooseFiles}</button><small>{u.mediaHint}</small></div>
  {error&&error!==u.errorNoScript&&mode!=='error'&&<p role="alert">{error}</p>}
  {media.length>0&&<div className="assets">{media.map(m=><div key={m.url} data-media className="inline">{m.name}<button aria-label={u.mediaRemove+' '+m.name} onClick={()=>{URL.revokeObjectURL(m.url);update({media:media.filter(a=>a!==m),music:cut.music===m.name?'':cut.music,narration:cut.narration===m.name?'':cut.narration,scenes:scenes.map(s=>({...s,asset:s.asset===m.name?'':s.asset,voice:s.voice===m.name?'':s.voice}))})}}>×</button></div>)}</div>}
  {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={split}>{script.trim()?u.splitReady:u.splitNotReady}</PrimaryAction>:<button onClick={split}>{u.splitReady}</button>}
