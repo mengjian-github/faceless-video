@@ -6,11 +6,11 @@ import { processPaymentEvent, verifyStripeSignature } from "./payment-events.mjs
 export const PAYMENT_BASE = "https://api.stripe.com";
 const json = (body, status = 200) => Response.json(body, { status });
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
-const priceFor = (env, key) => { const item = (env.SHIPSITE_ENVIRONMENT === "production" ? catalog.live : catalog.test)[key]; return item ? { ...item, tier: key.replace(/-year$/, "") } : null; };
+export const priceFor = (env, key) => { const item = (env.SHIPSITE_ENVIRONMENT === "production" ? catalog.live : catalog.test)[key]; return item ? { ...item, tier: key.replace(/-year$/, "") } : null; };
 async function readAccount(request, env) { const me = await handleAuth(request, env, "/api/auth/me"); if (!me.ok) return null; const data = await me.json(); const email = data.user?.email; return email ? { account: email, email } : null; }
 const providerId = (value) => typeof value === "string" ? value : value && typeof value.id === "string" ? value.id : "";
 const isLiveKey = (key) => /^(?:sk|rk)_live_/.test(String(key || ""));
-const normalAmounts = { monthly: { creator: 900, studio: 1800 }, annual: { creator: 9000, studio: 18000 } };
+export const normalAmounts = { monthly: { creator: 900, studio: 1800 }, annual: { creator: 9000, studio: 18000 } };
 
 export async function stripeRequest(env, method, path, params) {
   const key = env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
@@ -179,12 +179,19 @@ export async function handlePaymentRelay(request, env) {
   let event;
   try { event = JSON.parse(body); } catch { return json({ error: "invalid_event" }, 400); }
   if (event?.type === "shipsite.relay.probe") {
+    // The probe proves reachability of this exact project on the site's own
+    // configured public origin. Both are compared against configuration; only
+    // the configured hostname, never the request's host or the probe's own
+    // host value, is ever echoed back on the response.
     const object = event.data?.object || {};
     const project = object.project || event.project || object.metadata?.shipsite_project_id;
     const host = object.host || event.host || object.metadata?.host;
-    if (project !== env.SHIPSITE_PROJECT_ID) return json({ error: "foreign_project" }, 403);
-    if (host !== new URL(request.url).host) return json({ error: "host_mismatch" }, 403);
-    return new Response(null, { status: 204 });
+    const configured = String(env.NEXT_PUBLIC_SITE_URL || "").trim();
+    let configuredHost = "";
+    try { configuredHost = new URL(configured).hostname.toLowerCase(); } catch { configuredHost = configured.toLowerCase(); }
+    if (!env.SHIPSITE_PROJECT_ID || project !== env.SHIPSITE_PROJECT_ID) return json({ error: "foreign_project" }, 403);
+    if (!configuredHost || host !== configuredHost) return json({ error: "host_mismatch" }, 403);
+    return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": configuredHost } });
   }
   try {
     return await processPaymentEvent({ event, body, env, source: "relay" });
