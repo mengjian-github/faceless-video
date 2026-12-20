@@ -5,7 +5,7 @@
   "heroText": "Photos plus a recorded voice track, matched line by line, cut into a vertical Short. Everything below runs in the editor on this page.",
   "ctas": [
     {
-      "label": "Make your own Short",
+      "label": "Add your script",
       "href": "/youtube-shorts/#film",
       "primary": true
     }
@@ -72,7 +72,7 @@
     },
     {
       "id": "make-your-own",
-      "title": "Make your own Short",
+      "title": "Add your script",
       "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now."
     }
   ],

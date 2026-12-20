@@ -3,7 +3,7 @@ import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import type {NativeRouteProps} from './registry'
 import {uiStringsFor} from '@/lib/ui-strings'
 import Editor from './Editor'
-export default function HomePage({config,route,content:c}:NativeRouteProps){const u=uiStringsFor(config.language);return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><HeroTool title={c.h1} id="editor"><Editor u={u}/></HeroTool><div className="ss-lines short-answer"><p>{inline(c.heroText)}</p></div>
+export default function HomePage({config,route,content:c}:NativeRouteProps){const u=uiStringsFor(config.language);return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><HeroTool title={c.h1} id="editor" className="ss-inner-top"><Editor u={u}/></HeroTool><div className="ss-lines short-answer"><p>{inline(c.heroText)}</p></div>
 <Section title="Screen walkthroughs: show the action, then the result" band>
   <p>For a faceless video tutorial, record one change a viewer can check. Here, a blank line separates “Plan the route.” from “Pack the bags.” Watch what happens when we select <strong>Split into scenes</strong>: the scene count changes to two.</p>
 </Section>

@@ -51,7 +51,7 @@ export default function PricingPage({config,route,content:c}:NativeRouteProps){
   return [{name,perBatch,batches,groups}]
  })
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="pricing">
-  <Section level={1} title={c.h1} lead={hero}><p>{u.existingBuyer} <a id="billing" href="/api/pay/portal" data-shipsite-billing-portal="">{u.manageBuyer}</a></p></Section>
+  <Section level={1} title={c.h1} lead={hero} className="ss-inner-top"><p>{u.existingBuyer} <a id="billing" href="/api/pay/portal" data-shipsite-billing-portal="">{u.manageBuyer}</a></p></Section>
   {c.sections.map(s=>s.id==='compare'?<Section key={s.id} id={comparison.id} title={comparison.title} lead={comparison.body}><DataTable table={{...table,rows}}/></Section>:<Section key={s.id} id={s.id} title={s.title} lead={s.id!=='batch-example'?s.body:allowance('Creator')?s.body?.replace('two versions',`${cuts('Creator')} versions`):s.body?.split(' On Creator')[0]} band={!!s.items}>
    {s.id==='batch-example'&&<>
     <div className="ss-scroll"><table><caption>One local video · {paragraphs.length} scenes. Nothing is uploaded or rendered in the cloud.</caption><thead><tr><th scope="col">Input paragraph</th><th scope="col">Free editor result</th></tr></thead><tbody>{paragraphs.map((caption,i)=>{const seconds=Math.max(3,Math.ceil(caption.split(/\s+/).length/3));return <tr key={caption}><td>{caption}</td><td><strong>Scene {i+1} · {seconds} seconds</strong><br/>Caption: “{caption}”</td></tr>})}</tbody></table></div>

@@ -51,7 +51,10 @@
 
 .inline label:has(> input[type=number]){display:inline-flex;align-items:center;gap:.35em;min-inline-size:0;white-space:nowrap}
 .inline label > input[type=number]{min-inline-size:0;flex-shrink:1}.desk input[type=range]{height:32px}.desk input[type=file]{max-width:100%}@keyframes arrive{from{transform:translateY(6px);opacity:.45}}@media(prefers-reduced-motion:reduce){.monitor{animation:none}}@media(min-width:900px){.desk.editing{grid-template-columns:1fr 1.15fr 1fr;align-items:start}.editing .script{grid-area:1/1}.editing .monitor{grid-area:1/2/4/3}.editing .timeline{grid-area:1/3/4/4}.editing .options{grid-column:1}.editing .list{max-height:450px}}
-/* Inner pages share the system, not a skeleton. */
+/* Inner pages share the system, not a skeleton — and one top colour. */
+.ss-inner-top{background:var(--ground);color:var(--text)}
+.ss-inner-top .ss-tool{background:var(--surface);color:var(--text)}
+
 :root{--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] minmax(0,var(--ss-feature)) [content-end feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
 .skip{position:fixed;background:white;color:#111827;padding:12px;top:8px;inset-inline-start:var(--ss-gutter,16px);z-index:60}
 .policy,.pricing,.contact{display:grid}

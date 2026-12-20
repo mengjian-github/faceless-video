@@ -17,7 +17,7 @@ export default function YouTubeShortsPage({config,route,content:c}:NativeRoutePr
   const cta=c.ctas?.[0]
   const actionHref=cta?.href ?? '#film'
   return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
-  <HeroTool title={c.h1} id="editor" intro={c.heroText}><Editor u={u}/></HeroTool>
+  <HeroTool title={c.h1} id="editor" intro={c.heroText} className="ss-inner-top"><Editor u={u}/></HeroTool>
   {c.sections.map(s=>{
     const items=s.items as unknown as Item[]|undefined
     return <Section key={s.id} id={s.id} title={s.title} band={s.id==='worked-example'}>
@@ -30,6 +30,6 @@ export default function YouTubeShortsPage({config,route,content:c}:NativeRoutePr
   <Section id="related" title="Keep going">
     <p>This guide is one way to use the editor: <a href="/">open the editor on the home page</a> for any cut, and see what the cloud plans add on <a href="/pricing/">Pricing</a>.</p>
   </Section>
-  <Closing title="Make your own Short" action={<a className="ss-primary" href={actionHref}>{cta?.label ?? 'Open the editor'}</a>}/>
+  <Closing title={cta?.label ?? 'Add your script'} action={<a className="ss-primary" href={actionHref}>{cta?.label ?? 'Add your script'}</a>}/>
   </main><SiteFooter config={config}/></>
 }
