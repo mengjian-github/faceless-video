@@ -39,6 +39,7 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   </ol>
   <p>Check that the frame is <strong>9:16</strong>, then select <strong>Preview</strong>. Export and download the video. Play it on mute. Can you read each caption before it changes and count both scenes before the video ends?</p>
   <p><a href="#film">Add your script in the editor</a></p>
+  <p>Making a faceless vertical Short instead? Follow the worked example in <a href="/youtube-shorts/">How to Make Faceless YouTube Shorts</a>.</p>
   <small>Updated <time dateTime="2026-12-18">December 18, 2026</time></small></div></details>
 </Section>
 <Section><div className="ss-faq">{c.sections.map(s=><details className="ss-faq-item" key={s.id} id={s.id}><summary>{s.title}</summary><div className="ss-faq-answer"><p>{inline(s.body)}</p>{s.steps&&<ol className="steps">{s.steps.map((text,j)=><li key={j}><strong>{text.title}</strong><p>{inline(text.body)}</p></li>)}</ol>}{s.items&&<Points items={(s.items as unknown as (string|{title?:string;body?:string})[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/>}</div></details>)}</div></Section>

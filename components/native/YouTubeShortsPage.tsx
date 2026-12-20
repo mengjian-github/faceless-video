@@ -1,0 +1,35 @@
+import {HeroTool,Section,Faq,Cards,Closing,inline} from '../Layout'
+import {SiteHeader,SiteFooter} from '../site/SiteChrome'
+import type {NativeRouteProps} from './registry'
+import {uiStringsFor} from '@/lib/ui-strings'
+import Editor from './Editor'
+
+type Item={title?:string;body?:string}
+
+/** The worked galleries' equal-width cards; each item is one card with its heading and its body. */
+function Gallery({items}:{items:readonly unknown[]}) {
+  const list=items as Item[]
+  return <Cards>{list.map((item,i)=><div key={i}>{item.title?<h3>{inline(item.title)}</h3>:null}{item.body?<p>{inline(item.body)}</p>:null}</div>)}</Cards>
+}
+
+export default function YouTubeShortsPage({config,route,content:c}:NativeRouteProps){
+  const u=uiStringsFor(config.language)
+  const cta=c.ctas?.[0]
+  const actionHref=cta?.href ?? '#film'
+  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
+  <HeroTool title={c.h1} id="editor" intro={c.heroText}><Editor u={u}/></HeroTool>
+  {c.sections.map(s=>{
+    const items=s.items as unknown as Item[]|undefined
+    return <Section key={s.id} id={s.id} title={s.title} band={s.id==='worked-example'}>
+      {s.body?<p>{inline(s.body)}</p>:null}
+      {s.steps?<ol className="steps">{s.steps.map((step,j)=><li key={j}><strong>{step.title}</strong><p>{inline(step.body)}</p></li>)}</ol>:null}
+      {items?.length?<Gallery items={items}/>:null}
+    </Section>
+  })}
+  {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}
+  <Section id="related" title="Keep going">
+    <p>This guide is one way to use the editor: <a href="/">open the editor on the home page</a> for any cut, and see what the cloud plans add on <a href="/pricing/">Pricing</a>.</p>
+  </Section>
+  <Closing title="Make your own Short" action={<a className="ss-primary" href={actionHref}>{cta?.label ?? 'Open the editor'}</a>}/>
+  </main><SiteFooter config={config}/></>
+}

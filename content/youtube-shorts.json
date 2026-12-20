@@ -1,0 +1,93 @@
+{
+  "title": "How to Make Faceless YouTube Shorts from Photos",
+  "description": "Turn photos and a recorded voice track into a captioned, synchronized YouTube Short in your browser — follow a worked three-act example scene by scene.",
+  "h1": "How to Make Faceless YouTube Shorts",
+  "heroText": "Photos plus a recorded voice track, matched line by line, cut into a vertical Short. Everything below runs in the editor on this page.",
+  "ctas": [
+    {
+      "label": "Make your own Short",
+      "href": "/youtube-shorts/#film",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The editor, preset for Shorts",
+      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone. The editor below is already set to that format. Import your photos and your narration file, or paste a script to start from text. Every guide answer sits below the tool, so you can keep the editor open while you read."
+    },
+    {
+      "id": "script-to-scenes",
+      "title": "From script to editable scenes",
+      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves.",
+      "items": [
+        {
+          "title": "Batch-import your media",
+          "body": "Import all your photos and the narration audio file in one go instead of adding them one at a time."
+        },
+        {
+          "title": "Assign one photo per line",
+          "body": "Assign a photo to each scene, and swap it later if the pairing feels wrong. Since captions come from the script, syncing means setting each scene's duration and caption timing to its line."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "From three photos and a voice track to one Short",
+      "body": "Below is a worked three-act example built from commercially usable, adaptation-allowed real photos and a real human narration. Side by side you can see the original photos, the narration track, the line-by-line script, and the measured cut points in seconds taken from the actual export — so what you watch is what the tool produced, not a mock-up.",
+      "items": [
+        {
+          "title": "Load it and redo it act by act",
+          "body": "Load this example into the editor above and rework it one act at a time. Loading is explicit and never overwrites a local draft you already have."
+        },
+        {
+          "title": "Reproduce the checks yourself",
+          "body": "Three checks make the example repeatable: a blank-line-split script yields one scene per line, a per-scene photo swap survives a reload, and each scene's duration holds to its narration line."
+        }
+      ]
+    },
+    {
+      "id": "captions-and-audio",
+      "title": "Check the captions with the sound off",
+      "body": "Most Shorts are watched muted at least once, so test that way first.",
+      "items": [
+        {
+          "title": "Muted preview",
+          "body": "Replay the preview with the sound off and confirm each caption alone carries its line."
+        },
+        {
+          "title": "Vertical safe zone",
+          "body": "Keep text inside the vertical safe zone, clear of the Shorts interface that overlays the edges of the frame."
+        },
+        {
+          "title": "Audio mix",
+          "body": "Then check the sound in a normal preview: narration over optional music, balanced so the voice stays readable."
+        }
+      ]
+    },
+    {
+      "id": "fix-a-cut",
+      "title": "Fix a cut that comes before the next line",
+      "body": "If a photo cuts away before its line finishes, lengthen that one scene or nudge its caption timing. The other scenes keep their order and timing — you are correcting one cut, not re-editing the Short. Re-preview after the change, before you export."
+    },
+    {
+      "id": "make-your-own",
+      "title": "Make your own Short",
+      "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What format do I get on export?",
+      "answer": "Video export runs locally in your browser and returns MP4 or WebM according to what your browser actually supports; the file extension matches the real container."
+    },
+    {
+      "question": "Is my project saved?",
+      "answer": "The project autosaves to your browser's local storage, so you can reopen and continue it later on the same device."
+    },
+    {
+      "question": "Do I need an account or upload?",
+      "answer": "No. There is no login and no upload: your script, photos and audio stay on your device while you edit and export."
+    }
+  ]
+}

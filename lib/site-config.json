@@ -212,12 +212,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/youtube-shorts/",
+      "contentKey": "youtube-shorts",
+      "role": "tool_variant",
+      "title": "How to Make Faceless YouTube Shorts from Photos",
+      "description": "Turn photos and a recorded voice track into a captioned, synchronized YouTube Short in your browser — follow a worked three-act example scene by scene.",
+      "index": true,
+      "navLabel": "YouTube Shorts",
+      "lastModified": "2026-12-20",
+      "canonical": "/youtube-shorts/"
     }
   ],
   "nav": [
     {
       "label": "Editor",
       "href": "/"
+    },
+    {
+      "label": "YouTube Shorts",
+      "href": "/youtube-shorts/"
     },
     {
       "label": "Pricing",
@@ -905,6 +920,10 @@
         {
           "label": "Editor",
           "href": "/"
+        },
+        {
+          "label": "YouTube Shorts",
+          "href": "/youtube-shorts/"
         },
         {
           "label": "Pricing",
