@@ -2,7 +2,7 @@
 import {Batch} from './Batch'
 import {useEffect,useRef,useState} from 'react'
 import {PrimaryAction} from '../Layout'
-import {type Cut,type Scene,type Media,draw,load,locate,lengthOf,runFilm} from './film'
+import {type Cut,type Scene,type Media,draw,load,locate,lengthOf,runFilm,type FilmError} from './film'
 const blank:Cut={scenes:[],media:[],music:'',narration:'',bed:.25,speech:1,brand:'',ink:'#ffffff',ground:'#073d47'}
 const key='faceless-cut'
 export default function Editor({u}:{u:Record<string,string>}){
@@ -24,7 +24,18 @@ export default function Editor({u}:{u:Record<string,string>}){
  async function files(list:FileList){if(!list.length||busy||mode==='loading')return;stop();warn('');state('loading');const added:Media[]=[];let failed='';for(const f of Array.from(list)){try{added.push(await load(f,audio()))}catch{failed=u.errorDecode+' '+f.name}}
  save(null);state('idle');set(current=>{const all=[...current.media.filter(m=>!added.some(a=>a.name===m.name)),...added],visuals=added.filter(m=>m.image||m.video);let i=0
  return {...current,media:all,music:current.music||added.find(m=>m.audio&&!m.video)?.name||'',scenes:current.scenes.map(s=>s.asset||!visuals.length?s:{...s,asset:visuals[i++%visuals.length].name})}});warn(failed);if(pick.current)pick.current.value=''}
- function run(exporting=false){if(!canvas.current)return;stop();warn('');if(exporting)save(null);const ctx=audio();void ctx.resume();state(exporting?'working':'playing');const fail=()=>{state('error');warn(u.errorExportFailed)}
+ function run(exporting=false){if(!canvas.current)return;stop();warn('');if(exporting)save(null);const ctx=audio();void ctx.resume();state(exporting?'working':'playing');const fail=(reason?:FilmError,cause?:unknown)=>{
+  if(reason==='load'){
+    warn(u.errorExportScript)
+    // keep the project, the timeline and the chosen output size; do not navigate,
+    // reload or reset anything — the visitor retries in place.
+    if(cause)console.warn('[film] encoding script failed to load:',cause)
+    return
+  }
+  if(reason==='unsupported'){state('error');warn(u.errorExportUnsupported);return}
+  state('error');warn(u.errorExportFailed)
+  if(reason==='run'&&cause)console.error('[film] export failed:',cause)
+}
  try{cancel.current=runFilm(canvas.current,cut,ctx,exporting||time>=total?0:time,exporting,seek,(blob?:Blob)=>{if(exporting&&!blob?.size)return fail();state(blob?'result':'idle');if(blob)save({url:URL.createObjectURL(blob),ext:blob.type.includes('mp4')?'mp4':'webm'});seek(0)},fail)}catch{fail()}}
  const options=(visual=false)=>media.filter(m=>visual?(m.video||m.image):m.audio).map(m=><option key={m.url} value={m.name}>{m.name}</option>)
  return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>

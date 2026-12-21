@@ -1,6 +1,11 @@
 export type Scene = {text:string;seconds:number;asset:string;start:number;offset:number;fade:boolean;voice:string}
 export type Media = {name:string;url:string;file:File;image?:HTMLImageElement;video?:HTMLVideoElement;audio?:AudioBuffer}
 export type Cut = { scenes:Scene[]; media:Media[]; music:string; narration:string; bed:number; speech:number; ink:string; ground:string; brand:string }
+/** Why an export ended: 'load' = the encoding script/wasm never loaded; 'run' =
+ * it loaded and then threw (recorder error, empty output, muxing); 'cancel' =
+ * the visitor cancelled. 'empty' and 'unsupported' are typed input branches. */
+export type FilmError='load'|'run'|'cancel'|'empty'|'unsupported'
+export const cancelSymbol=Symbol.for('film.cancel')
 export const lengthOf=(cut:Cut)=>cut.scenes.reduce((sum,s)=>sum+s.seconds,0)
 export function locate(cut:Cut,time:number){
  let index=0, start=0
@@ -52,13 +57,20 @@ export function draw(canvas:HTMLCanvasElement,cut:Cut,time:number,running=false)
  if(cut.brand){c.font=`bold ${m*.04}px Arial`;c.textAlign='left';c.fillStyle=cut.ink;c.fillText(cut.brand,w*.07,h*.09,w*.85)}
  if(s.fade){c.globalAlpha=1-Math.min(1,t*5,(s.seconds-t)*5);c.fillStyle='#000';c.fillRect(0,0,w,h);c.globalAlpha=1}
 }
-export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:number,exporting:boolean,tick:(t:number)=>void,finish:(blob?:Blob)=>void,fail:()=>void){
+export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:number,exporting:boolean,tick:(t:number)=>void,finish:(blob?:Blob)=>void,fail:(reason?:FilmError,cause?:unknown)=>void){
  const end=lengthOf(cut)
  const offline=exporting&&typeof VideoEncoder!=='undefined'
  const mimeType=exporting&&!offline&&typeof MediaRecorder!=='undefined'&&typeof canvas.captureStream==='function' ? ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):undefined
  if(exporting&&(offline||!mimeType)){
   const controller=new AbortController(),signal=controller.signal
-  import('./portable').then(m=>m.portable(canvas,cut,tick,signal)).then(blob=>{if(!signal.aborted)finish(blob)}).catch(()=>{if(!signal.aborted)fail()})
+  // A failure of import('./portable') itself (script, wasm or chunk never arrived)
+  // is a load failure: the module never ran. Once the module is loaded, any throw
+  // from portable(), from the recorded file, or the abort that user cancelled is
+  // an execution failure — reported with its own reason, never as a load failure.
+  import('./portable').then(m=>m.portable(canvas,cut,tick,signal)).then(blob=>{if(!signal.aborted)finish(blob)},(cause)=>{
+   if(signal.aborted){fail('cancel',cause);return}
+   const reason:FilmError=(cause as {name?:string}|null)?.name==='AbortError'?'cancel':(cause as {film?:FilmError}|null)?.film==='load'?'load':'run'
+   fail(reason,cause)})
   return ()=>controller.abort()
  }
  const dest=exporting?ctx.createMediaStreamDestination():null,master=ctx.createDynamicsCompressor(),sources:AudioBufferSourceNode[]=[]
@@ -69,10 +81,10 @@ export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:n
  draw(canvas,cut,from)
  if(exporting&&mimeType&&dest){
  stream=canvas.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0]);recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:4200000});
- recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{if(!cancelled){if(!parts.length){fail();return}
+ recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{if(!cancelled){if(!parts.length){fail('empty');return}
  const blob=new Blob(parts,{type:mimeType.split(';')[0]})
  if(blob.type==='video/webm')void import('@fix-webm-duration/fix').then(m=>m.fixWebmDuration(blob,end*1000,{logger:false})).catch(()=>blob).then(movie=>{if(!cancelled)finish(movie)})
- else finish(blob)}};recorder.onerror=()=>{stop();fail()};recorder.start(500)
+ else finish(blob)}};recorder.onerror=()=>{stop();fail('run')};recorder.start(500)
  }
  const base=ctx.currentTime
  function add(name:string,start:number,span:number,level:number,loop=false,offset=0){

@@ -94,6 +94,8 @@ const primary = {
   errorDecode: "That file could not be decoded. Try another copy of it.",
   errorExportUnsupported: "This browser cannot record video with sound. Keep your draft and try Chrome, Edge or Firefox.",
   errorExportFailed: "The recording stopped before it finished. Try the smaller output size.",
+  errorExportScript: "The export script did not load, so nothing was recorded. Check your connection and try again in place — your edit is kept. You do not need to change the output size.",
+  errorExportConnect: "The encoding script or WebAssembly could not be loaded — check your connection, then retry right here. Your edit is kept. You do not need to change the output size.",
   errorNoScenes: "Add at least one scene before previewing.",
   // paywall and plans
   offerTitle: "Keep the momentum going",
