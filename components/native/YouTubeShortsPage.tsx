@@ -28,7 +28,7 @@ export default function YouTubeShortsPage({config,route,content:c}:NativeRoutePr
   })}
   {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}
   <Section id="related" title="Keep going">
-    <p>This guide is one way to use the editor: <a href="/">open the faceless video maker on the home page</a> for any cut, and see what the cloud plans add on <a href="/pricing/">Pricing</a>.</p>
+    <p>This guide is one way to use the editor: open the <a href="/">faceless video maker</a> on the home page for any cut, and see what the cloud plans add on <a href="/pricing/">Pricing</a>.</p>
   </Section>
   <Closing title={cta?.label ?? 'Add your script'} action={<a className="ss-primary" href={actionHref}>{cta?.label ?? 'Add your script'}</a>}/>
   </main><SiteFooter config={config}/></>
