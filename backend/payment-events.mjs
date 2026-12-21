@@ -55,7 +55,7 @@ async function duplicateOrNull(db, eventId, fingerprint) {
 async function findOrder(db, object, type) {
   const local = localOrderOf(object);
   if (local) return db.prepare("SELECT * FROM payment_orders WHERE local_order=?1").bind(local).first();
-  const candidates = type === "checkout.session.completed"
+  const candidates = type.startsWith("checkout.session.")
     ? [["checkout_session", id(object)], ["subscription", id(object.subscription)]]
     : type.startsWith("customer.subscription.")
       ? [["subscription", id(object)]]
@@ -85,9 +85,9 @@ function analyticsInsert(db, account, tier, eventType, amount, currency, referen
     .bind(analyticsId(`${eventType}:${reference}`), eventType, tier || null, amount, currency, account || null, reference);
 }
 function billingStatement(db, order, status, periodEnd = null, customer = order.customer) {
-  return db.prepare(`INSERT INTO billing_accounts(account,customer,tier,status,period_end,updated_at) VALUES (?1,?2,?3,?4,?5,datetime('now'))
-    ON CONFLICT(account) DO UPDATE SET customer=COALESCE(excluded.customer,billing_accounts.customer),tier=excluded.tier,status=excluded.status,period_end=excluded.period_end,paid=CASE WHEN excluded.status='active' THEN 1 ELSE 0 END,updated_at=datetime('now')`)
-    .bind(order.account, customer, status === "active" ? order.tier : "free", status, periodEnd);
+  return db.prepare(`INSERT INTO billing_accounts(account,customer,tier,status,period_end,paid,updated_at) VALUES (?1,?2,?3,?4,?5,?6,datetime('now'))
+    ON CONFLICT(account) DO UPDATE SET customer=COALESCE(excluded.customer,billing_accounts.customer),tier=excluded.tier,status=excluded.status,period_end=excluded.period_end,paid=excluded.paid,updated_at=datetime('now')`)
+    .bind(order.account, customer, status === "active" ? order.tier : "free", status, periodEnd, status === "active" ? 1 : 0);
 }
 async function commit(db, event, fingerprint, source, localOrder, statements) {
   try {
@@ -136,7 +136,7 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
   requireField(event.livemode === true || env.SHIPSITE_ENVIRONMENT === "preview", "wrong_event_mode", 400);
   requireField(Number.isInteger(event.created) && event.created > 0, "event_created_required");
 
-  const supported = ["checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "charge.refunded", "refund.created", "refund.updated", "invoice.paid"];
+  const supported = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "charge.refunded", "refund.created", "refund.updated", "invoice.paid"];
   if (!supported.includes(event.type)) {
     if (source === "relay") return json({ error: "unsupported_event" }, 400);
     return commit(db, event, fingerprint, source, null, []);
@@ -158,16 +158,27 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
   validateOrder(order, object, env);
   const statements = [];
 
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     requireField(localOrderOf(object) === order.local_order, "local_order_required");
     requireField(projectOf(object) === order.project, "project_required", 403);
     requireField(id(object) && id(object.customer), "buyer_required");
     requireField(!order.customer || order.customer === id(object.customer), "buyer_mismatch", 403);
-    requireField(object.currency === order.currency && Number(object.amount_total) === order.amount, "unexpected_checkout_amount", 403);
+    requireField(object.currency === order.currency, "unexpected_currency", 403);
     requireField(!order.checkout_session || order.checkout_session === id(object), "provider_reference_conflict", 409);
     const subscription = id(object.subscription), intent = id(object.payment_intent);
-    requireField(subscription, "subscription_required");
     if (order.subscription && order.subscription !== subscription) throw new EventError(409, "provider_reference_conflict");
+    const settled = String(object.payment_status) === "paid";
+    if (settled) requireField(Number(object.amount_total) === order.amount, "unexpected_checkout_amount", 403);
+    if (!settled) {
+      // Not settled: no entitlement, no purchase revenue, and the order keeps
+      // its own status. Only the provider references are stored, so a later
+      // settled event for this same session still resolves the order.
+      statements.push(db.prepare(`UPDATE payment_orders SET customer=COALESCE(customer,?2),checkout_session=COALESCE(checkout_session,?3),
+        subscription=COALESCE(subscription,?4),payment_intent=COALESCE(?5,payment_intent),updated_at=datetime('now') WHERE local_order=?1`)
+        .bind(order.local_order, id(object.customer), id(object), subscription || null, intent || null));
+      return commit(db, event, fingerprint, source, order.local_order, statements);
+    }
+    requireField(subscription, "subscription_required");
     const terminal = ["canceled", "refunded"].includes(order.status);
     statements.push(db.prepare(`UPDATE payment_orders SET customer=?2,checkout_session=?3,subscription=?4,payment_intent=COALESCE(?5,payment_intent),
       status=CASE WHEN status IN ('canceled','refunded') THEN status ELSE 'active' END,event_created=MAX(event_created,?6),updated_at=datetime('now') WHERE local_order=?1`)

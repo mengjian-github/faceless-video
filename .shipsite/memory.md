@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-21 · Fix only the verified payment effects in backend/payment-events.mjs for the Faceless Video site's first-payment entitlement recording, and add offline SQLite regression tests for them, leaving the UI, provider config and — owner's words: "Fix only verified payment effects in backend/payment-events.mjs and add offline SQLite regression tests. ... Preserve UI, provider config and prices. No external transactions. ... 修正无露脸视频站首笔付款的权益记录，区分完成结账和实际付款。" — examples, not rules: backend/payment-events.mjs; migrations 0004 and 0005 — why: The operator verified the specific checkout-vs-payment flaw on the current source and scoped the change narrowly with no external transactions. (from owner)
 
 ## Never do
 _(none yet)_
