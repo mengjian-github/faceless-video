@@ -26,6 +26,10 @@ export default function Editor({u}:{u:Record<string,string>}){
  return {...current,media:all,music:current.music||added.find(m=>m.audio&&!m.video)?.name||'',scenes:current.scenes.map(s=>s.asset||!visuals.length?s:{...s,asset:visuals[i++%visuals.length].name})}});warn(failed);if(pick.current)pick.current.value=''}
  function run(exporting=false){if(!canvas.current)return;stop();warn('');if(exporting)save(null);const ctx=audio();void ctx.resume();state(exporting?'working':'playing');const fail=(reason?:FilmError,cause?:unknown)=>{
   if(reason==='load'){
+    // leave the working state first so the export button is pressable again;
+    // the message is the reusable script-load string (check connection, retry
+    // in place, edit kept) — never a smaller-output-size suggestion.
+    state('error')
     warn(u.errorExportScript)
     // keep the project, the timeline and the chosen output size; do not navigate,
     // reload or reset anything — the visitor retries in place.

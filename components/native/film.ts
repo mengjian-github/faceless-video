@@ -64,13 +64,22 @@ export function runFilm(canvas:HTMLCanvasElement,cut:Cut,ctx:AudioContext,from:n
  if(exporting&&(offline||!mimeType)){
   const controller=new AbortController(),signal=controller.signal
   // A failure of import('./portable') itself (script, wasm or chunk never arrived)
-  // is a load failure: the module never ran. Once the module is loaded, any throw
-  // from portable(), from the recorded file, or the abort that user cancelled is
-  // an execution failure — reported with its own reason, never as a load failure.
-  import('./portable').then(m=>m.portable(canvas,cut,tick,signal)).then(blob=>{if(!signal.aborted)finish(blob)},(cause)=>{
-   if(signal.aborted){fail('cancel',cause);return}
-   const reason:FilmError=(cause as {name?:string}|null)?.name==='AbortError'?'cancel':(cause as {film?:FilmError}|null)?.film==='load'?'load':'run'
-   fail(reason,cause)})
+  // is a load failure: the module never ran, and only that rejection is treated as
+  // one — a bare import() rejection carries no custom field, so it is split here
+  // by structure, never by message or inferred field. Once the module is loaded,
+  // any throw from portable(), from the recorded file, or the abort that user
+  // cancelled is an execution failure, never reported as a load failure.
+  void (async()=>{
+   let mod:typeof import('./portable')
+   try{mod=await import('./portable')}catch(cause){if(!signal.aborted)fail('load',cause);return}
+   if(signal.aborted)return
+   try{const blob=await mod.portable(canvas,cut,tick,signal);if(!signal.aborted)finish(blob)}
+   catch(cause){
+    if(signal.aborted){fail('cancel',cause);return}
+    const reason:FilmError=(cause as {name?:string}|null)?.name==='AbortError'?'cancel':(cause as {film?:FilmError}|null)?.film==='load'?'load':'run'
+    fail(reason,cause)
+   }
+  })()
   return ()=>controller.abort()
  }
  const dest=exporting?ctx.createMediaStreamDestination():null,master=ctx.createDynamicsCompressor(),sources:AudioBufferSourceNode[]=[]
