@@ -73,6 +73,9 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
+  /** The date the page's content was last changed: shown to visitors as the
+   *  "Last updated" marker and emitted as the schema dateModified (PageRenderer). */
+  lastUpdated?: string;
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
