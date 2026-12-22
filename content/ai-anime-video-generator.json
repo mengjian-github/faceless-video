@@ -1,0 +1,142 @@
+{
+  "title": "Free AI Anime Video Generator in 2026: What Free Tiers Actually Give You",
+  "description": "What free AI anime video generators can and cannot do in 2026 — watermark, resolution, duration and credit limits — and how to compare them before you commit time.",
+  "h1": "Free AI Anime Video Generator: What Free Tiers Actually Do",
+  "heroText": "A plain look at what free anime generators give away and what they hold back in 2026, with a checklist you can run before spending an afternoon on any of them.",
+  "ctas": [
+    {
+      "label": "Try the free editor",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "can-and-cannot",
+      "title": "What a free AI anime video generator can and cannot do in 2026",
+      "body": "The honest framing: a free tier is a demo with a budget. Every generator on the market gives you enough of a taste to judge the style, and almost none of them gives away a finished, unrestricted video. Knowing which side of that line a tool sits on is the whole comparison.",
+      "items": [
+        {
+          "title": "What a free tier usually does give you",
+          "body": "A short clip in a fixed house style, rendered at reduced resolution, often with a watermark burned into the frame, paid out of a monthly credit budget that resets when the month does."
+        },
+        {
+          "title": "What a free tier usually holds back",
+          "body": "Watermark-free export, clips longer than a few seconds, consistent characters that survive from shot to shot, and commercial rights on what you export. Those sit behind the paid plans."
+        }
+      ]
+    },
+    {
+      "id": "text-vs-image",
+      "title": "Text-to-video versus image-to-video",
+      "body": "Free anime generators split into two modes, and the mode decides how much control you keep. Pick the mode before you compare prices, because the same free credits behave differently in each.",
+      "items": [
+        {
+          "title": "Text-to-video: fast, least controllable",
+          "body": "You write a prompt, the model renders a clip. It is the quickest route from nothing to motion, and the least controllable: framing, character design and motion all come out of the model's interpretation of your words, and regenerating to fix one detail spends the same credits as the first try."
+        },
+        {
+          "title": "Image-to-video: animate a still you supply",
+          "body": "You upload a character image or keyframe and the model animates it. Because the character's design comes from your picture instead of the prompt, this is the better route when you need the same face across several shots, and the image you upload stays the anchor even when the motion varies."
+        }
+      ]
+    },
+    {
+      "id": "what-free-tiers-limit",
+      "title": "What free tiers limit: watermark, resolution, duration, credits",
+      "body": "Four limits repeat across nearly every free tier. Learn to read them in a product's pricing page in this order, and you can size up any new generator in a couple of minutes.",
+      "items": [
+        {
+          "title": "Watermark",
+          "body": "On most free tiers a logo or text mark is burned into the exported frames — it is part of the video file, not an overlay you can crop. Removing it is the single most common thing a paid plan sells."
+        },
+        {
+          "title": "Resolution",
+          "body": "720p or less is common on free plans, with 1080p kept for paid tiers. A clip that looks fine in the preview pane can soften badly once it is cut into a vertical video and captioned."
+        },
+        {
+          "title": "Duration",
+          "body": "Free generations usually land between 4 and 10 seconds per clip. That is a shot, not a 60-second Short: a finished video needs several of these clips stitched, matched and captioned."
+        },
+        {
+          "title": "Credits",
+          "body": "Free accounts get a monthly credit budget, and regeneration costs the same as the first render. Two or three attempts at one shot can spend a meaningful slice of the month's allowance."
+        }
+      ]
+    },
+    {
+      "id": "check-the-terms",
+      "title": "How to check a generator's free terms before you commit time",
+      "body": "Limits come from each product's published free tier, and they change often — what a tool allowed last quarter is not what it allows today. Before you build a project on any free tier, run these five checks against its current terms.",
+      "steps": [
+        {
+          "title": "Read the export and commercial terms first",
+          "body": "Find what the terms say about the exported file and who owns it. If commercial use on free exports is not explicitly permitted, treat it as not permitted."
+        },
+        {
+          "title": "Find the real free resolution and clip length",
+          "body": "Look past the landing page's showcase clips: the pricing or FAQ page states what the free tier actually renders at and how long each generation runs."
+        },
+        {
+          "title": "Count the credits and the regeneration cost",
+          "body": "Note how many credits the free tier grants per month and whether a regeneration or a style change spends credits like the first render. Your realistic output is credits divided by attempts per clip."
+        },
+        {
+          "title": "Check whether prompts or uploads train the models",
+          "body": "Some services state that prompts and uploaded images may be used to train their models. If your characters or artwork are sensitive, that clause decides for you."
+        },
+        {
+          "title": "Export one throwaway test clip, end to end",
+          "body": "Generate a clip you do not care about and take it through the full export path to a downloaded file. This one test exposes watermarks, resolution caps, share-link-only outputs and export queues that the marketing pages never mention."
+        }
+      ]
+    },
+    {
+      "id": "when-a-script-workflow-fits",
+      "title": "When a script-to-video workflow fits instead",
+      "body": "There is a point where generating clips stops being the efficient route: when you already know what you want to say. An 8-second generated clip is a raw shot — not a finished captioned Short with narration, cuts and readable captions. A script-to-video editor like the [faceless video maker](/) on this site's home page takes a different path: it cuts your own photos and narration into a captioned video, with no watermark, no credits and no monthly allowance, free in your browser. If your project is \"turn this script and these pictures into a finished video\", that workflow gets you the finished video, not a folder of 8-second shots."
+    },
+    {
+      "id": "compare-checklist",
+      "title": "A short checklist to compare generators on exportable output",
+      "body": "Score any two generators side by side on the same five questions, all of them about what you can actually take away, and the marketing noise falls out of the comparison. And if what you need is a finished, captioned video rather than generated shots, come back to the [home page](/) editor — it is free and runs entirely in your browser — or see what the paid plans add on [Pricing](/pricing/).",
+      "items": [
+        {
+          "title": "Free resolution and duration",
+          "body": "What the free tier renders at, and how long each clip runs, straight from the current pricing page."
+        },
+        {
+          "title": "Watermark on or off",
+          "body": "Whether the free export carries a burned-in mark, and whether any free path removes it."
+        },
+        {
+          "title": "Commercial rights on free exports",
+          "body": "Whether the terms permit using free-tier output in published or monetized videos."
+        },
+        {
+          "title": "Credit count and regeneration cost",
+          "body": "The monthly allowance and what a retry spends, which together set how many usable clips you really get."
+        },
+        {
+          "title": "Downloadable file or share link only",
+          "body": "Whether you get an MP4/WebM file you own and can edit elsewhere, or a hosted link that can expire."
+        }
+      ]
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "faq": [
+    {
+      "question": "Are free AI anime video generators really free?",
+      "answer": "They are free in money and paid in limits: no card up front, but a watermark, reduced resolution, 4-10 second clips and a monthly credit budget. A few generations to test a style cost nothing; a finished video on a free tier is where the free plan stops."
+    },
+    {
+      "question": "Can you use the free output commercially?",
+      "answer": "Only if the terms say so. Commercial rights on free-tier exports are a paid feature at most generators, and the landing page rarely states this plainly — check the terms for the words \"commercial\" and \"ownership\" before you put a free clip in a monetized video."
+    },
+    {
+      "question": "Is there a free way to get a finished video, not just clips?",
+      "answer": "Yes. The free script-to-video editor on this site's home page cuts your own photos and narration into a captioned video in your browser — no watermark, no credits and no monthly allowance, and the exported file is yours."
+    }
+  ]
+}

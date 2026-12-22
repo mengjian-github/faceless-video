@@ -223,6 +223,17 @@
       "navLabel": "YouTube Shorts",
       "lastModified": "2026-12-20",
       "canonical": "/youtube-shorts/"
+    },
+    {
+      "path": "/free-ai-anime-video-generator/",
+      "contentKey": "ai-anime-video-generator",
+      "role": "tool_adjacent",
+      "title": "Free AI Anime Video Generator in 2026: What Free Tiers Actually Give You",
+      "description": "What free AI anime video generators can and cannot do in 2026 — watermark, resolution, duration and credit limits — and how to compare them before you commit time.",
+      "index": true,
+      "canonical": "/free-ai-anime-video-generator/",
+      "navLabel": "AI Anime",
+      "lastModified": "2026-12-22"
     }
   ],
   "nav": [
@@ -233,6 +244,10 @@
     {
       "label": "YouTube Shorts",
       "href": "/youtube-shorts/"
+    },
+    {
+      "label": "AI Anime",
+      "href": "/free-ai-anime-video-generator/"
     },
     {
       "label": "Pricing",
