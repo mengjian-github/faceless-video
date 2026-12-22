@@ -80,9 +80,15 @@ function validateOrder(order, object, env) {
   const customer = id(object.customer);
   requireField(!order.customer || !customer || customer === order.customer, "buyer_mismatch", 403);
 }
-function analyticsInsert(db, account, tier, eventType, amount, currency, reference) {
-  return db.prepare("INSERT OR IGNORE INTO payment_events_analytics(event_id,event_type,tier,amount_usd,currency,account,reference,created_at) VALUES (?1,?2,?3,?4,?5,?6,?7,datetime('now'))")
-    .bind(analyticsId(`${eventType}:${reference}`), eventType, tier || null, amount, currency, account || null, reference);
+/** The version the server itself knows, validated, or null: server event
+ * writers never trust a version claimed from the browser, and omit rather than
+ * invent one. */
+export const eventVersion = (env) => typeof env?.SHIPSITE_EVENT_VERSION === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION) ? env.SHIPSITE_EVENT_VERSION : null;
+
+function analyticsInsert(env, db, account, tier, eventType, amount, currency, reference) {
+  const version = eventVersion(env);
+  return db.prepare("INSERT OR IGNORE INTO payment_events_analytics(event_id,event_type,tier,amount_usd,currency,account,reference,site_version_id,created_at) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,datetime('now'))")
+    .bind(analyticsId(`${eventType}:${reference}`), eventType, tier || null, amount, currency, account || null, reference, version);
 }
 function billingStatement(db, order, status, periodEnd = null, customer = order.customer) {
   return db.prepare(`INSERT INTO billing_accounts(account,customer,tier,status,period_end,paid,updated_at) VALUES (?1,?2,?3,?4,?5,?6,datetime('now'))
@@ -184,7 +190,7 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
       status=CASE WHEN status IN ('canceled','refunded') THEN status ELSE 'active' END,event_created=MAX(event_created,?6),updated_at=datetime('now') WHERE local_order=?1`)
       .bind(order.local_order, id(object.customer), id(object), subscription, intent || null, event.created));
     if (!terminal) statements.push(billingStatement(db, order, "active", order.period_end, id(object.customer)));
-    statements.push(analyticsInsert(db, order.account, order.tier, "purchase", Number(object.amount_total) / 100, object.currency, id(object)));
+    statements.push(analyticsInsert(env, db, order.account, order.tier, "purchase", Number(object.amount_total) / 100, object.currency, id(object)));
   } else if (event.type.startsWith("customer.subscription.")) {
     const { price, periodEnd } = subscriptionDetails(object);
     requireField(id(object) === order.subscription || !order.subscription, "subscription_mismatch", 403);
@@ -214,7 +220,7 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
       statements.push(db.prepare("UPDATE payment_orders SET status='refunded',event_created=?2,updated_at=datetime('now') WHERE local_order=?1 AND event_created<=?2").bind(order.local_order, event.created));
       statements.push(billingStatement(db, order, "canceled", order.period_end));
     }
-    statements.push(analyticsInsert(db, order.account, order.tier, "refund", refunded / 100, object.currency, reference));
+    statements.push(analyticsInsert(env, db, order.account, order.tier, "refund", refunded / 100, object.currency, reference));
   } else if (event.type === "refund.created" || event.type === "refund.updated") {
     requireField(id(object) && (id(object.payment_intent) || id(object.charge)), "provider_reference_required");
     requireField(object.currency === order.currency, "unexpected_currency", 403);
@@ -227,13 +233,13 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
         statements.push(db.prepare("UPDATE payment_orders SET status='refunded',event_created=?2,updated_at=datetime('now') WHERE local_order=?1 AND event_created<=?2").bind(order.local_order, event.created));
         statements.push(billingStatement(db, order, "canceled", order.period_end));
       }
-      statements.push(analyticsInsert(db, order.account, order.tier, "refund", amount / 100, object.currency, id(object)));
+      statements.push(analyticsInsert(env, db, order.account, order.tier, "refund", amount / 100, object.currency, id(object)));
     }
   } else if (event.type === "invoice.paid") {
     const amount = Number(object.amount_paid), currency = text(object.currency);
     requireField(id(object) && id(object.subscription) === order.subscription, "provider_reference_conflict", 403);
     requireField(currency === order.currency && amount > 0 && amount <= order.regular_amount, "unexpected_invoice_amount", 403);
-    statements.push(analyticsInsert(db, order.account, order.tier, "renewal", amount / 100, currency, id(object)));
+    statements.push(analyticsInsert(env, db, order.account, order.tier, "renewal", amount / 100, currency, id(object)));
   }
   return commit(db, event, fingerprint, source, order.local_order, statements);
 }

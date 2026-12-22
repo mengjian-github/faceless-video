@@ -1,7 +1,7 @@
 import { randomUUID, createHash } from "node:crypto";
 import catalog from "./catalog.mjs";
 import { handleAuth } from "./auth.mjs";
-import { processPaymentEvent, verifyStripeSignature } from "./payment-events.mjs";
+import { processPaymentEvent, verifyStripeSignature, eventVersion } from "./payment-events.mjs";
 
 export const PAYMENT_BASE = "https://api.stripe.com";
 const json = (body, status = 200) => Response.json(body, { status });
@@ -61,9 +61,9 @@ async function legacyStatements(env, event, object) {
       ON CONFLICT(account) DO UPDATE SET tier=excluded.tier,status='active',period_end=excluded.period_end,updated_at=datetime('now')`)
       .bind(record.account, customer, record.tier, Number(object.lines?.data?.[0]?.period?.end || 0) || null));
     if (Number.isInteger(amount * 100) && amount > 0 && invoiceId) {
-      statements.push(env.DB.prepare(`INSERT OR IGNORE INTO payment_events_analytics(event_id,event_type,tier,amount_usd,currency,account,reference,created_at)
-        VALUES (?1,'renewal',?2,?3,?4,?5,?6,datetime('now'))`)
-        .bind(createHash("sha256").update(`renewal:${invoiceId}`).digest("hex"), record.tier, amount, object.currency || "usd", record.account, invoiceId));
+      statements.push(env.DB.prepare(`INSERT OR IGNORE INTO payment_events_analytics(event_id,event_type,tier,amount_usd,currency,account,reference,site_version_id,created_at)
+        VALUES (?1,'renewal',?2,?3,?4,?5,?6,?7,datetime('now'))`)
+        .bind(createHash("sha256").update(`renewal:${invoiceId}`).digest("hex"), record.tier, amount, object.currency || "usd", record.account, invoiceId, eventVersion(env)));
     }
   } else {
     const item = object.items?.data?.[0];

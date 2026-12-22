@@ -249,3 +249,45 @@ test("a foreign project on the session is refused", async () => {
   await assert.rejects(deliver(db, sessionEvent("evt_foreign", { object: { metadata: { shipsite_project_id: "proj_other", shipsite_local_order: ORDER } } })), (error) => error.status === 403 && ["foreign_project", "project_required"].includes(error.code));
   assert.equal(accountRow(sqlite), null);
 });
+
+// Server event writers stamp site_version_id only from the server's own
+// validated SHIPSITE_EVENT_VERSION, never from anything the event carries;
+// absent or invalid, the column stays empty.
+async function deliverVersioned(db, event, version) {
+  const env = { DB: db, SHIPSITE_PROJECT_ID: PROJECT, SHIPSITE_ENVIRONMENT: "preview" };
+  if (version !== undefined) env.SHIPSITE_EVENT_VERSION = version;
+  return processPaymentEvent({ event, body: JSON.stringify(event), env, source: "direct" });
+}
+const versions = (sqlite) => sqlite.prepare("SELECT event_type, site_version_id FROM payment_events_analytics ORDER BY event_type").all().map((item) => ({ ...item }));
+
+test("a settled purchase stamps the server's validated version on its analytics row", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliverVersioned(db, sessionEvent("evt_versioned"), "ver_a2af3ce4-bbc");
+  assert.equal(response.status, 200);
+  assert.deepEqual(versions(sqlite), [{ event_type: "purchase", site_version_id: "ver_a2af3ce4-bbc" }]);
+});
+
+test("an absent SHIPSITE_EVENT_VERSION leaves the analytics version empty", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliverVersioned(db, sessionEvent("evt_no_version"));
+  assert.equal(response.status, 200);
+  assert.deepEqual(versions(sqlite), [{ event_type: "purchase", site_version_id: null }]);
+});
+
+test("an invalid SHIPSITE_EVENT_VERSION is not stored", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliverVersioned(db, sessionEvent("evt_bad_version"), "definitely-not-ver-shaped");
+  assert.equal(response.status, 200);
+  assert.deepEqual(versions(sqlite), [{ event_type: "purchase", site_version_id: null }]);
+});
+
+test("a version forged inside the event is ignored for the server's own one", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliverVersioned(db, sessionEvent("evt_forged", { object: { site_version_id: "ver_forged_by_client" } }), "ver_a2af3ce4-bbc");
+  assert.equal(response.status, 200);
+  assert.deepEqual(versions(sqlite), [{ event_type: "purchase", site_version_id: "ver_a2af3ce4-bbc" }]);
+});

@@ -97,14 +97,26 @@ async function events(request, env) {
   // Keep the kit's short scalars (entrance, referrer host, utm_*, probe, job
   // outcome, plan ids); identifier-shaped keys never reach the row.
   const clean = {};
+  // The version the server itself knows, validated, or null. A browser claim is
+  // kept only when it validates and agrees with it; a claim that disagrees is
+  // dropped, never overwritten — the row never carries a version the page did
+  // not render (no forged server version).
+  const envVersion = typeof env.SHIPSITE_EVENT_VERSION === 'string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION) ? env.SHIPSITE_EVENT_VERSION : null;
   if (props && typeof props === 'object' && !Array.isArray(props)) {
     for (const [key, value] of Object.entries(props).slice(0, 24)) {
+      if (key === 'site_version_id') {
+        if (typeof value === 'string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(value) && (!envVersion || value === envVersion)) clean.site_version_id = value;
+        continue;
+      }
       if (!/^[a-z][a-z0-9_]{0,39}$/.test(key) || /sid|attempt|checkout|session|token|email|ip|user/i.test(key)) continue;
       if (typeof value === 'string' && value.length <= 80) clean[key] = value;
       else if (typeof value === 'number' && Number.isFinite(value)) clean[key] = value;
       else if (typeof value === 'boolean') clean[key] = value;
     }
   }
+  // An event without a valid claim carries the server's own validated version;
+  // with neither source the row is left without one, not given an invented one.
+  if (!clean.site_version_id && envVersion) clean.site_version_id = envVersion;
   if (probe) clean.probe = 1;
   // Aggregate mode: no sid, attempt_id or checkout reference is retained.
   try {
