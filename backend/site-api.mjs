@@ -84,6 +84,9 @@ async function events(request, env) {
   const body = await readJson(request, 16384);
   if (body instanceof Response) return body;
   const name = text(body.name, 40);
+  // trial_task rows are settled server-side only (backend/trial-task.mjs);
+  // a browser can never create one, not even a well-formed one.
+  if (name === 'trial_task') return fail(400, 'trial_task_server_only');
   if (!EVENTS.has(name)) return fail(400, 'invalid_input');
   const props = body.props || {};
   const marked = (v) => v.probe || v.synthetic || v.qa_probe || v.is_test || v.self_test || v.own_or_test || v.ownOrTest || v.smoke || v.test || v.test_run_id || v.testRunId ||
