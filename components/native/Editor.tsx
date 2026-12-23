@@ -45,7 +45,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
  <div className={ready?'desk editing':'desk'}>
  <fieldset className="script" disabled={busy}>
- <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" className="quiet" onClick={()=>{setScript(u.sampleScript);warn('')}}>{u.trySample}</button>}</div>
+ <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{setScript(u.sampleScript);warn('')}}>{u.trySample}</button>}</div>
  <textarea id="script" data-tool-input="script" ref={scriptBox} value={script} placeholder={u.scriptPlaceholder} onChange={e=>{setScript(e.target.value);warn('')}}/>
  {!ready&&<small>{u.scriptHint}</small>}
  {ready&&<Batch cut={cut} apply={update} disabled={busy||playing||mode==="loading"}/>}

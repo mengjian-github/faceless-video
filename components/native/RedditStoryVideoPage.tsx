@@ -26,7 +26,7 @@ export default function RedditStoryVideoPage({config,route,content:c}:NativeRout
     </Section>
   })}
   <Section id="related" title="Keep going">
-    <p>This guide starts from a story's text. If you start from photos and a recorded voice track instead, follow the <a href="/youtube-shorts/">faceless YouTube Shorts</a> guide; and before paying for generated clips, read what a <a href="/free-ai-anime-video-generator/">free AI anime video generator</a> actually gives you. Any other cut starts from the <a href="/">faceless video maker</a> on the home page.</p>
+    <p>This guide starts from a story's text. Before paying for generated clips, read what a <a href="/free-ai-anime-video-generator/">free AI anime video generator</a> actually gives you. Any other cut starts from the <a href="/">faceless video maker</a> on the home page.</p>
   </Section>
   {c.lastUpdated||route.lastModified?<p className="ss-hint"><time dateTime={c.lastUpdated??route.lastModified}>{`Last updated on ${c.lastUpdated??route.lastModified}`}</time></p>:null}
   {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}

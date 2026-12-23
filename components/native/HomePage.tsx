@@ -21,8 +21,6 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   </div>
 </Section>
 <Section title="Try it with your own recording" band>
-  <details className="ss-faq-item"><summary>How to make faceless TikTok videos from a screen recording</summary><div className="ss-faq-answer">
-  <p>Show one action and give viewers time to check the result. Here’s how the two captions line up with the 9:16 cut above.</p>
   <div className="ss-scroll">
     <table>
       <thead><tr><th scope="col">Time</th><th scope="col">Script</th><th scope="col">On screen</th></tr></thead>
@@ -32,6 +30,8 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
       </tbody>
     </table>
   </div>
+  <details className="ss-faq-item"><summary>How to make faceless TikTok videos from a screen recording</summary><div className="ss-faq-answer">
+  <p>Show one action and give viewers time to check the result. Here’s how the two captions line up with the 9:16 cut above.</p>
   <ol className="steps">
     <li><strong>Paste your script</strong><p>Copy the two caption paragraphs, not the travel plans in the recording:</p><p>Split the script.<br /><br />Check both scenes.</p></li>
     <li><strong>Match each scene</strong><p>Use Choose files to import your screen clips together, then select Split into scenes. Open each scene and pick its recording under Visual for this scene.</p></li>
