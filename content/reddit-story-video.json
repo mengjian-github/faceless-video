@@ -17,7 +17,7 @@
     },
     {
       "id": "try-the-preset",
-      "title": "Try the example, then paste your own story",
+      "title": "Load the example script, then paste your own",
       "body": "You can load a built-in original example story first, to see what the output looks like before you commit anything. Loading it is a separate, explicit action and never overwrites a draft you already have. Then paste your own Reddit story text: the editor splits it on paragraph boundaries, keeps your original words, and returns ordered, editable scenes — one caption per scene, straight from your text."
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "id": "captions-and-export",
-      "title": "Captions, preview, export",
+      "title": "Caption every scene from your text",
       "body": "Caption timing follows the script and stays adjustable per scene — there is no auto transcription, because the captions are your story's own lines. In the 9:16 preview, check the safe zones, the cuts between scenes, and the audio mix of your narration over the music. Export returns MP4 or WebM depending on what your browser actually supports; open the finished file in a separate player to verify it plays, sounds and reads the way you previewed it."
     },
     {
