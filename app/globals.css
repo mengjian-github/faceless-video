@@ -133,3 +133,13 @@ body .ss-primary[aria-disabled=true]{background:transparent;color:#466d72;opacit
 main>.ss-section.ss-lines:first-child>.ss-container,main .ss-section.ss-lines:has(.ss-primary[href="#film"])>.ss-container{inline-size:100%;max-inline-size:none;margin-inline:0;justify-self:stretch}
 .short-answer p{grid-column:feature;margin-inline:auto;text-align:center;text-wrap:balance}
 footer.ss-footer .ss-footer-columns{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:var(--space-l)}
+
+/* Section rhythm: one shared token between every pair of same-level sections.
+   frame.css zeroes the second section's padding-block-start and lets the previous
+   section's bottom padding make the whole gap — where the background changes at
+   that seam (ground band → plain), the next heading then sits flush against the
+   colour edge and the gaps vary around the page. One padding-block-start token
+   keeps the rhythm even and every heading clear of the seam. */
+.ss-section:not(.ss-band) + .ss-section:not(.ss-band) {
+  padding-block-start: var(--ss-section);
+}

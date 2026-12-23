@@ -2,6 +2,7 @@ import {HeroTool,Section,Faq,Cards,Closing,inline} from '../Layout'
 import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import type {NativeRouteProps} from './registry'
 import {uiStringsFor} from '@/lib/ui-strings'
+import {DataTable} from './DataTable'
 import Editor from './Editor'
 
 type Item={title?:string;body?:string}
@@ -22,13 +23,14 @@ export default function RedditStoryVideoPage({config,route,content:c}:NativeRout
     const items=s.items as unknown as Item[]|undefined
     return <Section key={s.id} id={s.id} title={s.title}>
       {s.body?<p>{inline(s.body)}</p>:null}
+      {s.table?<DataTable table={s.table}/>:null}
       {items?.length?<Gallery items={items}/>:null}
     </Section>
   })}
   <Section id="related" title="Keep going">
     <p>This guide starts from a story's text. Before paying for generated clips, read what a <a href="/free-ai-anime-video-generator/">free AI anime video generator</a> actually gives you. Any other cut starts from the <a href="/">faceless video maker</a> on the home page.</p>
+    {c.lastUpdated||route.lastModified?<p className="ss-hint"><time dateTime={c.lastUpdated??route.lastModified}>{`Last updated on ${c.lastUpdated??route.lastModified}`}</time></p>:null}
   </Section>
-  {c.lastUpdated||route.lastModified?<p className="ss-hint"><time dateTime={c.lastUpdated??route.lastModified}>{`Last updated on ${c.lastUpdated??route.lastModified}`}</time></p>:null}
   {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}
   <Closing title="Paste your Reddit story" action={action}/>
   </main><SiteFooter config={config}/></>

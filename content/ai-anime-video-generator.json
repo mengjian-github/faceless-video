@@ -94,34 +94,61 @@
     {
       "id": "when-a-script-workflow-fits",
       "title": "When a script-to-video workflow fits instead",
-      "body": "There is a point where generating clips stops being the efficient route: when you already know what you want to say. An 8-second generated clip is a raw shot — not a finished captioned Short with narration, cuts and readable captions. A script-to-video editor like the [faceless video maker](/) on this site's home page takes a different path: it cuts your own photos and narration into a captioned video, with no watermark, no credits and no monthly allowance, free in your browser. If your project is \"turn this script and these pictures into a finished video\", that workflow gets you the finished video, not a folder of 8-second shots."
+      "body": "There is a point where generating clips stops being the efficient route: when you already know what you want to say. An 8-second generated clip is a raw shot — not a finished captioned Short with narration, cuts and readable captions.",
+      "items": [
+        {
+          "title": "If your project is \"turn this script and these pictures into a finished video\"",
+          "body": "A script-to-video editor like the [faceless video maker](/) on this site's home page takes a different path: it cuts your own photos and narration into a captioned video — the finished video, not a folder of 8-second shots."
+        },
+        {
+          "title": "What that route costs",
+          "body": "No watermark, no credits and no monthly allowance: the editor runs free in your browser."
+        }
+      ]
     },
     {
       "id": "compare-checklist",
       "title": "A short checklist to compare generators on exportable output",
       "body": "Score any two generators side by side on the same five questions, all of them about what you can actually take away, and the marketing noise falls out of the comparison. And if what you need is a finished, captioned video rather than generated shots, come back to the [home page](/) editor — it is free and runs entirely in your browser — or see what the paid plans add on [Pricing](/pricing/). If your starting material is a Reddit post's text, the [Reddit story video maker](/reddit-story-video/) guide covers that route.",
-      "items": [
-        {
-          "title": "Free resolution and duration",
-          "body": "Whether each generator's free output is sharp enough and long enough for the clips your project needs, judged on the same scale for both."
-        },
-        {
-          "title": "Watermark on or off",
-          "body": "Whether the free export carries a burned-in mark, and whether any free path removes it."
-        },
-        {
-          "title": "Commercial rights on free exports",
-          "body": "Whether the terms permit using free-tier output in published or monetized videos."
-        },
-        {
-          "title": "Credit count and regeneration cost",
-          "body": "The monthly allowance and what a retry spends, which together set how many usable clips you really get."
-        },
-        {
-          "title": "Downloadable file or share link only",
-          "body": "Whether you get an MP4/WebM file you own and can edit elsewhere, or a hosted link that can expire."
-        }
-      ]
+      "table": {
+        "caption": "Score both generators on the same five questions",
+        "columns": [
+          "What to score",
+          "What to record for each generator"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free resolution and duration",
+              "Sharp enough and long enough for your project's clips, judged on the same scale for both."
+            ]
+          },
+          {
+            "cells": [
+              "Watermark on or off",
+              "A burned-in mark on the free export, and whether any free path removes it."
+            ]
+          },
+          {
+            "cells": [
+              "Commercial rights on free exports",
+              "Whether the terms permit free-tier output in published or monetized videos."
+            ]
+          },
+          {
+            "cells": [
+              "Credit count and regeneration cost",
+              "The monthly allowance and what a retry spends — together they set your usable clips."
+            ]
+          },
+          {
+            "cells": [
+              "Downloadable file or share link only",
+              "An MP4/WebM file you own and can edit elsewhere, or a hosted link that can expire."
+            ]
+          }
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-12-22",

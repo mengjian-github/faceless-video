@@ -18,7 +18,34 @@
     {
       "id": "try-the-preset",
       "title": "Load the example script, then paste your own",
-      "body": "You can load a built-in original example story first, to see what the output looks like before you commit anything. Loading it is a separate, explicit action and never overwrites a draft you already have. Then paste your own Reddit story text: the editor splits it on paragraph boundaries, keeps your original words, and returns ordered, editable scenes — one caption per scene, straight from your text."
+      "body": "You can load a built-in original example story first, to see what the output looks like before you commit anything. Loading it is a separate, explicit action and never overwrites a draft you already have. Then paste your own Reddit story text: the editor splits it on paragraph boundaries, keeps your original words, and returns ordered, editable scenes — one caption per scene, straight from your text.",
+      "table": {
+        "caption": "What the editor does with your story",
+        "columns": [
+          "Step",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Load the built-in example",
+              "A look at the output before you commit anything — a separate, explicit action that never overwrites a draft."
+            ]
+          },
+          {
+            "cells": [
+              "Paste your own story text",
+              "Ordered, editable scenes, split on paragraph boundaries, your original words kept."
+            ]
+          },
+          {
+            "cells": [
+              "Read each scene",
+              "One caption per scene, straight from your text."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "shape-the-scenes",

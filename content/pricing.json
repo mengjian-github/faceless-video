@@ -77,7 +77,7 @@
       "steps": [
         {
           "title": "Check the arithmetic",
-          "body": "Count complete cuts, not scenes. Divide the number of cuts you want by the versions per batch and round up. Changing a scene’s length doesn’t change that estimate."
+          "body": "Count complete cuts, not scenes: cuts wanted ÷ versions per batch, rounded up. A scene’s length doesn’t change that estimate."
         },
         {
           "title": "Separate grouping from billing",
@@ -85,7 +85,7 @@
         },
         {
           "title": "Reproduce the source locally",
-          "body": "Open the [editor](/#film) and choose Try a sample. Split the ice-cube script into four scenes, then preview and export in your browser. No account, upload or paid call is required."
+          "body": "Open the [editor](/#film), choose Try a sample: the ice-cube script splits into four scenes to preview and export in your browser. No account, upload or paid call is required."
         }
       ]
     },

@@ -29,7 +29,40 @@
           "title": "Assign one photo per line",
           "body": "Assign a photo to each scene, and swap it later if the pairing feels wrong. Since captions come from the script, syncing means setting each scene's duration and caption timing to its line."
         }
-      ]
+      ],
+      "table": {
+        "caption": "From a pasted script to a finished Short",
+        "columns": [
+          "You give",
+          "The editor makes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your narration script, pasted",
+              "Editable scenes — one per blank-line line"
+            ]
+          },
+          {
+            "cells": [
+              "One photo per scene",
+              "The scene's picture, swappable later"
+            ]
+          },
+          {
+            "cells": [
+              "Each scene's duration",
+              "Cut points matched to the narration line"
+            ]
+          },
+          {
+            "cells": [
+              "The script lines themselves",
+              "Captions, with no transcription step"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
