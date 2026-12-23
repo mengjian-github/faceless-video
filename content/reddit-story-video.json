@@ -1,0 +1,76 @@
+{
+  "title": "Reddit Story Video Maker — Free, Faceless, No Watermark",
+  "description": "Paste a Reddit story, split it into scenes, add background visuals and captions, and export a faceless 9:16 MP4 or WebM. Free, no sign-up, no watermark.",
+  "h1": "Reddit Story Video Maker",
+  "heroText": "Paste a Reddit story — it becomes editable, captioned 9:16 scenes. Free, no sign-up, no watermark: your story and files never leave the browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a Reddit story video is",
+      "body": "A Reddit story video is the story text split into scenes, each scene with background visuals and captions, exported in the 9:16 vertical aspect ratio for phones. The editor on this page does exactly that: it runs free in your browser with no sign-up and no watermark, and your story, images and audio stay on your device. Paste your story below — it becomes editable, captioned 9:16 scenes without touching a timeline."
+    },
+    {
+      "id": "editor",
+      "title": "The editor, preset for Reddit stories",
+      "body": "The editor below is already set for the job: 9:16 vertical, captioned scenes built from your pasted text. It stays visible as you scroll, on a phone as well as on desktop, so you can keep your story in it while you read the answers underneath."
+    },
+    {
+      "id": "try-the-preset",
+      "title": "Try the example, then paste your own story",
+      "body": "You can load a built-in original example story first, to see what the output looks like before you commit anything. Loading it is a separate, explicit action and never overwrites a draft you already have. Then paste your own Reddit story text: the editor splits it on paragraph boundaries, keeps your original words, and returns ordered, editable scenes — one caption per scene, straight from your text."
+    },
+    {
+      "id": "shape-the-scenes",
+      "title": "Shape the scenes",
+      "body": "The automatic split is a starting point, not a final cut. Make it yours scene by scene.",
+      "items": [
+        {
+          "title": "Split or merge",
+          "body": "Split a crowded paragraph into two scenes, or merge two short ones, until each caption reads as one beat of the story."
+        },
+        {
+          "title": "Reorder and time",
+          "body": "Reorder scenes by dragging or with the keyboard, and set each scene's duration to the pace you want."
+        },
+        {
+          "title": "Draft saves itself",
+          "body": "The draft saves locally as you work, so a reload brings it back where you left it."
+        }
+      ]
+    },
+    {
+      "id": "backgrounds-and-voice",
+      "title": "Background visuals and voice",
+      "body": "Batch-import your own images, clips, narration and music in one go, then assign them per scene and swap any of them later without redoing the rest. Where a scene has no visual of yours, the bundled original graphics fill the gap. Narration is your own recorded voice — the tool adds no auto-generated speech."
+    },
+    {
+      "id": "captions-and-export",
+      "title": "Captions, preview, export",
+      "body": "Caption timing follows the script and stays adjustable per scene — there is no auto transcription, because the captions are your story's own lines. In the 9:16 preview, check the safe zones, the cuts between scenes, and the audio mix of your narration over the music. Export returns MP4 or WebM depending on what your browser actually supports; open the finished file in a separate player to verify it plays, sounds and reads the way you previewed it."
+    },
+    {
+      "id": "make-yours",
+      "title": "Paste your Reddit story",
+      "body": "The editor at the top of this page is ready for your story. Paste it, shape the scenes, and export your first faceless Reddit story video now. If you start from photos and a recorded voice track instead, the [faceless YouTube Shorts](/youtube-shorts/) guide takes that route."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an AI Reddit story video generator?",
+      "answer": "The scene split is automatic text segmentation of the story you paste — not a chatbot — and the voice is your own recording, with no generated speech. Most AI Reddit story video generators require an account and generate the speech for you; this one works without sign-up and keeps the voice yours."
+    },
+    {
+      "question": "Can I work offline?",
+      "answer": "Yes, after the page's first load: everything runs in your browser, so you can keep editing and exporting with the network off."
+    },
+    {
+      "question": "Where do my projects live?",
+      "answer": "Locally, in your browser's storage on your device — there is no server copy and no upload of your story or media."
+    },
+    {
+      "question": "How is this different from the photo-based Short guide?",
+      "answer": "It starts from text instead of photos: the same editor, preset so a pasted Reddit story becomes the captioned scenes. If you start from images and a recorded voice track instead, follow the faceless YouTube Shorts guide."
+    }
+  ]
+}

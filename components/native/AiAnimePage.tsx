@@ -21,6 +21,9 @@ export default function AiAnimePage({config,route,content:c}:NativeRouteProps){
   })}
   {c.lastUpdated?<p className="ss-hint"><time dateTime={c.lastUpdated}>{`Last updated on ${c.lastUpdated}`}</time></p>:null}
   {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}
+  <Section id="related" title="Keep going">
+    <p>Generated clips are one route to a finished video. The same editor also turns a pasted story into one, in the <a href="/reddit-story-video/">Reddit story video maker</a> guide, and photos plus a voice track into Shorts, in the <a href="/youtube-shorts/">faceless YouTube Shorts</a> guide.</p>
+  </Section>
   <Closing title="From generated clips to a finished video" action={<a className="ss-primary" href={cta?.href ?? '/'}>{cta?.label ?? 'Try the free editor'}</a>}/>
   </main><SiteFooter config={config}/></>
 }

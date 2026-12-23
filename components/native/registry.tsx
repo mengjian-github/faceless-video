@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import YouTubeShortsPage from "./YouTubeShortsPage";
 import AiAnimePage from "./AiAnimePage";
+import RedditStoryVideoPage from "./RedditStoryVideoPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/youtube-shorts/": YouTubeShortsPage,
   "/free-ai-anime-video-generator/": AiAnimePage,
+  "/reddit-story-video/": RedditStoryVideoPage,
 };
 
