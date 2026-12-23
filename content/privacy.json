@@ -41,7 +41,16 @@
           "title": "Clearing storage and cookies",
           "body": "You can delete this site’s cookies or drafts in your browser settings anytime. MDN’s storage guide also notes that private browsing clears site data when the session ends."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What this site keeps in your browser",
+        "columns": ["Stored item", "What it holds", "Goes away when"],
+        "rows": [
+          { "cells": ["Sign-in cookie", "Keeps you logged in", "You sign out or clear cookies"] },
+          { "cells": ["Checkout cookie", "Hosted checkout processes the purchase securely", "You clear cookies"] },
+          { "cells": ["Project draft", "Your project and its settings, on that device", "You clear that browser storage"] }
+        ]
+      }
     },
     {
       "id": "retention-and-rights",
@@ -60,7 +69,16 @@
           "title": "Access, correction, or deletion",
           "body": "To ask about, correct, or delete your account data, [use the contact form](/contact/) with your sign-in email. Never send passwords, card numbers, or private video files."
         }
-      ]
+      ],
+      "table": {
+        "caption": "How long each record stays",
+        "columns": ["Record", "Who keeps it", "Until"],
+        "rows": [
+          { "cells": ["Local drafts", "Your browser, on your device", "You clear storage or the browser frees up space"] },
+          { "cells": ["Account email", "This site", "Your account is open; deleted on request"] },
+          { "cells": ["Payment records", "Stripe", "Its own retention rules apply"] }
+        ]
+      }
     },
     {
       "id": "your-files",
