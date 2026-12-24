@@ -46,6 +46,44 @@
       ]
     },
     {
+      "id": "prepare-audio",
+      "title": "Prepare the narration before you compare apps",
+      "body": "Half of voice-mix trouble is baked in before any editor touches the file. Record in a quiet, soft-furnished room, keep the microphone a hand's width from your mouth and speak past it rather than straight into it. Aim for peaks around -12 dB — loud enough to sit above the music, quiet enough to leave headroom, because clipping (the harsh crackle when a recording overloads) cannot be repaired afterwards. Save the narration as WAV or a high-bitrate MP3 at 48 kHz, the sample rate video projects use; a 44.1 kHz file dropped into a 48 kHz timeline is the classic cause of slow audio drift. Spend these five minutes of preparation once, and every app you test starts from the same fair baseline.",
+      "items": [
+        {
+          "title": "One test clip for every app",
+          "body": "Give each candidate the same two-minute slice of narration, the same music bed and the same caption line. Comparing apps on different material proves nothing; comparing them on one prepared clip makes the differences obvious within the first replay."
+        }
+      ]
+    },
+    {
+      "id": "scorecard",
+      "title": "Decision criteria: score the candidates",
+      "body": "Impressions of an interface fade; a scorecard you can re-run does not. Weight the four checks from the section above, hand each app the same prepared clip and thirty minutes, and score honestly. Anything under seventy points fails, whichever app it is.",
+      "items": [
+        {
+          "title": "Narration fidelity — 30 points",
+          "body": "Does your file import untouched, with a visible waveform, and trim without destroying the original? Any hint of regeneration, re-synthesis or a forced 'voice enhancement' step costs the full thirty."
+        },
+        {
+          "title": "Mix control — 25 points",
+          "body": "Can you set the music level per scene, hear the change immediately, and switch off any ducking you did not ask for? A global-only volume slider caps this at ten."
+        },
+        {
+          "title": "Scene-level preview — 25 points",
+          "body": "Can you play a single scene with sound, loop a short range, and fix one scene without re-rendering the project? Preview that only runs the full render scores zero."
+        },
+        {
+          "title": "Independent playback — 20 points",
+          "body": "Export and open the file in a player the app did not make. Both tracks audible, duration correct, captions on time: full marks. Anything missing fails the whole scorecard."
+        },
+        {
+          "title": "Tie-breakers",
+          "body": "When two apps tie, prefer the one that keeps your audio on your own device, exports without a watermark, and lets you re-check a single scene after a fix. Those three habits matter more over a month of work than any single feature."
+        }
+      ]
+    },
+    {
       "id": "categories",
       "title": "How the main app categories handle voice work",
       "body": "Four categories dominate the market. Judge each against the test above, using observed behavior rather than marketing.",
@@ -111,6 +149,41 @@
       ]
     },
     {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the mix, symptom by symptom",
+      "body": "Voice mixes fail in a handful of recognisable ways. Match the symptom first; changing settings at random usually adds a second problem to the first.",
+      "items": [
+        {
+          "title": "Narration sounds doubled or phasey",
+          "body": "Two copies of the file ended up on the timeline, or an effect layered over the original. Delete the duplicate track and re-import once; do not try to cancel an echo with volume."
+        },
+        {
+          "title": "Music swallows one quiet line",
+          "body": "Lower the music level for that scene only. A global mix change that rescues one line usually buries the music everywhere else."
+        },
+        {
+          "title": "Captions land late",
+          "body": "Nudge that scene's caption timing forward and replay just the scene. If every scene lags by the same amount, one global offset is acceptable; per-scene drift needs per-scene fixes."
+        },
+        {
+          "title": "The export is silent in other players",
+          "body": "A muted track inside the project, or an audio stream the container dropped. Confirm the track is not muted, re-export, and verify in VLC before sending the file anywhere."
+        },
+        {
+          "title": "Audio drifts out of sync toward the end",
+          "body": "A sample-rate mismatch between your narration file and the project. Convert the file to the project's rate before importing rather than stretching it on the timeline."
+        },
+        {
+          "title": "The file will not open on a phone",
+          "body": "A container or codec the device refuses. Export MP4 with H.264 video and AAC audio for the widest compatibility; keep WebM for platforms that ask for it."
+        },
+        {
+          "title": "The voice crackles on loud words",
+          "body": "Clipping recorded into the file. Lowering the timeline volume hides it badly at best; the only real fix is a quieter re-record with more headroom."
+        }
+      ]
+    },
+    {
       "id": "limits",
       "title": "What this editor does not do",
       "body": "Stated plainly, so you can plan around it. Captions are timed from your script, not transcribed from your audio — you adjust their timing per scene yourself, which is why the preview step matters. The editor mixes and trims the narration you import; it does not generate or clone voices. If you need a voice synthesised from text, that is a different tool, not this page."
@@ -127,6 +200,18 @@
     }
   ],
   "faq": [
+    {
+      "question": "How loud should the music sit under the narration?",
+      "answer": "Quiet enough that you never strain to catch a word. A practical check: play the scene and try to transcribe your own narration; if you slow down, drop the music until the words lead clearly. For a line you especially need heard, silence the music entirely for that scene."
+    },
+    {
+      "question": "What sample rate and format should my narration files use?",
+      "answer": "48 kHz matches most video workflows and prevents drift. WAV or a high-bitrate MP3 both work; a 44.1 kHz file should be converted to the project rate before import, not stretched on the timeline."
+    },
+    {
+      "question": "Should I normalize or compress my narration before importing it?",
+      "answer": "Light normalization to a healthy level is fine. Avoid heavy compression at import: it flattens the natural dynamics that make speech intelligible, and clipping baked in at recording time cannot be repaired later."
+    },
     {
       "question": "Can I fix one scene without re-exporting the whole project from scratch?",
       "answer": "Yes. Each scene is edited and previewed independently, so correcting one scene's caption timing or mix does not disturb the others — you re-export once when everything checks out."
