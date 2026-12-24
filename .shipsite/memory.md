@@ -22,5 +22,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-24 · `wrangler secret bulk` reads a JSON object {"KEY":"value"}; a JSON array makes secrets literally named "0" and "1" (delete them with `wrangler secret delete 0` etc.) — pipe an object from stdin, e.g. printf '{"GOOGLE_CLI — why: This site's preview Worker briefly held bogus secrets 0 and 1 from an array payload; they had to be deleted before check_site_setup was clean. (from run_ef62ee04-154)
 - 2026-12-17 · 设计校验的组件检查要在正文用英文名写明 Primary button、Secondary button、Slider、Upload area、Select、Input 及未就绪态；配方里 data: 地址会被平台移除，下拉箭头用 CSS 折角画。 — why: 本轮中文组件名连续两次被退回；select 箭头 data: SVG 被剥离后校验提示渲染与设计不符。 (from run_06ab186d-f0b-design)
 - 2026-12-17 · Keep the prescribed test music WAV header in ToolSpec; check actual decoded sound and reopen downloads on devices. — why: The harness substitutes playable fixtures. The design browser was unavailable, so source checks are not playback or responsive proof. (from run_50db7121-09f-design)
