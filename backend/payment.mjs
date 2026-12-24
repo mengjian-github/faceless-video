@@ -1,7 +1,7 @@
 import { randomUUID, createHash } from "node:crypto";
 import catalog from "./catalog.mjs";
 import { handleAuth } from "./auth.mjs";
-import { processPaymentEvent, verifyStripeSignature, eventVersion } from "./payment-events.mjs";
+import { fulfillStripeEvent, processPaymentEvent, verifyStripeSignature, eventVersion } from "./payment-events.mjs";
 
 export const PAYMENT_BASE = "https://api.stripe.com";
 const json = (body, status = 200) => Response.json(body, { status });
@@ -164,7 +164,7 @@ export async function handlePaymentWebhook(request, env) {
   let event;
   try { event = JSON.parse(body); } catch { return json({ error: "invalid_event" }, 400); }
   try {
-    return await processPaymentEvent({ event, body, env, source: "direct", legacySync: (current, object) => legacyStatements(env, current, object) });
+    return await fulfillStripeEvent(event, env, { source: "direct", legacySync: (current, object) => legacyStatements(env, current, object) });
   } catch (error) { return eventFailure(error); }
 }
 
