@@ -20,6 +20,7 @@ const primary = {
   menu: "Menu",
   closeMenu: "Close menu",
   mainNav: "Main navigation",
+  guidesNav: "Guides",
   footerNav: "Site pages",
   // editor: script
   googleLogin: "Sign in with Google",

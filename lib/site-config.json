@@ -245,6 +245,17 @@
       "navLabel": "Reddit story video",
       "lastModified": "2026-12-23",
       "canonical": "/reddit-story-video/"
+    },
+    {
+      "path": "/video-voice-editing/",
+      "contentKey": "video-voice-editing",
+      "role": "guide",
+      "title": "Which App Is Best for Video Voice Editing?",
+      "description": "How to pick an app for video voice editing: what narration, music mixing, and caption timing to test, plus steps to do the mix in your browser.",
+      "index": true,
+      "navLabel": "Voice editing",
+      "lastModified": "2026-12-24",
+      "canonical": "/video-voice-editing/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Reddit story video",
       "href": "/reddit-story-video/"
+    },
+    {
+      "label": "Voice editing",
+      "href": "/video-voice-editing/"
     },
     {
       "label": "Pricing",

@@ -1,0 +1,139 @@
+{
+  "title": "Which App Is Best for Video Voice Editing? — Faceless Video",
+  "description": "How to pick an app for video voice editing: what narration, music mixing, and caption timing to test, plus steps to do the mix in your browser.",
+  "h1": "Which App Is Best for Video Voice Editing?",
+  "heroText": "The best app is the one that keeps your recorded narration, balances it against music, times captions to the spoken track, and hands you a file whose audio actually plays elsewhere. Here's the test to run, and how to do the whole mix in your browser.",
+  "ctas": [
+    {
+      "label": "Open the editor and mix your narration",
+      "href": "/#film",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "First, define the job",
+      "body": "Video voice editing is not voice generation. The job is placing narration you have already recorded against your picture, mixing it with music at a level you choose, and timing captions to the spoken track so words appear when they are said. If an app's pitch centres on synthesising a voice from text, it is solving a different problem. You want an editor that treats your audio as the source of truth — something you adjust, trim, and check — not a text-to-speech stop on the way to the export. That distinction decides everything below: which app to pick, and what to test before trusting one with a finished video.",
+      "items": [
+        {
+          "title": "The three parts of the job",
+          "body": "Narration against picture: your audio sits on the timeline where you put it. Music under it: you set the balance, not the app. Captions on time: they follow the spoken track, so the words land with the voice."
+        }
+      ]
+    },
+    {
+      "id": "the-test",
+      "title": "The test any app must pass",
+      "body": "Run every candidate through four checks before you commit a project to it. The checks are all about respecting the voice you already recorded.",
+      "items": [
+        {
+          "title": "It keeps your narration",
+          "body": "You can import your own recorded audio file and it stays intact — not replaced, regenerated, or re-synthesised. If the app offers a 'better voice', that is a sign it doesn't treat yours as the deliverable."
+        },
+        {
+          "title": "It balances narration against music",
+          "body": "There is a real mix control: narration loud, music quieter, and you can change the balance per scene if a scene needs emphasis. A fixed ducking effect you cannot adjust fails this."
+        },
+        {
+          "title": "It previews each scene with sound",
+          "body": "You can watch any single scene with picture and audio together before exporting. Checking only the final file wastes a full render on every timing mistake."
+        },
+        {
+          "title": "It exports a file whose audio plays in a separate player",
+          "body": "The real proof. Download the export and open it in VLC, your phone's player, anything independent of the app. If narration or music is missing there, the app failed — no matter how good it sounded inside the editor."
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "title": "How the main app categories handle voice work",
+      "body": "Four categories dominate the market. Judge each against the test above, using observed behavior rather than marketing.",
+      "items": [
+        {
+          "title": "Mobile editors",
+          "body": "Phone apps can place narration on a track and mix it, but projects live inside the app's ecosystem and caption timing tools vary sharply between versions and platforms. Fine for quick social cuts; harder to audit for a deliverable you hand off."
+        },
+        {
+          "title": "Desktop timeline editors",
+          "body": "Full mix control and per-scene previews — they pass the test comfortably. The cost is workflow: building from a blank timeline, and re-checking rhythm, captions and mix whenever you fix one scene."
+        },
+        {
+          "title": "Cloud script-to-video services",
+          "body": "These vary. Invideo accepts your own media on a timeline, which puts it closer to editing than pure generation — but most services in this category still push you toward generated voice and rendering on their servers, so confirm your narration survives untouched and the export plays independently before committing."
+        },
+        {
+          "title": "Browser editors",
+          "body": "FrameCompose edits scene by scene in the browser, which makes per-scene checking natural. The editor on this site works the same way, and because it runs locally, your audio never leaves your device — you can even export with the network off. Judge any of them, including this one, by the same four checks."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Do the voice mix in this site's browser editor",
+      "body": "Here is the verified route from your finished script to a checked file, using the editor this page sits beside. It runs entirely in your browser after the page loads — no account, no upload.",
+      "items": [
+        {
+          "title": "Paste your script",
+          "body": "Drop your narration script into the editor. Each paragraph becomes an editable scene, so the structure of your video mirrors the structure of your writing."
+        },
+        {
+          "title": "Batch-import your audio",
+          "body": "Import your narration files and music in one pass, and assign them to the scenes they belong to. Your recorded voice is used as-is."
+        },
+        {
+          "title": "Adjust caption timing per scene",
+          "body": "Each scene shows its caption line; nudge the timing so words appear when they are spoken in that scene, then move to the next."
+        },
+        {
+          "title": "Set the audio mix",
+          "body": "Balance narration against music, scene by scene where it matters. Narration stays the loudest element; music sits under it."
+        },
+        {
+          "title": "Preview scene by scene",
+          "body": "Play each scene with picture and sound together, in sync, before you commit to an export. Fix any scene's timing or mix without touching the rest."
+        },
+        {
+          "title": "Export",
+          "body": "Export at 9:16 vertical or 16:9 landscape, to MP4 or WebM — whichever your destination platform prefers. The download carries no watermark."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, start to check",
+      "body": "Say you have a three-paragraph script recorded over one music bed. Paste it: three scenes appear. Import narration-part-1, narration-part-2 and narration-part-3 plus music.mp3 in one batch import, and assign each part to its scene. In scene 2, your voice rushes ahead of the caption — drag that scene's caption timing forward and replay just scene 2 until they match. Drop the music level so scene 3's quieter delivery reads clearly, and preview scene 3 with sound to confirm. Export vertical MP4, then run the check in the last section below. One fix touched one scene; the other two were never re-edited.",
+      "items": [
+        {
+          "title": "If something goes wrong",
+          "body": "If a scene's captions drift, the fix is per-scene timing, not a global offset. If the export sounds wrong in an outside player but right in the preview, trust the outside player and re-check the mix before re-exporting."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this editor does not do",
+      "body": "Stated plainly, so you can plan around it. Captions are timed from your script, not transcribed from your audio — you adjust their timing per scene yourself, which is why the preview step matters. The editor mixes and trims the narration you import; it does not generate or clone voices. If you need a voice synthesised from text, that is a different tool, not this page."
+    },
+    {
+      "id": "export-check",
+      "title": "Before you export — and after",
+      "body": "The habit that catches every failure: never trust only the in-app preview. After exporting, open the finished file in an independent player — VLC, your phone's default player, anything the app didn't make. Confirm three things: narration and music are both audible, captions appear on time, and the duration matches your project. If all three hold in a player outside the editor, the file is genuinely done. If any one fails, the app failed, whichever app it is."
+    },
+    {
+      "id": "next",
+      "title": "Where to go next",
+      "body": "If your voiceover narrates a story you drafted for Reddit, the same scene-by-scene route is laid out in the [Reddit story video](/reddit-story-video/) guide. If you want your narration over anime-style visuals instead of footage you shot, start with the [anime video generator](/free-ai-anime-video-generator/) guide — then bring the result back here for the mix and caption timing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I fix one scene without re-exporting the whole project from scratch?",
+      "answer": "Yes. Each scene is edited and previewed independently, so correcting one scene's caption timing or mix does not disturb the others — you re-export once when everything checks out."
+    },
+    {
+      "question": "Does my narration get uploaded anywhere?",
+      "answer": "No. After the editor page loads, the work runs in your browser on your device; your audio files are read locally and never sent to a server."
+    }
+  ]
+}
