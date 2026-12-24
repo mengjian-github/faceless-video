@@ -19,7 +19,7 @@ _(none yet)_
 - 2026-12-17 · Retain Creator and Studio with separate approved checkout, leaving ordinary local editing and downloads free. — why: Owner explicitly kept paid plans, while frozen pricing excludes on-site purchases. (from run_50db7121-09f-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · facelessvideo.org live fulfillment runs through the owner's shared Stripe relay (owner-payments-f85d35b0.xjtumj.workers.dev/stripe) into POST /api/pay/relay with OWNER_RELAY_SECRET; check_site_setup will always report "n — why: Verified 2026-12-24: exactly one live enabled relay endpoint with all 7 events, signed probe /probe/prj_11fa7477-eee → 204 + X-Shipsite-Relay-Host: facelessvideo.org (wrong host 503), deployed handler has retry-safe payment_events/payment_refunds fulfillment,  (from run_bf493334-178)
 
 ## Lessons
 - 2026-12-24 · `wrangler secret bulk` reads a JSON object {"KEY":"value"}; a JSON array makes secrets literally named "0" and "1" (delete them with `wrangler secret delete 0` etc.) — pipe an object from stdin, e.g. printf '{"GOOGLE_CLI — why: This site's preview Worker briefly held bogus secrets 0 and 1 from an array payload; they had to be deleted before check_site_setup was clean. (from run_ef62ee04-154)

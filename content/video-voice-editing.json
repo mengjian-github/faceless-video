@@ -171,7 +171,7 @@
         },
         {
           "title": "Audio drifts out of sync toward the end",
-          "body": "A sample-rate mismatch between your narration file and the project. Convert the file to the project's rate before importing rather than stretching it on the timeline."
+          "body": "A sample-rate mismatch between your narration file and the project. The tell: the first line lands on time and the drift widens the longer the video runs. Open the narration file in a free editor such as Audacity, set the project rate to 48 kHz, export a fresh copy, and import that copy in place of the original."
         },
         {
           "title": "The file will not open on a phone",
