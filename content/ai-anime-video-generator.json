@@ -2,49 +2,81 @@
   "title": "Free AI Anime Video Generator: What Free Tiers Give You",
   "description": "What free AI anime video generators can and cannot do in 2026 — watermark, resolution, duration and credit limits — and how to compare them before you commit time.",
   "h1": "Free AI Anime Video Generator: What Free Tiers Actually Do",
-  "heroText": "A plain look at what free anime generators give away and what they hold back in 2026, with a checklist you can run before spending an afternoon on any of them.",
+  "heroText": "A plain look at what free anime generators give away and what they hold back in 2026 — and, when you already have a script and some images, the editor above that turns them into a captioned 9:16 video for free.",
   "ctas": [
     {
-      "label": "Try the free editor",
-      "href": "/",
+      "label": "Add your script",
+      "href": "#editor",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "can-and-cannot",
-      "title": "What a free AI anime video generator can and cannot do in 2026",
-      "body": "The honest framing: a free tier is a demo with a budget. Every generator on the market gives you enough of a taste to judge the style, and almost none of them gives away a finished, unrestricted video. Knowing which side of that line a tool sits on is the whole comparison.",
+      "id": "the-editor-on-this-page",
+      "title": "The editor on this page, and what it is for",
+      "body": "This page is mostly a field guide to free anime generators, but the tool at the top is live: paste a script and add images, and it builds 9:16 captioned scenes in your browser — no sign-up, no watermark, and the export is free. Every answer below sits under the tool, so you can keep your draft in it while you read. Nothing you paste or upload leaves your device."
+    },
+    {
+      "id": "what-free-gives",
+      "title": "What a free anime generator can give you right now",
+      "body": "A free tier is real value in one narrow place: judging a style before you pay for it. You get a handful of short generations in the tool's own house style — enough to see whether its idea of \"anime\" matches yours, whether its characters hold together across a few seconds of motion, and whether the aesthetic is worth building a project on at all. That taste test costs nothing and no card is asked for, and it can save you a month's subscription on a tool whose style would never have fit your project.",
       "items": [
         {
-          "title": "What a free tier usually does give you",
-          "body": "A short clip in a fixed house style, rendered at reduced resolution, often with a watermark burned into the frame, paid out of a monthly credit budget that resets when the month does."
+          "title": "A style test for nothing",
+          "body": "Two or three short clips in the tool's house style, enough to accept or reject the aesthetic before any money moves."
         },
         {
-          "title": "What a free tier usually holds back",
-          "body": "Watermark-free export, clips longer than a few seconds, consistent characters that survive from shot to shot, and commercial rights on what you export. Those sit behind the paid plans."
+          "title": "Motion you could not draw yourself",
+          "body": "Camera moves, effects and in-between frames that would take an animator hours, even at reduced resolution."
+        },
+        {
+          "title": "Raw shots, if you plan for them",
+          "body": "The short clips a free tier pays out are usable inside a larger edit, as long as you expected shots rather than a finished video."
+        }
+      ]
+    },
+    {
+      "id": "what-free-cannot",
+      "title": "What it cannot give you",
+      "body": "The limits are just as consistent, and they are why a free tier is a demo rather than a production tool. Almost no generator gives away all four of these on its free plan:",
+      "items": [
+        {
+          "title": "A finished video",
+          "body": "Free output is a few seconds of raw footage. Captioning, narration, cuts and pacing — the work that makes a video — stay with you."
+        },
+        {
+          "title": "Characters that survive the next shot",
+          "body": "Prompt-driven generation reinterprets your character every time, so the face shot one returned is rarely the face shot two does."
+        },
+        {
+          "title": "A clean, full-quality file",
+          "body": "The watermark is burned into the frames and the free export usually caps at 720p or lower."
+        },
+        {
+          "title": "Commercial rights",
+          "body": "Using free-tier output in a monetized video is a paid feature at most generators, and the landing page rarely says so."
         }
       ]
     },
     {
       "id": "text-vs-image",
-      "title": "Text-to-video versus image-to-video",
-      "body": "Free anime generators split into two modes, and the mode decides how much control you keep. Pick the mode before you compare prices, because the same free credits behave differently in each.",
+      "title": "Text-to-video and image-to-video: how to choose",
+      "body": "Free anime generators split into two modes, and the mode decides how far your free credits go. Choose the mode before you compare tools, because the same allowance behaves differently in each.",
       "items": [
         {
-          "title": "Text-to-video: fast, least controllable",
-          "body": "You write a prompt, the model renders a clip. It is the quickest route from nothing to motion, and the least controllable: framing, character design and motion all come out of the model's interpretation of your words, and regenerating to fix one detail spends the same credits as the first try."
+          "title": "Text-to-video: fastest, least controllable",
+          "body": "Write a prompt, get a clip. It is the quickest route from nothing to motion, and the costliest in retries: framing, character design and motion all come out of the model's reading of your words, and a regeneration spends credits like the first render. On a free tier, that makes prompt roulette expensive."
         },
         {
-          "title": "Image-to-video: animate a still you supply",
-          "body": "You upload a character image or keyframe and the model animates it. Because the character's design comes from your picture instead of the prompt, this is the better route when you need the same face across several shots, and the image you upload stays the anchor even when the motion varies."
+          "title": "Image-to-video: animate a still you control",
+          "body": "Upload a character image or keyframe and the model animates it. The design comes from your picture, not the prompt, so it is the better route when the same face must appear across several shots — and it pairs naturally with the editor on this page, which takes your images directly."
         }
       ]
     },
     {
-      "id": "what-free-tiers-limit",
-      "title": "What free tiers limit: watermark, resolution, duration, credits",
-      "body": "Four limits repeat across nearly every free tier. Learn to read them in a product's pricing page in this order, and you can size up any new generator in a couple of minutes.",
+      "id": "free-limits",
+      "title": "The four limits: watermark, resolution, duration, credits",
+      "body": "Four limits repeat on nearly every free tier. Read them in this order on any pricing page, and you can size up a new generator in a couple of minutes.",
       "items": [
         {
           "title": "Watermark",
@@ -66,8 +98,8 @@
     },
     {
       "id": "check-the-terms",
-      "title": "How to check a generator's free terms before you commit time",
-      "body": "Limits come from each product's published free tier, and they change often — what a tool allowed last quarter is not what it allows today. Before you build a project on any free tier, run these five checks against its current terms.",
+      "title": "How to pin down one product's free terms before you start",
+      "body": "Limits come from each product's published tier, and they change often — what a tool allowed last quarter is not what it allows today. Run these five checks against the current terms before you build anything on a free tier.",
       "steps": [
         {
           "title": "Read the export and commercial terms first",
@@ -92,24 +124,47 @@
       ]
     },
     {
-      "id": "when-a-script-workflow-fits",
-      "title": "When a script-to-video workflow fits instead",
-      "body": "There is a point where generating clips stops being the efficient route: when you already know what you want to say. An 8-second generated clip is a raw shot — not a finished captioned Short with narration, cuts and readable captions.",
-      "items": [
-        {
-          "title": "If your project is \"turn this script and these pictures into a finished video\"",
-          "body": "A script-to-video editor like the [faceless video maker](/) on this site's home page takes a different path: it cuts your own photos and narration into a captioned video — the finished video, not a folder of 8-second shots."
-        },
-        {
-          "title": "What that route costs",
-          "body": "No watermark, no credits and no monthly allowance: the editor runs free in your browser."
-        }
-      ]
+      "id": "script-plus-images",
+      "title": "The other route: script plus images to a finished video",
+      "body": "There is a point where generating clips stops being the efficient route: when you already know what you want to say. An 8-second generated clip is a raw shot, not a captioned Short with pacing. The editor on this page takes the other direction — you bring the script and the pictures (your own, plus any few anime-style clips a free tier earned you), and it assembles the finished, captioned 9:16 video in the browser. No watermark, no credits, no sign-up. The worked example below runs from what you give to a checked export.",
+      "table": {
+        "caption": "From a pasted script to a checked export",
+        "columns": [
+          "You give",
+          "What comes back — and what to check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your script, pasted — blank lines split it",
+              "Ordered, captioned 9:16 scenes, one per line — check each caption reads as one beat."
+            ]
+          },
+          {
+            "cells": [
+              "Your images and generated clips, imported in one batch",
+              "Each scene's picture, swappable later — judge a generated clip's reduced resolution against your own stills before you rely on it."
+            ]
+          },
+          {
+            "cells": [
+              "Each scene's duration",
+              "Cut points on the timeline — play the 9:16 preview and check the safe zones and the cuts."
+            ]
+          },
+          {
+            "cells": [
+              "The export press",
+              "An MP4 or WebM file downloaded to your device — open it in a separate player and confirm it plays, sounds and reads like the preview."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "compare-checklist",
-      "title": "A short checklist to compare generators on exportable output",
-      "body": "Score any two generators side by side on the same five questions, all of them about what you can actually take away, and the marketing noise falls out of the comparison. And if what you need is a finished, captioned video rather than generated shots, come back to the [home page](/) editor — it is free and runs entirely in your browser — or see what the paid plans add on [Pricing](/pricing/). If your starting material is a Reddit post's text, the [Reddit story video maker](/reddit-story-video/) guide covers that route.",
+      "title": "The hands-on comparison checklist — this page's method and verdict",
+      "body": "Score any two generators side by side on the same five questions, all of them about what you can actually take away, and the marketing falls out of the comparison. The method this page uses: run one throwaway prompt through both tools, take each result through the full export path to a downloaded file, then score the files — not the landing pages — on the table below. The verdict this method keeps producing: a free anime tier wins at supplying a few stylized shots, and loses at being a video pipeline. If the deliverable is a captioned finished video, the editor route above wins, because every limit in the table simply does not apply to it.",
       "table": {
         "caption": "Score both generators on the same five questions",
         "columns": [
@@ -149,9 +204,14 @@
           }
         ]
       }
+    },
+    {
+      "id": "try-your-script",
+      "title": "Next: try your own script in the in-site editor",
+      "body": "Scroll back to the editor at the top and give it your real material: paste a script, import your images — and any anime-style clips a free tier earned you — and export a captioned 9:16 video, free, without the files leaving your browser. If you are starting from a Reddit post's text instead, the [Reddit story video maker](/reddit-story-video/) guide presets the same editor for that; if you are starting from photos and a recorded voice track, the [faceless YouTube Shorts](/youtube-shorts/) guide takes that route."
     }
   ],
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-24",
   "faq": [
     {
       "question": "Are free AI anime video generators really free?",
@@ -163,7 +223,7 @@
     },
     {
       "question": "Is there a free way to get a finished video, not just clips?",
-      "answer": "Yes — by combining the two routes. Generate only the handful of anime-style shots you actually need on a free tier, then assemble those clips with your own narration, cuts and captions in a script editor to finish the video. When you pick which moments to generate, budget for the free shots' limits: a burned-in watermark and reduced resolution mean the stylized moments should stay short and simple."
+      "answer": "Yes — the editor on this page is exactly that: it takes a pasted script plus your own images (and any anime-style clips a free tier gave you) and returns captioned 9:16 scenes you can export as MP4 or WebM, with no watermark and no credits. Combine the two routes: generate only the few stylized shots you actually need, then let the editor do the finishing."
     }
   ]
 }
