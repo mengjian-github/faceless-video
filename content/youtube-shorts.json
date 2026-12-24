@@ -14,12 +14,12 @@
     {
       "id": "editor",
       "title": "The editor, preset for Shorts",
-      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone. The editor below is already set to that format. Import your photos and your narration file, or paste a script to start from text. Every guide answer sits below the tool, so you can keep the editor open while you read."
+      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone — the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070). The editor below is already set to that format. Import your photos and your narration file, or paste a script to start from text. Every guide answer sits below the tool, so you can keep the editor open while you read."
     },
     {
       "id": "script-to-scenes",
       "title": "From script to editable scenes",
-      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves.",
+      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves. That pairing is the whole trick in how to make faceless YouTube Shorts from photos: the script you paste is both the edit plan and the captions.",
       "items": [
         {
           "title": "Batch-import your media",
@@ -67,7 +67,7 @@
     {
       "id": "worked-example",
       "title": "From three photos and a voice track to one Short",
-      "body": "Below is a worked three-act example built from commercially usable, adaptation-allowed real photos and a real human narration. Side by side you can see the original photos, the narration track, the line-by-line script, and the measured cut points in seconds taken from the actual export — so what you watch is what the tool produced, not a mock-up.",
+      "body": "Below is a worked three-act example built from commercially usable, adaptation-allowed real photos and a real human narration. Side by side you can see the original photos, the narration track, the line-by-line script, and the measured cut points in seconds taken from the actual export — so what you watch is what the tool produced, not a mock-up. Watching it end to end is also the clearest lesson in how to make faceless YouTube Shorts that hold attention: every cut answers to a spoken line, not to a template.",
       "items": [
         {
           "title": "Load it and redo it act by act",
@@ -82,7 +82,7 @@
     {
       "id": "captions-and-audio",
       "title": "Check the captions with the sound off",
-      "body": "Most Shorts are watched muted at least once, so test that way first.",
+      "body": "Most Shorts are watched muted at least once, so test that way first. YouTube treats [captions as an accessibility feature](https://support.google.com/youtube/answer/2734796), not an afterthought — which is why any guide on how to make faceless YouTube Shorts starts its checklist here.",
       "items": [
         {
           "title": "Muted preview",
@@ -105,7 +105,7 @@
     },
     {
       "id": "make-your-own",
-      "title": "Add your script",
+      "title": "Make your first Short",
       "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now. If you would rather start from a story's text than from photos, the [Reddit story video maker](/reddit-story-video/) guide shows that route in the same editor."
     }
   ],

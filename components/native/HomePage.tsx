@@ -1,9 +1,9 @@
-import {HeroTool,Section,Faq,Closing,Points,inline} from '../Layout'
+import {Section,Faq,Closing,Points,inline} from '../Layout'
 import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import type {NativeRouteProps} from './registry'
 import {uiStringsFor} from '@/lib/ui-strings'
 import Editor from './Editor'
-export default function HomePage({config,route,content:c}:NativeRouteProps){const u=uiStringsFor(config.language);return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><HeroTool title={c.h1} id="editor" className="ss-inner-top"><Editor u={u}/></HeroTool><div className="ss-lines short-answer"><p>{inline(c.heroText)}</p></div>
+export default function HomePage({config,route,content:c}:NativeRouteProps){const u=uiStringsFor(config.language);return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><section id="editor" aria-labelledby="editor-title" className="ss-hero ss-lines ss-inner-top"><div className="ss-hero-head"><div><h1 id="editor-title">{c.h1}</h1><p className="ss-lead">Make a faceless video from a script you already wrote, without filming yourself.</p></div></div><div className="ss-hero-tool"><Editor u={u}/></div></section><div className="ss-lines short-answer"><p>{inline(c.heroText)}</p></div>
 <Section title="Screen walkthroughs: show the action, then the result" band>
   <p>For a faceless video tutorial, record one change a viewer can check. Here, a blank line separates “Plan the route.” from “Pack the bags.” Watch what happens when we select <strong>Split into scenes</strong>: the scene count changes to two.</p>
 </Section>
@@ -42,5 +42,6 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){cons
   <p>Making a faceless vertical Short instead? Follow the worked example in <a href="/youtube-shorts/">How to Make Faceless YouTube Shorts</a>.</p>
   <small>Updated <time dateTime="2026-12-18">December 18, 2026</time></small></div></details>
 </Section>
-<Section><div className="ss-faq">{c.sections.map(s=><details className="ss-faq-item" key={s.id} id={s.id}><summary>{s.title}</summary><div className="ss-faq-answer"><p>{inline(s.body)}</p>{s.steps&&<ol className="steps">{s.steps.map((text,j)=><li key={j}><strong>{text.title}</strong><p>{inline(text.body)}</p></li>)}</ol>}{s.items&&<Points items={(s.items as unknown as (string|{title?:string;body?:string})[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/>}</div></details>)}</div></Section>
+{(()=>{const s=c.sections.find(s=>s.id==='shoot-for-the-cut');if(!s)return null;const items=s.items as unknown as (string|{title?:string;body?:string})[]|undefined;return <Section title={s.title}><p>{inline(s.body)}</p><div className="ss-grid"><Points items={(items||[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/><figure className="ss-stack"><img src="/images/plug.png" alt="A cable plug curves into the upper part of a vertical frame, leaving the lower part clear." width={480} height={640} loading="lazy"/><figcaption>Framing sketch: the action stays high, the lower frame stays clear for captions.</figcaption></figure></div></Section>})()}
+<Section><div className="ss-faq">{c.sections.filter(s=>s.id!=='shoot-for-the-cut').map(s=><details className="ss-faq-item" key={s.id} id={s.id}><summary>{s.title}</summary><div className="ss-faq-answer"><p>{inline(s.body)}</p>{s.steps&&<ol className="steps">{s.steps.map((text,j)=><li key={j}><strong>{text.title}</strong><p>{inline(text.body)}</p></li>)}</ol>}{s.items&&<Points items={(s.items as unknown as (string|{title?:string;body?:string})[]).map(it=>typeof it==='string'?{text:it}:{title:it.title,text:it.body})}/>}</div></details>)}</div></Section>
 {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}<Closing title="Ready to make your first cut?" action={<a className="ss-primary" href="#film">Add your script</a>}/></main><SiteFooter config={config}/></>}

@@ -68,6 +68,7 @@
 .policy .ss-section,.pricing .ss-section,.contact .ss-section{padding-block:var(--ss-section)}
 .policy h1,.pricing h1,.contact h1{font-size:clamp(36px,5vw,64px);line-height:1.05;max-width:18ch}
 .policy p,.pricing p,.contact p{max-width:var(--ss-measure,78ch);font-size:17px}
+.policy .ss-section p,.policy .ss-section p.ss-lead{max-width:62ch;max-inline-size:62ch}
 main :is(.ss-section,.ss-hero,.policy,.pricing,.contact) p.ss-lead,main p.ss-lead{max-width:var(--ss-lead);max-inline-size:var(--ss-lead);text-wrap:balance}
 main :is(h2,h3){max-inline-size:var(--ss-lead)}
 .policy .ss-section:nth-child(even){background:var(--surface,#f2f7f7)}
@@ -86,6 +87,7 @@ main :is(h2,h3){max-inline-size:var(--ss-lead)}
 .contact aside{display:grid;gap:24px;align-content:start}
 .contact aside h2{font-size:24px;margin-bottom:8px}
 .offers .recommended{justify-self:start;background:#073d47;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}.offers article.popular{background:#dcfaf6}
+#editor.ss-hero h1{font-size:var(--text-display,var(--step-4))}
 @media(max-width:380px){#editor.ss-hero h1,.ss-hero:has(#script) h1{font-size:clamp(24px,7.5vw,29px);letter-spacing:-.045em}.desk:not(.editing) fieldset:has(#script){gap:10px}.desk textarea#script{height:134px;font-size:16px;line-height:1.45;padding:12px}}
 .pricing .period{inline-size:fit-content;align-self:center;justify-self:center;max-inline-size:100%;margin-bottom:0}
 .pricing .offers{grid-template-columns:minmax(0,1fr);row-gap:30px}
