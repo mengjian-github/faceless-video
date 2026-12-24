@@ -11,6 +11,9 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 const fail = (status, error) => json({ ok: false, error }, status);
+// /api/auth/me's signed-out contract: 401 with signedIn:false, so a client
+// can branch on the flag without parsing the error code.
+const signedOut = () => json({ ok: false, signedIn: false, error: 'not_signed_in' }, 401);
 const redirect = (location, status = 303) => new Response(null, {
   status,
   headers: { location, 'cache-control': 'no-store' },
@@ -273,7 +276,7 @@ async function googleCallback(request, env) {
 async function me(request, env) {
   if (request.method !== 'GET') return fail(405, 'invalid_request');
   const token = cookies(request)[SESSION_COOKIE];
-  if (!token) return fail(401, 'not_signed_in');
+  if (!token) return signedOut();
   if (!env.DB) return fail(503, 'storage_unavailable');
   try {
     const tokenHash = await digest(token);
@@ -282,7 +285,7 @@ async function me(request, env) {
       ON u.provider='google' AND u.provider_subject=s.user_sub LEFT JOIN billing_accounts b ON b.account=s.user_email WHERE s.token_hash=?1`).bind(tokenHash).first();
     if (!row || new Date(row.expires_at).getTime() <= Date.now()) {
       if (row?.session_id) await env.DB.prepare('DELETE FROM shipsite_sessions WHERE id=?1').bind(row.session_id).run();
-      return withCookies(fail(401, 'not_signed_in'), [clearCookie(SESSION_COOKIE), clearCookie(HINT_COOKIE, false)]);
+      return withCookies(signedOut(), [clearCookie(SESSION_COOKIE), clearCookie(HINT_COOKIE, false)]);
     }
     return json({
       ok: true,

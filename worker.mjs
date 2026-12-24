@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/payment-events.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -217,6 +220,14 @@ export default {
     }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform mounts (lib/shipsite-auth.mjs, lib/shipsite-relay.mjs) answer
+    // the sign-in handshake and the shared Stripe relay before the site's own
+    // API routes; /api/auth/me, /api/auth/logout and /api/pay/webhook keep
+    // reaching the site's handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env);

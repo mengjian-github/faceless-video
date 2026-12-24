@@ -133,7 +133,11 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
 
   if (event.type === "shipsite.relay.probe") return json({ error: "probe_requires_http_context" }, 400);
   requireField(typeof event.id === "string" && event.id.length > 0, "event_id_required", 400);
-  const fingerprint = digest(body);
+  // The fingerprint is derived from the canonical event, never from the raw
+  // signed bytes: the direct webhook and the shared relay authenticate
+  // different bytes, so a retry arriving by the other path must still dedupe
+  // by event id instead of raising 409 idempotency_conflict.
+  const fingerprint = digest(body ?? JSON.stringify(event));
   const duplicate = await duplicateOrNull(db, event.id, fingerprint);
   if (duplicate) return duplicate;
 
@@ -242,4 +246,16 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
     statements.push(analyticsInsert(env, db, order.account, order.tier, "renewal", amount / 100, currency, id(object)));
   }
   return commit(db, event, fingerprint, source, order.local_order, statements);
+}
+
+/** Shared fulfillment for both authenticated paths: the direct
+ * /api/pay/webhook handler (after verifyStripeSignature on the raw bytes) and
+ * the platform relay (after handleShipsiteRelay's OWNER_RELAY_SECRET check).
+ * The event arrives ALREADY VERIFIED — no signature or relay-secret check
+ * happens here. Both paths pass body: undefined, so processPaymentEvent
+ * fingerprints the canonical event and dedupes by event id + order across
+ * webhook and relay. Resolves {received:true} only after the D1 batch
+ * commits; throws EventError on failure. */
+export async function fulfillStripeEvent(event, env, options = {}) {
+  return processPaymentEvent({ event, body: undefined, env, source: options.source ?? "relay", legacySync: options.legacySync ?? null });
 }
