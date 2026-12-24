@@ -100,28 +100,45 @@
       "id": "check-the-terms",
       "title": "How to pin down one product's free terms before you start",
       "body": "Limits come from each product's published tier, and they change often — what a tool allowed last quarter is not what it allows today. Run these five checks against the current terms before you build anything on a free tier.",
-      "steps": [
-        {
-          "title": "Read the export and commercial terms first",
-          "body": "Find what the terms say about the exported file and who owns it. If commercial use on free exports is not explicitly permitted, treat it as not permitted."
-        },
-        {
-          "title": "Find the real free resolution and clip length",
-          "body": "Look past the landing page's showcase clips: the pricing or FAQ page states what the free tier actually renders at and how long each generation runs."
-        },
-        {
-          "title": "Count the credits and the regeneration cost",
-          "body": "Note how many credits the free tier grants per month and whether a regeneration or a style change spends credits like the first render. Your realistic output is credits divided by attempts per clip."
-        },
-        {
-          "title": "Check whether prompts or uploads train the models",
-          "body": "Some services state that prompts and uploaded images may be used to train their models. If your characters or artwork are sensitive, that clause decides for you."
-        },
-        {
-          "title": "Export one throwaway test clip, end to end",
-          "body": "Generate a clip you do not care about and take it through the full export path to a downloaded file. This one test exposes watermarks, resolution caps, share-link-only outputs and export queues that the marketing pages never mention."
-        }
-      ]
+      "table": {
+        "caption": "Five checks against a free tier's current terms",
+        "columns": [
+          "Check",
+          "What settles it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Read the export and commercial terms first",
+              "Who owns the exported file? Commercial use counts as permitted only when the terms say so explicitly."
+            ]
+          },
+          {
+            "cells": [
+              "Find the real free resolution and clip length",
+              "Trust the pricing or FAQ page over showcase clips: it states the free tier's render size and generation length."
+            ]
+          },
+          {
+            "cells": [
+              "Count the credits and the regeneration cost",
+              "Note the monthly credits and whether a regeneration or style change costs like the first render; realistic output is credits divided by attempts per clip."
+            ]
+          },
+          {
+            "cells": [
+              "Check whether prompts or uploads train the models",
+              "If your characters or artwork are sensitive, a training-use clause decides for you."
+            ]
+          },
+          {
+            "cells": [
+              "Export one throwaway test clip, end to end",
+              "Generate a clip you do not care about and take it to a downloaded file — the test that exposes watermarks, resolution caps, share-link-only outputs and export queues."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "script-plus-images",

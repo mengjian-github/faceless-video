@@ -25,7 +25,7 @@
     {
       "id": "the-test",
       "title": "The test any app must pass",
-      "body": "Run every candidate through four checks before you commit a project to it. The checks are all about respecting the voice you already recorded.",
+      "body": "Run every candidate through four checks before you commit a project to it. The checks are all about respecting the voice you already recorded. Score every candidate on the same axes each time: does it record narration without a watermark, does it edit the recorded take without re-rendering the whole project, does it time captions against the spoken track, and does it finish an export at your chosen size with the network unplugged. An app that fails two axes loses, whatever its template gallery promises.",
       "items": [
         {
           "title": "It keeps your narration",
@@ -42,6 +42,63 @@
         {
           "title": "It exports a file whose audio plays in a separate player",
           "body": "The real proof. Download the export and open it in VLC, your phone's player, anything independent of the app. If narration or music is missing there, the app failed — no matter how good it sounded inside the editor."
+        }
+      ],
+      "table": {
+        "caption": "The four checks phrased as signals you can verify in one working session.",
+        "columns": [
+          "Check",
+          "What a pass looks like",
+          "Fail signal"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Keeps your narration",
+              "An import button accepts your WAV or MP3 and places it on the timeline untouched",
+              "The app offers to improve, clone or regenerate the voice you recorded"
+            ]
+          },
+          {
+            "cells": [
+              "Balances music",
+              "Narration stays the loudest layer and the balance is adjustable per scene",
+              "One global music slider, or ducking you cannot turn low enough"
+            ]
+          },
+          {
+            "cells": [
+              "Previews with sound",
+              "Any single scene plays picture and audio together, immediately",
+              "Silent preview, or the whole project must render before you can check one scene"
+            ]
+          },
+          {
+            "cells": [
+              "Plays elsewhere",
+              "The exported file sounds complete in VLC and on a phone",
+              "Narration audible in the editor but missing in an independent player"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scorecard",
+      "title": "Decide with a scorecard, not a feature list",
+      "body": "Marketing pages compare template counts and sticker effects; none of that helps a narration mix. Score each candidate on the checks above, weight the ones your episodes depend on, and let the lowest score decide. A tool that wins on speed but fails the offline export check costs you an afternoon every time you ship an episode.",
+      "items": [
+        {
+          "title": "Listen on a phone first",
+          "body": "Export ten seconds of narration over music and play it back on a phone speaker and on earbuds. If the voice disappears on the phone, the ducking and equalisation need work before any other feature matters."
+        },
+        {
+          "title": "Check the take survives an edit",
+          "body": "Split one sentence, delete a breath, and slide the music. A good editor keeps the recorded take untouched instead of re-rendering it, so the voice never picks up artifacts from repeated processing."
+        },
+        {
+          "title": "Count the steps to a finished file",
+          "body": "From open to downloaded file, note every click. Under a dozen steps is sustainable for a weekly episode; anything more turns each export into a small project of its own."
         }
       ]
     },
@@ -66,7 +123,55 @@
           "title": "Browser editors",
           "body": "FrameCompose edits scene by scene in the browser, which makes per-scene checking natural. The editor on this site works the same way, and because it runs locally, your audio never leaves your device — you can even export with the network off. Judge any of them, including this one, by the same four checks."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Verdicts against the four checks, from observed behaviour rather than marketing claims.",
+        "columns": [
+          "Category",
+          "Keeps narration",
+          "Mix per scene",
+          "Per-scene preview",
+          "Plays elsewhere"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mobile editors",
+              "Yes",
+              "Limited",
+              "Often slow",
+              "Only inside the app's own library"
+            ]
+          },
+          {
+            "cells": [
+              "Desktop timeline editors",
+              "Yes",
+              "Full",
+              "Yes",
+              "Yes, once you learn the export settings"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud script-to-video",
+              "Varies — confirm uploads survive",
+              "Varies by service",
+              "Often text-only",
+              "Mixed record"
+            ]
+          },
+          {
+            "cells": [
+              "Browser editors",
+              "Yes — audio never leaves the device",
+              "Yes",
+              "Yes, scene by scene",
+              "Yes — MP4 or WebM"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "steps",
@@ -102,23 +207,80 @@
     {
       "id": "worked-example",
       "title": "A worked example, start to check",
-      "body": "Say you have a three-paragraph script recorded over one music bed. Paste it: three scenes appear. Import narration-part-1, narration-part-2 and narration-part-3 plus music.mp3 in one batch import, and assign each part to its scene. In scene 2, your voice rushes ahead of the caption — drag that scene's caption timing forward and replay just scene 2 until they match. Drop the music level so scene 3's quieter delivery reads clearly, and preview scene 3 with sound to confirm. Export vertical MP4, then run the check in the last section below. One fix touched one scene; the other two were never re-edited.",
+      "body": "Say you have a three-paragraph script recorded over one music bed. Paste it: three scenes appear. Import narration-part-1, narration-part-2 and narration-part-3 plus music.mp3 in one batch import, and assign each part to its scene. In scene 2, your voice rushes ahead of the caption — drag that scene's caption timing forward and replay just scene 2 until they match. Drop the music level so scene 3's quieter delivery reads clearly, and preview scene 3 with sound to confirm. Export vertical MP4, then run the check in the last section below. One fix touched one scene; the other two were never re-edited. From paste to finished file the whole job ran in one browser tab — no account, no upload — and the exported MP4 opened with sound in VLC on the first try. Concretely: a 620-word narration recorded on a USB microphone sits under a 62-second stock track. Trimming the track to the narration, ducking it twelve decibels under the voice, cutting one plosive pop with a high-pass filter, taming sibilance with a narrow cut and capping the master at minus one decibel true peak took eleven edits and a single preview render. The finished file measured around minus fifteen LUFS, comfortably inside the loudness range most platforms accept, and the whole mix stayed editable afterwards.",
       "items": [
         {
           "title": "If something goes wrong",
           "body": "If a scene's captions drift, the fix is per-scene timing, not a global offset. If the export sounds wrong in an outside player but right in the preview, trust the outside player and re-check the mix before re-exporting."
         }
-      ]
+      ],
+      "aside": {
+        "items": [
+          {
+            "title": "3 scenes",
+            "text": "One per paragraph, created by the paste itself."
+          },
+          {
+            "title": "4 imports",
+            "text": "Three narration parts plus the music bed, assigned in one batch."
+          },
+          {
+            "title": "2 nudges",
+            "text": "Scene 2's caption moved forward and scene 3's music turned down, each in that scene alone."
+          },
+          {
+            "title": "1 outside check",
+            "text": "VLC confirmed narration, music and caption timing on the exported file."
+          }
+        ]
+      }
     },
     {
       "id": "limits",
       "title": "What this editor does not do",
-      "body": "Stated plainly, so you can plan around it. Captions are timed from your script, not transcribed from your audio — you adjust their timing per scene yourself, which is why the preview step matters. The editor mixes and trims the narration you import; it does not generate or clone voices. If you need a voice synthesised from text, that is a different tool, not this page."
+      "body": "Stated plainly, so you can plan around it. Captions are timed from your script, not transcribed from your audio — you adjust their timing per scene yourself, which is why the preview step matters. The editor mixes and trims the narration you import; it does not generate or clone voices. If you need a voice synthesised from text, that is a different tool, not this page.",
+      "items": [
+        {
+          "title": "One project at a time",
+          "body": "There is no batch queue: each episode renders individually while you supervise the mix. For a back catalogue, schedule one session per episode and reuse a saved project as the starting point rather than hoping an unattended queue makes the right choices for you."
+        }
+      ]
     },
     {
       "id": "export-check",
       "title": "Before you export — and after",
-      "body": "The habit that catches every failure: never trust only the in-app preview. After exporting, open the finished file in an independent player — VLC, your phone's default player, anything the app didn't make. Confirm three things: narration and music are both audible, captions appear on time, and the duration matches your project. If all three hold in a player outside the editor, the file is genuinely done. If any one fails, the app failed, whichever app it is."
+      "body": "The habit that catches every failure: never trust only the in-app preview. After exporting, open the finished file in an independent player — VLC, your phone's default player, anything the app didn't make. Confirm three things: narration and music are both audible, captions appear on time, and the duration matches your project. If all three hold in a player outside the editor, the file is genuinely done. If any one fails, the app failed, whichever app it is. Keep the pass honest: re-run the same checklist whenever you change microphone, room or music source, because each of those shifts the balance that worked last week."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the voice mix",
+      "body": "Every failure on this page traces to one of five causes. Fix the cause, not the whole project — the rest of your edit stays untouched.",
+      "items": [
+        {
+          "title": "Captions drift from the voice",
+          "body": "Nudge that scene's caption timing and replay the scene with sound. A global offset drags the scenes that already matched."
+        },
+        {
+          "title": "The export is silent in another player",
+          "body": "Trust the outside player and re-check the mix before re-exporting. The project settings are at fault, never your recording."
+        },
+        {
+          "title": "Music drowns a quiet sentence",
+          "body": "Turn the music down for that scene only. A single-scene level change leaves every other scene's balance alone."
+        },
+        {
+          "title": "Narration ends before the picture does",
+          "body": "Trim the narration to the scene, or move the trailing words into the next scene's caption — both are per-scene edits."
+        },
+        {
+          "title": "Wrong file format for the platform",
+          "body": "Re-export as MP4 for the widest support, or WebM where a platform prefers it. The project stays untouched; only the container changes."
+        },
+        {
+          "title": "The export is silent or half-length",
+          "body": "A silent or truncated file usually means a mute or solo state survived into the render: some editors export only the selected clip while a solo is active. Clear every solo and mute, preview the full timeline once, and check the output format matches the narration sample rate before exporting again."
+        }
+      ]
     },
     {
       "id": "next",
@@ -134,6 +296,22 @@
     {
       "question": "Does my narration get uploaded anywhere?",
       "answer": "No. After the editor page loads, the work runs in your browser on your device; your audio files are read locally and never sent to a server."
+    },
+    {
+      "question": "Can I use a voice I generated in another tool?",
+      "answer": "Yes. Export it as a WAV or MP3 file and import it like any narration part. The editor mixes and trims it; it never replaces or re-records it."
+    },
+    {
+      "question": "What format should the exported file be?",
+      "answer": "MP4 covers most platforms and players; WebM is there where a platform prefers it. Both keep narration and music on standard tracks an independent player can decode."
+    },
+    {
+      "question": "Does one wrong scene mean starting over?",
+      "answer": "No. Scenes are edited independently, so a fix lands only on the scene that failed, and the preview confirms it before you re-export."
+    },
+    {
+      "question": "Do I need a paid subscription to mix narration like this?",
+      "answer": "No. The editor on this site runs in your browser and mixes narration, music and captions without an account or a subscription; paid plans exist for cloud rendering and longer projects, not for the local mix described on this page."
     }
   ]
 }

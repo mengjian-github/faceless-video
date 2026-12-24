@@ -59,6 +59,8 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  /** Key numbers / side facts rendered beside the prose in the kit's aside row. */
+  aside?: { items?: { title: string; text: string }[] };
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

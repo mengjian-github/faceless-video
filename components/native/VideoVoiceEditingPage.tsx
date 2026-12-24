@@ -1,4 +1,5 @@
-import {Section,Faq,Cards,Closing,inline} from '../Layout'
+import {Section,Faq,Cards,Closing,inline,Points} from '../Layout'
+import {DataTable} from './DataTable'
 import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import type {NativeRouteProps} from './registry'
 import {uiStringsFor} from '@/lib/ui-strings'
@@ -24,8 +25,9 @@ export default function VideoVoiceEditingPage({config,route,content:c}:NativeRou
     // The "Do the voice mix" section is an ordered route through the editor: a numbered list, not cards.
     const steps=s.id==='steps'?items:undefined
     const gallery=s.id==='steps'?undefined:items
-    return <Section key={s.id} id={s.id} title={s.title} band={s.id==='export-check'}>
+    return <Section key={s.id} id={s.id} title={s.title} band={s.id==='export-check'} aside={s.aside?.items?.length?<Points items={s.aside.items}/>:undefined}>
       {s.body?<p>{inline(s.body)}</p>:null}
+      {s.table?<DataTable table={s.table}/>:null}
       {steps?.length?<ol className="steps">{steps.map((step,j)=><li key={j}><strong>{step.title}</strong><p>{inline(step.body)}</p></li>)}</ol>:null}
       {gallery?.length?<Gallery items={gallery}/>:null}
     </Section>
