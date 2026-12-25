@@ -28,7 +28,7 @@ export default function YouTubeShortsPage({config,route,content:c}:NativeRoutePr
       {items?.length?<Gallery items={items}/>:null}
     </Section>
   })}
-  <Section id="related" title="Keep going">
+  <Section id="related" title="Next routes through this editor">
     <p>This guide is one way to use the editor: open the <a href="/">faceless video maker</a> on the home page for any cut, and see what the cloud plans add on <a href="/pricing/">Pricing</a>. If you are weighing AI-generated anime clips against a finished video, read the guide to what a <a href="/free-ai-anime-video-generator/">free AI anime video generator</a> actually gives you. And when your starting point is a Reddit post's text rather than photos, the <a href="/reddit-story-video/">Reddit story video maker</a> guide walks that path.</p>
     {c.lastUpdated?<p className="ss-hint"><time dateTime={c.lastUpdated}>{`Last updated on ${c.lastUpdated}`}</time></p>:null}
   </Section>
