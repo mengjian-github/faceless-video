@@ -22,7 +22,7 @@ export default function YouTubeShortsPage({config,route,content:c}:NativeRoutePr
   {c.sections.map(s=>{
     const items=s.items as unknown as Item[]|undefined
     return <Section key={s.id} id={s.id} title={s.title} band={s.id==='worked-example'}>
-      {s.body?<p>{inline(s.body)}</p>:null}
+      {s.body?s.body.split('\n\n').map((part,j)=><p key={j}>{inline(part)}</p>):null}
       {s.steps?<ol className="steps">{s.steps.map((step,j)=><li key={j}><strong>{step.title}</strong><p>{inline(step.body)}</p></li>)}</ol>:null}
       {s.table?<DataTable table={s.table}/>:null}
       {items?.length?<Gallery items={items}/>:null}
