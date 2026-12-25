@@ -30,7 +30,7 @@ export default function AiAnimePage({config,route,content:c}:NativeRouteProps){
     </Section>
   })}
   <Section id="related" title="Keep going">
-    <p>The guides above compare generators; the editor on this page finishes videos. Start from a story's text in the <a href="/reddit-story-video/">Reddit story video maker</a> guide, or from photos plus a voice track in the <a href="/youtube-shorts/">faceless YouTube Shorts</a> guide — every route ends in the same editor.</p>
+    <p>The guides above compare generators; the editor on this page finishes videos. Whichever route you start from, it ends in this one editor.</p>
     {c.lastUpdated||route.lastModified?<p className="ss-hint"><time dateTime={c.lastUpdated??route.lastModified}>{`Last updated on ${c.lastUpdated??route.lastModified}`}</time></p>:null}
   </Section>
   {c.faq?.length?<Section title={u.faqTitle}><Faq items={c.faq}/></Section>:null}

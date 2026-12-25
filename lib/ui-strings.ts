@@ -32,6 +32,7 @@ const primary = {
   trySample: "Try a sample",
   sampleScript: "Where does the ice go?\n\nWhen an ice cube warms up, it melts into liquid water. The water spreads into a puddle, but none of it disappears.\n\nIf you let the puddle dry, the water turns into vapour and rises into the air. Later it cools, forms clouds, and falls again as rain or snow.\n\nThe ice never vanishes. It just changes form, again and again.",
   sampleLoaded: "Sample script loaded. Split it into scenes to start.",
+  sampleTag: "Sample — the tool's own demo, not your files",
   // editor: scenes
   scenesLabel: "Scenes",
   sceneWord: "Scene",
