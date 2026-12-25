@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "editor",
+      "id": "editor-shorts",
       "title": "The editor, preset for Shorts",
       "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone — the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070). The editor below is already set to that format. Import your photos and your narration file, or paste a script to start from text. Every guide answer sits below the tool, so you can keep the editor open while you read."
     },

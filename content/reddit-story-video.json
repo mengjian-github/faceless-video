@@ -11,7 +11,7 @@
       "body": "A Reddit story video is the story text split into scenes, each scene with background visuals and captions, exported in the 9:16 vertical aspect ratio for phones. The editor on this page does exactly that: it runs free in your browser with no sign-up and no watermark, and your story, images and audio stay on your device. Paste your story below — it becomes editable, captioned 9:16 scenes without touching a timeline."
     },
     {
-      "id": "editor",
+      "id": "editor-reddit",
       "title": "The editor, preset for Reddit stories",
       "body": "The editor below is already set for the job: 9:16 vertical, captioned scenes built from your pasted text. It stays visible as you scroll, on a phone as well as on desktop, so you can keep your story in it while you read the answers underneath."
     },
