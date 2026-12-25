@@ -6,7 +6,7 @@ import {type Cut,type Scene,type Media,draw,load,locate,lengthOf,runFilm,type Fi
 const blank:Cut={scenes:[],media:[],music:'',narration:'',bed:.25,speech:1,brand:'',ink:'#ffffff',ground:'#073d47'}
 const key='faceless-cut'
 export default function Editor({u}:{u:Record<string,string>}){
- const [script,setScript]=useState(''),[cut,set]=useState(blank),[ratio,ratioSet]=useState('9:16'),[size,sizeSet]=useState(720),[time,seek]=useState(0),[mode,state]=useState('idle'),[error,warn]=useState(''),[drag,hover]=useState(false),[movie,save]=useState<{url:string;ext:string}|null>(null)
+ const [script,setScript]=useState(''),[cut,set]=useState(blank),[ratio,ratioSet]=useState('9:16'),[size,sizeSet]=useState(720),[time,seek]=useState(0),[mode,state]=useState('idle'),[error,warn]=useState(''),[drag,hover]=useState(false),[movie,save]=useState<{url:string;ext:string}|null>(null),[sample,setSample]=useState(false)
  const canvas=useRef<HTMLCanvasElement>(null),sound=useRef<AudioContext|null>(null),cancel=useRef<(()=>void)|null>(null),pick=useRef<HTMLInputElement>(null),scriptBox=useRef<HTMLTextAreaElement>(null)
  const {scenes,media}=cut, ready=!!scenes.length, busy=mode==='working',playing=mode==='playing',total=lengthOf(cut),index=ready?locate(cut,time).index:0
  const [w,h]=ratio==='9:16'?[size,size*16/9]:ratio==='16:9'?[size*16/9,size]:[size,size]
@@ -16,12 +16,12 @@ export default function Editor({u}:{u:Record<string,string>}){
  useEffect(()=>{if(!canvas.current||!ready||playing||busy)return; const paint=()=>{if(canvas.current)draw(canvas.current,cut,time)};paint();const video=media.find(m=>m.name===scenes[index].asset)?.video;video?.addEventListener('seeked',paint);return ()=>video?.removeEventListener('seeked',paint)},[cut,time,ready,playing,busy,media,index,scenes,size,ratio])
  useEffect(()=>()=>{if(movie)URL.revokeObjectURL(movie.url)},[movie])
  function stop(at=time){cancel.current?.();cancel.current=null;if(mode!=='loading')state('idle');seek(at)}
- function update(change:Partial<Cut>,at=time){const next={...cut,...change};stop(Math.min(lengthOf(next),at));warn('');save(null);set(next)}
+ function update(change:Partial<Cut>,at=time){setSample(false);const next={...cut,...change};stop(Math.min(lengthOf(next),at));warn('');save(null);set(next)}
  function patch(i:number,change:Partial<Scene>){update({scenes:scenes.map((s,j)=>j===i?{...s,...change}:s)},scenes.slice(0,i).reduce((n,s)=>n+s.seconds,0))}
  function move(i:number,d:number){const next=scenes.slice();next.splice(i+d,0,...next.splice(i,1));update({scenes:next},next.slice(0,i+d).reduce((n,s)=>n+s.seconds,0))}
  function split(source?:string){const text=source??script;if(!text.trim()){warn(u.errorNoScript);scriptBox.current?.focus();return}
  const visuals=media.filter(m=>m.image||m.video);update({scenes:text.trim().split(/\n\s*\n/).map((t,i)=>({text:t.trim(),seconds:Math.max(3,Math.ceil(t.trim().split(/\s+/).length/3)),asset:visuals[i%visuals.length]?.name||'',start:0,offset:0,fade:false,voice:''}))},0)}
- async function files(list:FileList){if(!list.length||busy||mode==='loading')return;stop();warn('');state('loading');const added:Media[]=[];let failed='';for(const f of Array.from(list)){try{added.push(await load(f,audio()))}catch{failed=u.errorDecode+' '+f.name}}
+ async function files(list:FileList){if(!list.length||busy||mode==='loading')return;stop();setSample(false);warn('');state('loading');const added:Media[]=[];let failed='';for(const f of Array.from(list)){try{added.push(await load(f,audio()))}catch{failed=u.errorDecode+' '+f.name}}
  save(null);state('idle');set(current=>{const all=[...current.media.filter(m=>!added.some(a=>a.name===m.name)),...added],visuals=added.filter(m=>m.image||m.video);let i=0
  return {...current,media:all,music:current.music||added.find(m=>m.audio&&!m.video)?.name||'',scenes:current.scenes.map(s=>s.asset||!visuals.length?s:{...s,asset:visuals[i++%visuals.length].name})}});warn(failed);if(pick.current)pick.current.value=''}
  function run(exporting=false){if(!canvas.current)return;stop();warn('');if(exporting)save(null);const ctx=audio();void ctx.resume();state(exporting?'working':'playing');const fail=(reason?:FilmError,cause?:unknown)=>{
@@ -45,8 +45,8 @@ export default function Editor({u}:{u:Record<string,string>}){
  return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
  <div className={ready?'desk editing':'desk'}>
  <fieldset className="script" disabled={busy}>
- <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{const sample=u.sampleScript;setScript(sample);warn('');split(sample)}}>{u.trySample}</button>}</div>
- <textarea id="script" data-tool-input="script" ref={scriptBox} value={script} placeholder={u.scriptPlaceholder} onChange={e=>{setScript(e.target.value);warn('')}}/>
+ <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{const sample=u.sampleScript;setScript(sample);warn('');split(sample);setSample(true)}}>{u.trySample}</button>}</div>
+ <textarea id="script" data-tool-input="script" ref={scriptBox} value={script} placeholder={u.scriptPlaceholder} onChange={e=>{setScript(e.target.value);setSample(false);warn('')}}/>
  {!ready&&<small>{u.scriptHint}</small>}
  {ready&&<Batch cut={cut} apply={update} disabled={busy||playing||mode==="loading"}/>}
  {error===u.errorNoScript&&<p role="alert">{error}</p>}
@@ -58,6 +58,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={()=>split()}><span className="action-label" data-ready-label={u.splitReady}><span>{script.trim()?u.splitReady:u.splitNotReady}</span></span></PrimaryAction>:<button onClick={()=>split()}>{u.splitReady}</button>}
  </fieldset>
  {ready&&<><div className="monitor" data-tool-output>
+ {sample&&<small data-sample="">{u.sampleTag}</small>}
  {cut.music&&media.some(m=>m.name===cut.music)&&<small data-media>{u.assignMusic}: {cut.music}</small>}<canvas ref={canvas} width={w} height={h} aria-label={u.previewLabel}/>
  <div className="inline"><output>{time.toFixed(1)} / {total} s</output><input type="range" min="0" step="0.01" max={total} value={time} disabled={busy} aria-label={u.seekLabel} onChange={e=>stop(+e.target.value)}/></div>
  {busy?<><progress aria-label={u.exportWorking} value={time} max={total}/><span>{u.exportWorking} {Math.floor(time/total*100)}%</span><button onClick={()=>stop(0)}>{u.exportCancel}</button></>:<><div className="inline"><button disabled={mode==='loading'} aria-pressed={playing} onClick={()=>playing?stop():run()}>{playing?u.pause:u.play}</button><button onClick={()=>stop(0)}>{u.stop}</button></div>
