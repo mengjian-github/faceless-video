@@ -13,13 +13,27 @@
   "sections": [
     {
       "id": "editor-shorts",
-      "title": "The editor, preset for Shorts",
-      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone — the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070). The editor below is already set to that format. Import your photos and your narration file, or paste a script to start from text. Every guide answer sits below the tool, so you can keep the editor open while you read."
+      "title": "Shorts mode: the vertical 9:16 editor",
+      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone — the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070). The editor below is already set to that format: the aspect selector reads 9:16 from the first second, and the export sizes under More options are the two portrait resolutions — 720p gives a 720×1280 frame, 1080p gives 1080×1920. Nothing needs configuring before your first import. Bring in your photos and your narration file, or paste a script to start from text. On a desktop the whole loop — inputs, play controls, export — sits in one panel; on a phone the preview keeps working while the timeline stacks beneath it. Every guide answer sits below the tool, so you can keep the editor open while you read.",
+      "steps": [
+        {
+          "title": "Confirm the vertical preset",
+          "body": "The aspect selector above the scene list already reads 9:16. Leave it there for a Short; the other two options, 1:1 and 16:9, exist for square or landscape projects and repaint the preview canvas the moment you pick one."
+        },
+        {
+          "title": "Choose the export size once",
+          "body": "Under More options, pick 720p or 1080p. Both are portrait, both export locally in your browser, and neither choice alters the edit — it only sets the pixel size of the finished file."
+        },
+        {
+          "title": "Keep the answers in view",
+          "body": "Each section below answers one question about the edit. The page keeps the tool at the top and the reading underneath it, so the editor stays reachable while you compare answers with your own project."
+        }
+      ]
     },
     {
       "id": "script-to-scenes",
       "title": "From script to editable scenes",
-      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves. That pairing is the whole trick in how to make faceless YouTube Shorts from photos: the script you paste is both the edit plan and the captions.",
+      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves. That pairing is the whole trick in how to make faceless YouTube Shorts from photos: the script you paste is both the edit plan and the captions. Each new scene opens with a measured duration: about one second for every three spoken words in its line, and never shorter than three. That estimate lands every cut point close on the first pass, so your corrections stay small.",
       "items": [
         {
           "title": "Batch-import your media",
@@ -82,34 +96,174 @@
     {
       "id": "captions-and-audio",
       "title": "Check the captions with the sound off",
-      "body": "Most Shorts are watched muted at least once, so test that way first. YouTube treats [captions as an accessibility feature](https://support.google.com/youtube/answer/2734796), not an afterthought — which is why any guide on how to make faceless YouTube Shorts starts its checklist here.",
+      "body": "Most Shorts are watched muted at least once, so test that way first. YouTube treats [captions as an accessibility feature](https://support.google.com/youtube/answer/2734796), not an afterthought — which is why any guide on how to make faceless YouTube Shorts starts its checklist here. On this page the captions need no separate pass: they are the script lines you pasted, drawn onto the frame by the editor itself. What a muted replay tests is not spelling but survival — whether each line, read alone on a phone screen at arm's length, still delivers its sentence before the cut takes it away.",
+      "steps": [
+        {
+          "title": "Replay the whole preview once",
+          "body": "Press play and watch end to end at normal speed before judging anything, so you receive the pacing the way a viewer receives it."
+        },
+        {
+          "title": "Mute the device, not the editor",
+          "body": "Turn the system volume off and replay from the start. This is the state most first views happen in, and it is the strictest test a caption ever gets."
+        },
+        {
+          "title": "Read each caption on its own",
+          "body": "For every scene, ask whether the caption alone carries that line's meaning. If you need the previous caption to understand this one, the line needs rewriting, not re-timing."
+        },
+        {
+          "title": "Watch the wrap",
+          "body": "The editor breaks a long line across at most three caption rows at a time and pages the rest as the scene plays. A line that wraps heavily is a line to shorten in the scene text."
+        },
+        {
+          "title": "Check the start of every scene",
+          "body": "A caption appears the moment its scene starts, unless that scene's Caption starts at field was raised. Scan for scenes where text arrives noticeably late."
+        },
+        {
+          "title": "Fix in the script, then re-preview",
+          "body": "Edit the scene text, press play again, and export only once the muted pass is clean. Captions come from the script, so every fix is a one-line edit."
+        }
+      ],
       "items": [
         {
-          "title": "Muted preview",
-          "body": "Replay the preview with the sound off and confirm each caption alone carries its line."
+          "title": "A caption arrives late",
+          "body": "Caption starts at defaults to 0; if it was nudged for one scene, that scene waits. Set it back to 0, or move it in 0.1-second steps until the text lands with the voice."
         },
         {
-          "title": "Vertical safe zone",
-          "body": "Keep text inside the vertical safe zone, clear of the Shorts interface that overlays the edges of the frame."
+          "title": "Too much text per page",
+          "body": "Three rows are shown at once and the remainder is paged. Split the line into two scenes at a natural breath rather than trimming words you want spoken."
         },
         {
-          "title": "Audio mix",
-          "body": "Then check the sound in a normal preview: narration over optional music, balanced so the voice stays readable."
+          "title": "Hard to read over a busy photo",
+          "body": "When a scene has a photo or video, each caption row sits on a box drawn in the scene's ground colour, the text in the ink colour. Change either under More options."
+        }
+      ]
+    },
+    {
+      "id": "safe-zone",
+      "title": "Keep captions inside the vertical safe zone",
+      "body": "The Shorts player draws its own furniture over your frame — action buttons down the right edge, the title and sound bar across the bottom, the channel row at the top. Anything your video places under that furniture is unreadable while the overlay is up, so the vertical safe zone is the middle of the frame, and the editor's caption placement is built around it.",
+      "steps": [
+        {
+          "title": "Trust the margins the renderer keeps",
+          "body": "Caption lines wrap inside 82% of the frame width and stay centred, which leaves roughly nine percent clear on either side before your first word begins."
+        },
+        {
+          "title": "Read the placement over photos",
+          "body": "When a scene has a photo or video behind it, the caption block centres about three quarters of the way down the frame — inside the safe zone, though close enough to the bottom overlay that short lines read better there."
+        },
+        {
+          "title": "Keep the brand line to a word mark",
+          "body": "An optional brand line draws near the top left of the frame, where the channel row also sits. One short name is safe; a sentence is not. Leave the brand field empty to draw nothing at all."
+        },
+        {
+          "title": "Verify on your own phone",
+          "body": "Export, open the file full-screen on a phone, and check every scene once. If any caption collides with the player's overlay, shorten that scene's text and export again."
+        }
+      ],
+      "items": [
+        {
+          "title": "A caption runs under the right-edge buttons",
+          "body": "That only happens at maximum line width. Shorten the scene text so the line wraps a word earlier, and the margin returns."
+        },
+        {
+          "title": "The brand mark fights the channel row",
+          "body": "Both claim the top of the frame. Trim the brand field to a few characters, or clear it entirely — an empty brand field draws no text."
+        },
+        {
+          "title": "You exported square or landscape by mistake",
+          "body": "Caption placement follows the chosen ratio, and the Shorts player expects 9:16. Switch the aspect selector back, repeat the two checks above, and export again."
+        }
+      ]
+    },
+    {
+      "id": "voice-and-music",
+      "title": "Mix the voiceover against the music",
+      "body": "YouTube Shorts with voiceover live or die at the mix: on a phone speaker, a music bed only slightly too loud erases consonants, and a voice recorded in a hard room fatigues a listener within seconds. The editor hands you the two levels that matter and starts from a mix that already favours the voice — narration at 100%, music at 25% — so most projects need only small corrections.",
+      "steps": [
+        {
+          "title": "Assign the narration",
+          "body": "Either give the whole Short one narration file under More options, or assign a different voice clip per scene with each scene's Assign narration selector — useful when lines were recorded in separate takes."
+        },
+        {
+          "title": "Import the music last",
+          "body": "One audio file is enough. The bed loops for the entire duration, so a short track under a longer Short still covers it; an import with no music simply leaves the voice alone."
+        },
+        {
+          "title": "Play the loudest twenty seconds",
+          "body": "Judge the mix on the busiest passage, not the quiet opening. If the music ever covers a word, pull Music level down in single percentage points and replay that passage."
+        },
+        {
+          "title": "Leave headroom in the take itself",
+          "body": "A narration recorded close to the microphone, at an even level, survives compression far better than a quiet take boosted afterwards."
+        },
+        {
+          "title": "Clean a rough take before importing",
+          "body": "Room noise or an uneven level is easier to fix before it reaches the timeline: the [video voice editing](/video-voice-editing/) guide walks that pass in the same browser, with no upload."
+        }
+      ],
+      "items": [
+        {
+          "title": "Music swamps the voice on export",
+          "body": "Music level is a percentage of the bed's own volume, and 25% is already generous for a busy track. Under 15% is normal for narration-led Shorts, or clear the music selector to drop the bed entirely."
+        },
+        {
+          "title": "One scene's voice starts at the wrong moment",
+          "body": "A per-scene voice clip begins when its scene begins. If a take belongs one scene later, change that scene's Assign narration selector rather than trimming audio."
+        },
+        {
+          "title": "The exported mix sounds squashed",
+          "body": "Export runs narration and music through a compressor tuned so the voice survives small speakers. If the result still sounds dull, the level is missing in the source take — clean the recording first, then re-export."
         }
       ]
     },
     {
       "id": "fix-a-cut",
       "title": "Fix a cut that comes before the next line",
-      "body": "If a photo cuts away before its line finishes, lengthen that one scene or nudge its caption timing. The other scenes keep their order and timing — you are correcting one cut, not re-editing the Short. Re-preview after the change, before you export."
+      "body": "If a photo cuts away before its line finishes, lengthen that one scene or nudge its caption timing. The other scenes keep their order and timing — you are correcting one cut, not re-editing the Short. The same holds in reverse: a photo that lingers after its line ends drags the pace. Both faults sit one field away, because every scene owns its own seconds value.",
+      "steps": [
+        {
+          "title": "Find the exact second",
+          "body": "Drag the seek slider under the preview; the readout beside it shows the position against the total, so you know which scene a fault belongs to."
+        },
+        {
+          "title": "Lengthen the one scene",
+          "body": "Type a larger number into that scene's seconds field. Neighbouring scenes keep their durations, and every later cut point moves by exactly the seconds you added."
+        },
+        {
+          "title": "Nudge the caption, not the scene",
+          "body": "If the photo is right but its text jumps early, raise Caption starts at for that scene in 0.1-second steps instead of touching the duration."
+        },
+        {
+          "title": "Reorder with the arrows",
+          "body": "The up and down buttons move a whole scene — its photo, caption, duration and narration together — so a reordering never desynchronises anything."
+        },
+        {
+          "title": "Re-preview before you export",
+          "body": "The preview canvas repaints the instant a field changes. Export only after the corrected cut plays clean in a full run-through."
+        }
+      ],
+      "items": [
+        {
+          "title": "Every cut feels early",
+          "body": "The first-pass duration is about a second per three spoken words, with a three-second floor. Long, dense lines routinely need more — raise those scenes by one or two seconds each."
+        },
+        {
+          "title": "A video clip shows the wrong part",
+          "body": "Scene offset starts a video that many seconds in, so a clip whose good moment arrives late needs a larger offset, not a longer scene."
+        },
+        {
+          "title": "The pace drags only in one act",
+          "body": "Shorten that act's scenes by a second each rather than trimming everywhere; the acts around it keep their rhythm, and the whole Short tightens."
+        }
+      ]
     },
     {
       "id": "make-your-own",
-      "title": "Make your first Short",
-      "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now. If you would rather start from a story's text than from photos, the [Reddit story video maker](/reddit-story-video/) guide shows that route in the same editor."
+      "title": "Your photos, your voice track, your first Short",
+      "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now. If you would rather start from a story's text than from photos, the [Reddit story video maker](/reddit-story-video/) guide shows that route in the same editor. Nothing ships until you export: the project autosaves in your own browser, and every check on this page runs on files that never left your device."
     }
   ],
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-25",
   "faq": [
     {
       "question": "What format do I get on export?",
