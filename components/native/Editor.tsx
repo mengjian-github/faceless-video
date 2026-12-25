@@ -19,8 +19,8 @@ export default function Editor({u}:{u:Record<string,string>}){
  function update(change:Partial<Cut>,at=time){const next={...cut,...change};stop(Math.min(lengthOf(next),at));warn('');save(null);set(next)}
  function patch(i:number,change:Partial<Scene>){update({scenes:scenes.map((s,j)=>j===i?{...s,...change}:s)},scenes.slice(0,i).reduce((n,s)=>n+s.seconds,0))}
  function move(i:number,d:number){const next=scenes.slice();next.splice(i+d,0,...next.splice(i,1));update({scenes:next},next.slice(0,i+d).reduce((n,s)=>n+s.seconds,0))}
- function split(){if(!script.trim()){warn(u.errorNoScript);scriptBox.current?.focus();return}
- const visuals=media.filter(m=>m.image||m.video);update({scenes:script.trim().split(/\n\s*\n/).map((text,i)=>({text:text.trim(),seconds:Math.max(3,Math.ceil(text.trim().split(/\s+/).length/3)),asset:visuals[i%visuals.length]?.name||'',start:0,offset:0,fade:false,voice:''}))},0)}
+ function split(source?:string){const text=source??script;if(!text.trim()){warn(u.errorNoScript);scriptBox.current?.focus();return}
+ const visuals=media.filter(m=>m.image||m.video);update({scenes:text.trim().split(/\n\s*\n/).map((t,i)=>({text:t.trim(),seconds:Math.max(3,Math.ceil(t.trim().split(/\s+/).length/3)),asset:visuals[i%visuals.length]?.name||'',start:0,offset:0,fade:false,voice:''}))},0)}
  async function files(list:FileList){if(!list.length||busy||mode==='loading')return;stop();warn('');state('loading');const added:Media[]=[];let failed='';for(const f of Array.from(list)){try{added.push(await load(f,audio()))}catch{failed=u.errorDecode+' '+f.name}}
  save(null);state('idle');set(current=>{const all=[...current.media.filter(m=>!added.some(a=>a.name===m.name)),...added],visuals=added.filter(m=>m.image||m.video);let i=0
  return {...current,media:all,music:current.music||added.find(m=>m.audio&&!m.video)?.name||'',scenes:current.scenes.map(s=>s.asset||!visuals.length?s:{...s,asset:visuals[i++%visuals.length].name})}});warn(failed);if(pick.current)pick.current.value=''}
@@ -45,7 +45,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
  <div className={ready?'desk editing':'desk'}>
  <fieldset className="script" disabled={busy}>
- <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{setScript(u.sampleScript);warn('')}}>{u.trySample}</button>}</div>
+ <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{const sample=u.sampleScript;setScript(sample);warn('');split(sample)}}>{u.trySample}</button>}</div>
  <textarea id="script" data-tool-input="script" ref={scriptBox} value={script} placeholder={u.scriptPlaceholder} onChange={e=>{setScript(e.target.value);warn('')}}/>
  {!ready&&<small>{u.scriptHint}</small>}
  {ready&&<Batch cut={cut} apply={update} disabled={busy||playing||mode==="loading"}/>}
@@ -55,7 +55,7 @@ export default function Editor({u}:{u:Record<string,string>}){
  <button className={!ready&&!script.trim()&&!media.length?"ss-primary":undefined} disabled={mode==='loading'} onClick={()=>pick.current?.click()}>{mode==='loading'?u.loading:u.chooseFiles}</button><small>{u.mediaHint}</small></div>
  {error&&error!==u.errorNoScript&&mode!=='error'&&<p role="alert">{error}</p>}
  {media.length>0&&<div className="assets">{media.map(m=><div key={m.url} data-media className="inline">{m.name}<button aria-label={u.mediaRemove+' '+m.name} onClick={()=>{URL.revokeObjectURL(m.url);update({media:media.filter(a=>a!==m),music:cut.music===m.name?'':cut.music,narration:cut.narration===m.name?'':cut.narration,scenes:scenes.map(s=>({...s,asset:s.asset===m.name?'':s.asset,voice:s.voice===m.name?'':s.voice}))})}}>×</button></div>)}</div>}
- {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={split}><span className="action-label" data-ready-label={u.splitReady}><span>{script.trim()?u.splitReady:u.splitNotReady}</span></span></PrimaryAction>:<button onClick={split}>{u.splitReady}</button>}
+ {!ready?<PrimaryAction data-tool-primary data-jtbd-action data-primary aria-disabled={!script.trim()} onClick={()=>split()}><span className="action-label" data-ready-label={u.splitReady}><span>{script.trim()?u.splitReady:u.splitNotReady}</span></span></PrimaryAction>:<button onClick={()=>split()}>{u.splitReady}</button>}
  </fieldset>
  {ready&&<><div className="monitor" data-tool-output>
  {cut.music&&media.some(m=>m.name===cut.music)&&<small data-media>{u.assignMusic}: {cut.music}</small>}<canvas ref={canvas} width={w} height={h} aria-label={u.previewLabel}/>

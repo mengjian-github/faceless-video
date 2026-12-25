@@ -23,11 +23,15 @@ export default function VideoVoiceEditingPage({config,route,content:c}:NativeRou
     const items=s.items as unknown as Item[]|undefined
     // The "Do the voice mix" section is an ordered route through the editor: a numbered list, not cards.
     const steps=s.id==='steps'?items:undefined
-    const gallery=s.id==='steps'?undefined:items
+    // Five or more items would render as Cards in three or four columns — under
+    // 45 characters a line; give those the reading measure as a numbered list instead.
+    const cards=s.id==='steps'?undefined:(items&&items.length<5?items:undefined)
+    const wide=s.id==='steps'?undefined:(items&&items.length>=5?items:undefined)
     return <Section key={s.id} id={s.id} title={s.title} band={s.id==='export-check'}>
       {s.body?<p>{inline(s.body)}</p>:null}
       {steps?.length?<ol className="steps">{steps.map((step,j)=><li key={j}><strong>{step.title}</strong><p>{inline(step.body)}</p></li>)}</ol>:null}
-      {gallery?.length?<Gallery items={gallery}/>:null}
+      {cards?.length?<Gallery items={cards}/>:null}
+      {wide?.length?<ol className="steps">{wide.map((item,j)=><li key={j}><strong>{item.title}</strong><p>{inline(item.body)}</p></li>)}</ol>:null}
     </Section>
   })}
   {c.lastUpdated||route.lastModified?<p className="ss-hint"><time dateTime={c.lastUpdated??route.lastModified}>{`Last updated on ${c.lastUpdated??route.lastModified}`}</time></p>:null}
