@@ -42,7 +42,7 @@ export default function Editor({u}:{u:Record<string,string>}){
 }
  try{cancel.current=runFilm(canvas.current,cut,ctx,exporting||time>=total?0:time,exporting,seek,(blob?:Blob)=>{if(exporting&&!blob?.size)return fail();state(blob?'result':'idle');if(blob)save({url:URL.createObjectURL(blob),ext:blob.type.includes('mp4')?'mp4':'webm'});seek(0)},fail)}catch{fail()}}
  const options=(visual=false)=>media.filter(m=>visual?(m.video||m.image):m.audio).map(m=><option key={m.url} value={m.name}>{m.name}</option>)
- return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="film" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
+ return <section id="film" className="ss-tool" aria-label={u.previewLabel} data-capability="cut" data-operation="script-to-video" data-state={busy?'working':mode==='error'?'error':movie?'result':'idle'} data-error={mode==='error'?'render_failed':undefined}>
  <div className={ready?'desk editing':'desk'}>
  <fieldset className="script" disabled={busy}>
  <div className="inline"><label htmlFor="script">{u.scriptLabel}</label>{!ready&&<button id="sample" data-shipsite-sample="" className="quiet" onClick={()=>{const sample=u.sampleScript;setScript(sample);warn('');split(sample);setSample(true)}}>{u.trySample}</button>}</div>
