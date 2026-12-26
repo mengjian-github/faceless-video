@@ -130,7 +130,7 @@
         },
         {
           "title": "Too much text per page",
-          "body": "Three rows are shown at once and the remainder is paged. Split the line into two scenes at a natural breath rather than trimming words you want spoken."
+          "body": "Three rows are shown at once and the remainder is paged as the scene plays. When a page break lands mid-thought, split the line into two scenes at a natural breath instead."
         },
         {
           "title": "Hard to read over a busy photo",
@@ -157,13 +157,13 @@
         },
         {
           "title": "Verify on your own phone",
-          "body": "Export, open the file full-screen on a phone, and check every scene once. If any caption collides with the player's overlay, shorten that scene's text and export again."
+          "body": "Export, open the file full-screen on a phone, and check every scene once. If a caption meets the player's overlay, the faults below give the fix."
         }
       ],
       "items": [
         {
           "title": "A caption runs under the right-edge buttons",
-          "body": "That only happens at maximum line width. Shorten the scene text so the line wraps a word earlier, and the margin returns."
+          "body": "That only happens at maximum line width. Fix the line the way the wrap check in the caption pass above describes, and the clear margin on either side of the frame returns."
         },
         {
           "title": "The brand mark fights the channel row",
