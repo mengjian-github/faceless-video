@@ -75,7 +75,7 @@ const primary = {
   // editor: preview and export
   previewLabel: "Preview",
   previewEmpty: "Your cut appears here once you split a script.",
-  play: "Preview",
+  play: "Play preview",
   stop: "Stop",
   pause: "Pause",
   restart: "Start again",
