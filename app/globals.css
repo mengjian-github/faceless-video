@@ -51,7 +51,7 @@
 .steps.plans h3{font-size:17px}
 .steps.plans h3::before{counter-increment:plan-step;content:counter(plan-step);display:inline-flex;align-items:center;justify-content:center;inline-size:1.4rem;block-size:1.4rem;margin-inline-end:8px;background:#43e1cd;color:#052d36;border-radius:999px;font-size:12px;font-weight:700;line-height:1;vertical-align:-2px}
 @media(min-width:720px){.steps.plans>li{grid-template-columns:minmax(12rem,15rem) 1fr;gap:0 28px;align-items:baseline}}
-@media(min-width:1000px){.steps.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:16px}.steps.plans>li{grid-template-columns:1fr;gap:8px;align-items:start}.steps.plans>li:first-child{border-top:1px solid var(--line);padding-block-start:14px}}
+@media(min-width:1000px){.steps.plans{grid-template-columns:1fr;gap:0}}
 .head-centre>.ss-container>.ss-head{margin-inline:auto;text-align:center}body{color:#052d36;background:white}h1,h2{letter-spacing:-.045em;text-wrap:balance}:is(p,li){line-height:1.6;text-wrap:pretty}small{font-size:15px}
 .picker{border:2px dashed #466d72;padding:14px;border-radius:10px;display:grid;justify-items:center;gap:10px}.picker.over{background:#95ebdf}.desk>*{min-width:0;overflow-wrap:anywhere}.monitor,.settings,.list,.list>div{display:grid;align-content:start;gap:10px}.monitor{background:#052d36;color:white;padding:16px;border-radius:12px;animation:arrive .23s ease-out}.monitor button:not(.ss-primary){background:white;color:#052d36}.monitor .ss-primary{background:#43e1cd;color:#052d36}.monitor .ss-primary:hover,.monitor .ss-primary:active{background:#16c9b4}.monitor progress,.monitor input{width:100%;accent-color:#43e1cd}.assets,.list{overflow:auto;max-height:320px}.list>div{padding:12px;background:white;border-radius:9px}.list .current{background:#95ebdf}.desk input[type=checkbox]{accent-color:#073d47;width:22px;height:22px}.desk summary{padding-block:12px}.desk select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath fill='none' stroke='%23052d36' stroke-width='2' d='M2 2L8 8L14 2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:36px}.timeline .inline select{width:auto}
 .timeline [data-scene]>.inline{flex-wrap:nowrap;gap:2%}
@@ -106,7 +106,9 @@ main :is(h2,h3){max-inline-size:var(--ss-lead)}
 @media(min-width:48rem){
  .pricing .period{margin-bottom:18px}
  .pricing .offers article>.ss-primary{justify-self:stretch;justify-content:center;text-align:center}
- .pricing .offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+ .pricing .offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+ /* The last visible offer fills the row when the toggle shows an odd count, so no card sits alone. */
+ .pricing .offers article:not([hidden]):not(:has(~ article:not([hidden]))){grid-column:1/-1}
  .pricing .offers article{padding:26px clamp(16px,calc(4vw - 16px),24px) 20px}
  @supports(grid-template-rows:subgrid){.pricing .offers article{grid-row:span 3;grid-template-rows:subgrid}}
 }
