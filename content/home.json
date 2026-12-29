@@ -96,7 +96,7 @@
         },
         {
           "title": "Mix sound, then check muted playback",
-          "body": "Adjust the audio mix so music sits under any spoken line, and add a simple transition only where a cut feels abrupt. Preview with sound on, then play it once with your phone muted to test the captions alone."
+          "body": "Adjust the audio mix so music sits under any spoken line, and add a simple transition only where a cut feels abrupt. Preview with sound on, then play it once with your phone muted to test the captions alone. For the narration-and-music pass itself, the [video voice editing](/video-voice-editing/) guide walks the checks in the same browser."
         }
       ]
     },
