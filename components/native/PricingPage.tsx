@@ -60,7 +60,7 @@ export default function PricingPage({config,route,content:c}:NativeRouteProps){
    {s.items&&<><div className="period">{[u.monthlyLabel,u.annualLabel].map((t,i)=><button key={i} aria-pressed={year===!!i} onClick={()=>set(!!i)}>{t}</button>)}</div><div className="offers">{s.items.map((it,i)=>{
     const plan=['free','creator','creator-year','studio','studio-year'][i]
     const inactive=plan!=='free' && year!==plan.endsWith('-year')
-    const cost=it.body.match(/^\$[\d]+(?:\.\d+)?/)?.[0]||''
+    const cost=it.body.match(/^\$[\d]+(?:\.\d+)?,?/)?.[0]||''
     const limits=catalog[plan]
     const description=it.body.slice(cost.length).replace(/ \d+ batches a month .+$/,limits?
      ` ${limits.usage_per_month} batches a month · ${limits.versions_per_batch} versions per batch · ${limits.style_presets} style presets.`:'')
