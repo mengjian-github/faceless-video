@@ -1003,6 +1003,7 @@
     }
   ],
   "footerNote": "Faceless Video is run independently by its owner and is not affiliated with Faceless.video, YouTube or TikTok.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NRQBL54FH7",
     "clarity": "zu87l0xf25",
