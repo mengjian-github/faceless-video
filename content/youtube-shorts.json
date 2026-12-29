@@ -2,7 +2,7 @@
   "title": "How to Make Faceless YouTube Shorts from Photos",
   "description": "Turn photos and a recorded voice track into a captioned, synchronized YouTube Short in your browser — follow a worked three-act example scene by scene.",
   "h1": "How to Make Faceless YouTube Shorts",
-  "heroText": "Photos plus a recorded voice track, matched line by line, cut into a vertical Short. Everything below runs in the editor on this page.",
+  "heroText": "Learn how to make faceless YouTube Shorts with three photos, a short script and your own recorded voice. Start with the result, use an empty line between scenes, then check the downloaded video on a phone. You can practice with the editor's moving background before choosing a single photo.",
   "ctas": [
     {
       "label": "Add your script",
@@ -13,35 +13,35 @@
   "sections": [
     {
       "id": "editor-shorts",
-      "title": "Shorts mode: the vertical 9:16 editor",
-      "body": "Faceless YouTube Shorts are vertical: 9:16 aspect ratio, tall video, captions large enough to read on a phone — the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070).\n\nThe editor below is already set to that format: the aspect selector reads 9:16 from the first second, and the export sizes under More options are the two portrait resolutions — 720p gives a 720×1280 frame, 1080p gives 1080×1920. Nothing needs configuring before your first import.\n\nBring in your photos and your narration file, or paste a script to start from text.\n\nOn a desktop the whole loop — inputs, play controls, export — sits in one panel; on a phone the preview keeps working while the timeline stacks beneath it.\n\nEvery guide answer sits below the tool, so you can keep the editor open while you read.",
+      "title": "Start with the vertical frame and one clear action",
+      "body": "The shortest way to learn how to make faceless YouTube Shorts is to film something you can finish in one sitting. Picture a tangled charging cable that keeps falling behind a desk. The last shot will show the free end staying within reach. Take that photo first. If you can see the connector on a small screen, you already have a useful opening image.\n\nOpen the editor above and check the frame selector after creating your scenes. We will use 9:16 for this example. For current publishing details, check the [format YouTube itself publishes for Shorts](https://support.google.com/youtube/answer/10059070). The photo, captions and voice are yours to arrange here. The upload takes place separately on your channel.",
       "steps": [
         {
-          "title": "Confirm the vertical preset",
-          "body": "The aspect selector above the scene list already reads 9:16. Leave it there for a Short; the other two options, 1:1 and 16:9, exist for square or landscape projects and repaint the preview canvas the moment you pick one."
+          "title": "Begin with an empty project",
+          "body": "Save any script already in the box before using Try a sample. That button loads an example about ice and can replace unsplit text. You do not need the sample to follow this exercise."
         },
         {
-          "title": "Choose the export size once",
-          "body": "Under More options, pick 720p or 1080p. Both are portrait, both export locally in your browser, and neither choice alters the edit — it only sets the pixel size of the finished file."
+          "title": "Confirm the canvas",
+          "body": "Choose 9:16. With 720p selected, the canvas is 720 pixels wide and 1280 high. A previous project can leave a different shape selected in this browser."
         },
         {
-          "title": "Keep the answers in view",
-          "body": "Each section below answers one question about the edit. The page keeps the tool at the top and the reading underneath it, so the editor stays reachable while you compare answers with your own project."
+          "title": "Set a viewing test",
+          "body": "Put the phone at a comfortable reading distance. A viewer should be able to point to the cable end before the picture changes. Get closer to the object if you have to zoom in."
         }
       ]
     },
     {
       "id": "script-to-scenes",
-      "title": "From script to editable scenes",
-      "body": "Match each photo to a line of narration. Paste your narration script and blank lines split it into editable scenes — one scene per line, no transcription step, because the captions are the script lines themselves. That pairing is the whole trick in how to make faceless YouTube Shorts from photos: the script you paste is both the edit plan and the captions. Each new scene opens with a measured duration: about one second for every three spoken words in its line, and never shorter than three. That estimate lands every cut point close on the first pass, so your corrections stay small.",
+      "title": "How to make faceless YouTube Shorts from still photos",
+      "body": "Take three pictures from the same side of the desk. In the first, show the finished cable holder. In the second, show the loose cable disappearing over the edge. In the third, show how the clip grips the cable. Keep the connector and the slot above the lower part of each photo. That area will need room for the words.\n\nUse three short paragraphs in Your script. Write “The plug stays here now.” Leave a blank line. Write “It used to slide behind the desk.” Leave another blank line. Finish with “One clip catches the loose end.” Select Split into scenes and look for three entries. A single return inside a paragraph keeps its words together.\n\nWhen you are working out how to make faceless YouTube Shorts from photos, it helps to think of each picture as an answer. The first shows what changed. The second gives the viewer a reason to care. The third explains how to repeat the change.",
       "items": [
         {
-          "title": "Batch-import your media",
-          "body": "Import all your photos and the narration audio file in one go instead of adding them one at a time."
+          "title": "Choose the images together",
+          "body": "Use Choose files to add the photos. Give them different filenames so you can recognize them in the menus. When the picture you need already exists in a scene, importing another file can leave that assignment intact."
         },
         {
-          "title": "Assign one photo per line",
-          "body": "Assign a photo to each scene, and swap it later if the pairing feels wrong. Since captions come from the script, syncing means setting each scene's duration and caption timing to its line."
+          "title": "Check the sequence",
+          "body": "Open each numbered scene and inspect Visual for this scene. If the second picture shows the solution too early, select the correct photo there. Use the arrows to move an entire scene when its caption should move with it."
         }
       ],
       "table": {
@@ -80,202 +80,202 @@
     },
     {
       "id": "worked-example",
-      "title": "From three photos and a voice track to one Short",
-      "body": "Below is a worked three-act example built from commercially usable, adaptation-allowed real photos and a real human narration. Side by side you can see the original photos, the narration track, the line-by-line script, and the measured cut points in seconds taken from the actual export — so what you watch is what the tool produced, not a mock-up. Watching it end to end is also the clearest lesson in how to make faceless YouTube Shorts that hold attention: every cut answers to a spoken line, not to a template.",
+      "title": "Time a twelve-second Short",
+      "body": "Read the three lines aloud and record them in a quiet place. Aim for a short pause after each sentence. Listen once without the pictures and mark the moment each new line begins. For this example, assume the first line lasts three seconds, the second starts at three seconds and the last starts at seven. The final word has time to settle before the twelve-second mark.\n\nSet the three durations to 3, 4 and 5 seconds. The boxes take lengths. Entering 3, 7 and 12 would make a much longer sequence. Check the total below the preview, then choose Play preview. Watch for the second image at three seconds and the close-up at seven.\n\nTry a six-second technical check before adding the third picture. Keep two short lines, leave one empty line between them and set their durations to two and four seconds. Import two different photos. Check the image order and watch for the first switch at two seconds. When the file opens in a separate player, scrub from one second to three. If you see the second photo on both sides, check the assignments. If you see the right pictures but the words no longer describe them, check the captions inside the numbered scenes.\n\nThis is a practice script you can recreate with your own material. The built-in sample uses different words and does not supply these desk pictures or a spoken performance.",
       "items": [
         {
-          "title": "Load it and redo it act by act",
-          "body": "Load this example into the editor above and rework it one act at a time. Loading is explicit and never overwrites a local draft you already have."
+          "title": "Test the early cut",
+          "body": "Shorten the first scene to two seconds for one pass. If the second photograph arrives while you are still saying “here now,” put that second back. Listen again at seven seconds to make sure the close-up still arrives with the right words."
         },
         {
-          "title": "Reproduce the checks yourself",
-          "body": "Three checks make the example repeatable: a blank-line-split script yields one scene per line, a per-scene photo swap survives a reload, and each scene's duration holds to its narration line."
+          "title": "Compare a second opening",
+          "body": "Save one cut first. Then try the problem picture at the start, followed by the result. Swap the associated captions and recheck your recorded voice. Which opening makes the purpose clear sooner to a viewer who has never seen your desk?"
         }
       ]
     },
     {
       "id": "captions-and-audio",
-      "title": "Check the captions with the sound off",
-      "body": "Most Shorts are watched muted at least once, so test that way first. YouTube treats [captions as an accessibility feature](https://support.google.com/youtube/answer/2734796), not an afterthought — which is why any guide on how to make faceless YouTube Shorts starts its checklist here. On this page the captions need no separate pass: they are the script lines you pasted, drawn onto the frame by the editor itself. What a muted replay tests is not spelling but survival — whether each line, read alone on a phone screen at arm's length, still delivers its sentence before the cut takes it away.",
+      "title": "Make the instructions readable without sound",
+      "body": "A useful exercise in how to make faceless YouTube Shorts is to turn off the sound after the first edit. Can a viewer see what was wrong, how the clip works and where to put it? If the third shot only shows the finished desk, a longer caption may be less useful than a closer photo of the slot.\n\nThe editor draws your script onto the frames. YouTube also supports [captions as an accessibility feature](https://support.google.com/youtube/answer/2734796). Check the text track and timing on the publishing platform separately. Text baked into a picture cannot be switched off or corrected there like a separate caption track.",
       "steps": [
         {
-          "title": "Replay the whole preview once",
-          "body": "Press play and watch end to end at normal speed before judging anything, so you receive the pacing the way a viewer receives it."
+          "title": "Start at the beginning",
+          "body": "Stop playback and start again. Watch the opening words without touching the screen."
         },
         {
-          "title": "Mute the device, not the editor",
-          "body": "Turn the system volume off and replay from the start. This is the state most first views happen in, and it is the strictest test a caption ever gets."
+          "title": "Read at normal speed",
+          "body": "Say each caption at a conversational pace. Leave a little time to inspect the image after the sentence ends."
         },
         {
-          "title": "Read each caption on its own",
-          "body": "For every scene, ask whether the caption alone carries that line's meaning. If you need the previous caption to understand this one, the line needs rewriting, not re-timing."
+          "title": "Watch for a page change",
+          "body": "A longer block can appear in several parts within one scene. A number or a direction on the last part can be easy to miss."
         },
         {
-          "title": "Watch the wrap",
-          "body": "The editor breaks a long line across at most three caption rows at a time and pages the rest as the scene plays. A line that wraps heavily is a line to shorten in the scene text."
+          "title": "Edit the scene directly",
+          "body": "Open the numbered entry and adjust Caption text. Avoid splitting the whole script again after setting the timings."
         },
         {
-          "title": "Check the start of every scene",
-          "body": "A caption appears the moment its scene starts, unless that scene's Caption starts at field was raised. Scan for scenes where text arrives noticeably late."
+          "title": "Delay only when useful",
+          "body": "Caption starts at can give a detail a moment alone on screen. It does not move the start of the recording."
         },
         {
-          "title": "Fix in the script, then re-preview",
-          "body": "Edit the scene text, press play again, and export only once the muted pass is clean. Captions come from the script, so every fix is a one-line edit."
+          "title": "Check the final frame",
+          "body": "Make sure the viewer has time to see the connector held by the clip before the video ends."
         }
       ],
       "items": [
         {
-          "title": "A caption arrives late",
-          "body": "Caption starts at defaults to 0; if it was nudged for one scene, that scene waits. Set it back to 0, or move it in 0.1-second steps until the text lands with the voice."
+          "title": "The caption covers the action",
+          "body": "Use a photo with more space beneath the cable. Trimming the sentence helps if one extra line is the problem."
         },
         {
-          "title": "Too much text per page",
-          "body": "Three rows are shown at once and the remainder is paged as the scene plays. When a page break lands mid-thought, split the line into two scenes at a natural breath instead."
+          "title": "The caption changes too fast",
+          "body": "Split the explanation into two shorter ideas or extend the scene. Check the following cut after changing its length."
         },
         {
-          "title": "Hard to read over a busy photo",
-          "body": "When a scene has a photo or video, each caption row sits on a box drawn in the scene's ground colour, the text in the ink colour. Change either under More options."
+          "title": "A number is easy to miss",
+          "body": "Give it a short line and a clear background. Ask a viewer to repeat the number after one pass."
         }
       ]
     },
     {
       "id": "safe-zone",
-      "title": "Keep captions inside the vertical safe zone",
-      "body": "The Shorts player draws its own furniture over your frame — action buttons down the right edge, the title and sound bar across the bottom, the channel row at the top. Anything your video places under that furniture is unreadable while the overlay is up, so the vertical safe zone is the middle of the frame, and the editor's caption placement is built around it.",
+      "title": "Check the edges in a real phone view",
+      "body": "When learning how to make faceless YouTube Shorts, the biggest surprise can be how little of a busy photo survives a tall crop. The editor fills the frame. It can trim the sides of a wide image, and a still picture can move slightly as the scene progresses. Look at both ends of each shot.\n\nThe publishing app can also place controls and channel information over the picture. A margin that works in a desktop preview may feel cramped in a phone player. Keep the most important thing near the middle and give your words a quiet background.",
       "steps": [
         {
-          "title": "Trust the margins the renderer keeps",
-          "body": "Caption lines wrap inside 82% of the frame width and stay centred, which leaves roughly nine percent clear on either side before your first word begins."
+          "title": "Look at the opening",
+          "body": "Check that the plug is fully visible before any movement starts."
         },
         {
-          "title": "Read the placement over photos",
-          "body": "When a scene has a photo or video behind it, the caption block centres about three quarters of the way down the frame — inside the safe zone, though close enough to the bottom overlay that short lines read better there."
+          "title": "Pause near the cut",
+          "body": "See whether the same plug is still clear after the photo has moved."
         },
         {
-          "title": "Keep the brand line to a word mark",
-          "body": "An optional brand line draws near the top left of the frame, where the channel row also sits. One short name is safe; a sentence is not. Leave the brand field empty to draw nothing at all."
+          "title": "Inspect both sides",
+          "body": "Keep essential labels away from the right edge and leave space around a hand entering from the left."
         },
         {
-          "title": "Verify on your own phone",
-          "body": "Export, open the file full-screen on a phone, and check every scene once. If a caption meets the player's overlay, the faults below give the fix."
+          "title": "Test your viewing context",
+          "body": "Reopen the export on a phone. Check the intended publishing preview before making it public."
         }
       ],
       "items": [
         {
-          "title": "A caption runs under the right-edge buttons",
-          "body": "That only happens at maximum line width. Fix the line the way the wrap check in the caption pass above describes, and the clear margin on either side of the frame returns."
+          "title": "Part of the object disappears",
+          "body": "Step back when taking the picture, then try the vertical crop again. A little extra space can preserve both ends of a cable."
         },
         {
-          "title": "The brand mark fights the channel row",
-          "body": "Both claim the top of the frame. Trim the brand field to a few characters, or clear it entirely — an empty brand field draws no text."
+          "title": "The text blends in",
+          "body": "Check the caption and background colors under the editor options. Try a light caption over a dark block."
         },
         {
-          "title": "You exported square or landscape by mistake",
-          "body": "Caption placement follows the chosen ratio, and the Shorts player expects 9:16. Switch the aspect selector back, repeat the two checks above, and export again."
+          "title": "The result looks square",
+          "body": "Recheck the shape selector. Export size changes the number of pixels, while the aspect ratio changes the shape."
         }
       ]
     },
     {
       "id": "voice-and-music",
-      "title": "Mix the voiceover against the music",
-      "body": "YouTube Shorts with voiceover live or die at the mix: on a phone speaker, a music bed only slightly too loud erases consonants, and a voice recorded in a hard room fatigues a listener within seconds. The editor hands you the two levels that matter and starts from a mix that already favours the voice — narration at 100%, music at 25% — so most projects need only small corrections.",
+      "title": "Make room for the recording you actually want",
+      "body": "One easy way to spoil the mix is to import a narration file and assume the editor recognized its purpose. The first audio file can be placed under Music track. If it plays again after the final word, check that selector before recording a second take.\n\nFor more detailed listening tests, see the [video voice editing](/video-voice-editing/) guide. For this Short, start with narration alone.",
       "steps": [
         {
-          "title": "Assign the narration",
-          "body": "Either give the whole Short one narration file under More options, or assign a different voice clip per scene with each scene's Assign narration selector — useful when lines were recorded in separate takes."
+          "title": "Import your take",
+          "body": "Choose the recording with the other media or add it separately. Look for the filename in the project."
         },
         {
-          "title": "Import the music last",
-          "body": "One audio file is enough. The bed loops for the entire duration, so a short track under a longer Short still covers it; an import with no music simply leaves the voice alone."
+          "title": "Check the music assignment",
+          "body": "Clear Music track if it contains your narration. A short file there can repeat."
         },
         {
-          "title": "Play the loudest twenty seconds",
-          "body": "Judge the mix on the busiest passage, not the quiet opening. If the music ever covers a word, pull Music level down in single percentage points and replay that passage."
+          "title": "Assign narration once",
+          "body": "Use the overall narration selector for a continuous take. Use individual scene slots for separate takes."
         },
         {
-          "title": "Leave headroom in the take itself",
-          "body": "A narration recorded close to the microphone, at an even level, survives compression far better than a quiet take boosted afterwards."
+          "title": "Introduce background audio carefully",
+          "body": "Add only audio you have permission to use. Reduce the background until the quietest words are clear on a phone."
         },
         {
-          "title": "Clean a rough take before importing",
-          "body": "Room noise or an uneven level is easier to fix before it reaches the timeline: the [video voice editing](/video-voice-editing/) guide walks that pass in the same browser, with no upload."
+          "title": "Check the pauses",
+          "body": "A second copy of the recording is easiest to notice after a sentence ends. Listen for the first line unexpectedly starting again."
         }
       ],
       "items": [
         {
-          "title": "Music swamps the voice on export",
-          "body": "Music level is a percentage of the bed's own volume, and 25% is already generous for a busy track. Under 15% is normal for narration-led Shorts, or clear the music selector to drop the bed entirely."
+          "title": "The voice sounds doubled",
+          "body": "Look for the same file on two tracks or a camera recording that already contains speech."
         },
         {
-          "title": "One scene's voice starts at the wrong moment",
-          "body": "A per-scene voice clip begins when its scene begins. If a take belongs one scene later, change that scene's Assign narration selector rather than trimming audio."
+          "title": "The last sentence is missing",
+          "body": "Compare the end of the narration with the total scene length. Extend the final picture if you cut the sentence short."
         },
         {
-          "title": "The exported mix sounds squashed",
-          "body": "Export runs narration and music through a compressor tuned so the voice survives small speakers. If the result still sounds dull, the level is missing in the source take — clean the recording first, then re-export."
+          "title": "The background wins",
+          "body": "Try a voice-only export. If the point comes across more clearly, you have a useful version already."
         }
       ]
     },
     {
       "id": "fix-a-cut",
-      "title": "Fix a cut that comes before the next line",
-      "body": "If a photo cuts away before its line finishes, lengthen that one scene or nudge its caption timing. The other scenes keep their order and timing — you are correcting one cut, not re-editing the Short. The same holds in reverse: a photo that lingers after its line ends drags the pace. Both faults sit one field away, because every scene owns its own seconds value.",
+      "title": "Fix one timing mistake without losing the sequence",
+      "body": "To understand how to make faceless YouTube Shorts that feel intentional, try moving just one boundary. An image change that interrupts a sentence needs a different fix from a caption that appears a little early. Note the second where the problem starts.\n\nIf your second image should start at four seconds and the third must still start at seven, make the first two scenes four and three seconds long. The last stays at five. That keeps the example at twelve seconds while moving the first join.",
       "steps": [
         {
-          "title": "Find the exact second",
-          "body": "Drag the seek slider under the preview; the readout beside it shows the position against the total, so you know which scene a fault belongs to."
+          "title": "Find the mismatch",
+          "body": "Use the preview slider to locate the last correct moment before the problem."
         },
         {
-          "title": "Lengthen the one scene",
-          "body": "Type a larger number into that scene's seconds field. Neighbouring scenes keep their durations, and every later cut point moves by exactly the seconds you added."
+          "title": "Identify the layer",
+          "body": "Decide whether you need to move the image, the writing or the source clip."
         },
         {
-          "title": "Nudge the caption, not the scene",
-          "body": "If the photo is right but its text jumps early, raise Caption starts at for that scene in 0.1-second steps instead of touching the duration."
+          "title": "Correct one value",
+          "body": "Change the earlier scene length for a cut, or Caption starts at for text."
         },
         {
-          "title": "Reorder with the arrows",
-          "body": "The up and down buttons move a whole scene — its photo, caption, duration and narration together — so a reordering never desynchronises anything."
+          "title": "Inspect what follows",
+          "body": "A continuous voice track keeps playing while changed scene lengths move the picture boundaries."
         },
         {
-          "title": "Re-preview before you export",
-          "body": "The preview canvas repaints the instant a field changes. Export only after the corrected cut plays clean in a full run-through."
+          "title": "Recheck the total",
+          "body": "Look at the duration under the preview. Save a new export after the change."
         }
       ],
       "items": [
         {
-          "title": "Every cut feels early",
-          "body": "The first-pass duration is about a second per three spoken words, with a three-second floor. Long, dense lines routinely need more — raise those scenes by one or two seconds each."
+          "title": "Every picture comes too soon",
+          "body": "Check whether you recorded a pause before the first line. Trim the source or allow time for that pause."
         },
         {
-          "title": "A video clip shows the wrong part",
-          "body": "Scene offset starts a video that many seconds in, so a clip whose good moment arrives late needs a larger offset, not a longer scene."
+          "title": "A clip starts in the wrong place",
+          "body": "Adjust Clip start offset for that scene. Still photos have no source time to skip."
         },
         {
-          "title": "The pace drags only in one act",
-          "body": "Shorten that act's scenes by a second each rather than trimming everywhere; the acts around it keep their rhythm, and the whole Short tightens."
+          "title": "One picture stays too long",
+          "body": "Shorten it and move the spare time to the part that needs a closer look."
         }
       ]
     },
     {
       "id": "make-your-own",
-      "title": "Your photos, your voice track, your first Short",
-      "body": "The editor at the top of this page is ready for your photos and your voice track. Paste your script, import your media, and build your first scene now. If you would rather start from a story's text than from photos, the [Reddit story video maker](/reddit-story-video/) guide shows that route in the same editor. Nothing ships until you export: the project autosaves in your own browser, and every check on this page runs on files that never left your device."
+      "title": "From a first test to a reusable process",
+      "body": "Now try the same exercise with another subject. A plant label, a loose drawer handle or a tangled earbud cable can all provide a clear before and after. Keep the three questions. What changed? Why did it matter? How can someone do it themselves?\n\nKnowing how to make faceless YouTube Shorts also means knowing when the cut is ready to leave the editor. Choose Export video, download the file, and check the full picture and sound outside this page. Keep your original photos, voice take and timings with it. If your next piece starts with written dialogue, try the [Reddit story video maker](/reddit-story-video/) for a different way to pace the same editor."
     }
   ],
   "lastUpdated": "2026-12-25",
   "faq": [
     {
-      "question": "What format do I get on export?",
-      "answer": "Video export runs locally in your browser and returns MP4 or WebM according to what your browser actually supports; the file extension matches the real container."
+      "question": "What file will I get?",
+      "answer": "The export can be WebM or MP4. In a Chrome test a six-second portrait cut produced a 720 by 1280 WebM. Check the actual extension and try the saved file in your intended player."
     },
     {
-      "question": "Is my project saved?",
-      "answer": "The project autosaves to your browser's local storage, so you can reopen and continue it later on the same device."
+      "question": "Will the next visit restore my photos?",
+      "answer": "This browser can remember the script and scene settings. Media files are left out of the saved draft. Keep them and select them again when you return."
     },
     {
-      "question": "Do I need an account or upload?",
-      "answer": "No. There is no login and no upload: your script, photos and audio stay on your device while you edit and export."
+      "question": "Can I try the editor without signing up?",
+      "answer": "Yes. Start with a short text-only preview. Recording a voice, making photos and publishing to your own channel happen separately."
     }
   ]
 }

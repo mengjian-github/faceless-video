@@ -7,7 +7,7 @@
   "title": "Faceless Video — Free Script-to-Video Maker",
   "description": "Turn a script into a captioned faceless video in your browser. Free, no sign-up, no watermark. Add local shots and music, preview, and download MP4 or WebM.",
   "h1": "Faceless Video Maker",
-  "heroText": "Not sure what to paste first? Try a sample in the editor loads a short practice script you can split, caption, and export before swapping in your own lines. Faceless Video is free, needs no sign-up, and puts no watermark on your download.",
+  "heroText": "Start your faceless video with two short paragraphs separated by a blank line. Select Split into scenes, play the preview and export a first cut. You can use your own photos, video and recorded voice, or start with just text and the built-in moving background. Try a sample replaces what is in the script box. Save your words elsewhere first.",
   "ctas": [
     {
       "label": "Make a video",
@@ -25,161 +25,229 @@
   "sections": [
     {
       "id": "what-is-a-faceless-video",
-      "title": "What is a faceless video?",
-      "body": "A faceless video explains or demonstrates something without putting the creator’s face on screen. Viewers watch the subject itself while your hands, a screen recording, captions, or a recorded voice carry the explanation.",
+      "title": "Which stories work without a presenter?",
+      "body": "A faceless video puts the action, object or idea on screen while the person behind the camera stays out of view. Pick the kind of picture that explains your point with the least effort from the viewer.",
       "items": [
         {
-          "title": "Hands-only demonstrations",
-          "body": "Film your hands repairing a cable, plating a dish, or assembling a part. Open on the finished result, then show the steps that get there."
+          "title": "Show a change",
+          "body": "Put two views of the same object side by side in your plan. Film from the same angle so the difference is easy to spot."
         },
         {
-          "title": "Narrated explainers",
-          "body": "Record your own voice over photos, charts, or original motion graphics when the idea is easier to hear than to film in a single shot."
+          "title": "Explain a process",
+          "body": "Record one action on your screen. Hold on the result long enough for someone to check it."
         },
         {
-          "title": "Screen walkthroughs",
-          "body": "Record a software task or a document as you talk through it, cropping tightly so small text stays readable on a phone."
+          "title": "Tell a short story",
+          "body": "Use an original photograph for the setting and one small detail for the turning point. Let your own narration do the rest."
         },
         {
-          "title": "Text-led stories",
-          "body": "Pair short written beats with licensed clips and background music for viewers watching quietly, holding each line long enough to read comfortably."
+          "title": "Start with text",
+          "body": "When you have no footage, use the built-in background to rehearse a faceless video. Replace a graphic only where a picture adds useful information."
         }
       ]
     },
     {
       "id": "editor",
-      "title": "From script to editable scenes",
-      "body": "Paste a draft and Faceless Video splits it into editable scenes, using blank lines as boundaries and keeping your original words intact. You can also open the playable original example beside the editor to inspect a finished cut first.",
+      "title": "What can I change after splitting the script?",
+      "body": "Open a numbered scene to change its caption, picture, voice or start time. Use the arrow buttons to move a scene. Keep a separate copy of your script before splitting it again, as a new split creates a new sequence.",
       "items": [
         {
-          "title": "Reorder scenes, not whole projects",
-          "body": "Drag a scene into a new position or move it with your keyboard. Split a crowded paragraph into two scenes or merge short ones to fix pacing."
+          "title": "Edit a line",
+          "body": "Correct the caption on the scene itself to keep the surrounding timeline in place."
         },
         {
-          "title": "Bring your own media",
-          "body": "Import images, video clips, recorded narration, and music together in one batch, then assign or swap them across scenes as the story takes shape."
+          "title": "Bring your own shots",
+          "body": "Choose files can take several items together. Check every assignment after the import."
         },
         {
-          "title": "Fill gaps with original graphics",
-          "body": "Use bundled animated backgrounds and text cards made for this editor when a line has no photo or clip of its own. If you want AI-generated anime shots instead, the [free ai anime video generator](/free-ai-anime-video-generator/) guide compares what free tiers actually deliver before you commit time."
+          "title": "Fill a gap",
+          "body": "A faceless video can include footage you made elsewhere. The [free AI anime video generator](/free-ai-anime-video-generator/) guide explains how to compare source clips."
         },
         {
-          "title": "Choose 9:16 or 16:9",
-          "body": "Pick a 9:16 aspect ratio for vertical Shorts and Reels, or 16:9 for a landscape lesson. Adjust each scene’s duration to fit its action."
+          "title": "Pick the frame",
+          "body": "Choose portrait, square or landscape. Look at the edges of each photo after changing the shape."
         },
         {
-          "title": "Resume a saved draft",
-          "body": "Local projects save automatically in your browser so you can return later. Repeat creators can compare [paid plans](/pricing/) for batch versions and extra style presets."
+          "title": "Save the source folder",
+          "body": "Keep a local copy of your media. See [paid plans](/pricing/) for batch and style options if you work on variations."
         }
       ]
     },
     {
       "id": "workflow",
-      "title": "Plan a 20-second desk demo",
-      "body": "A clear short video starts with what each shot must show, not with effects. Here is how to shape a twenty-second, four-scene desk cable-management demo with no narration, letting captions and music carry the steps.",
+      "title": "How would I plan a twenty-second desk demo?",
+      "body": "Use this five-shot plan for a faceless video about making a charging cable easier to reach. Film the finished desk before moving anything. Returning to the opening view gives the viewer a way to judge the result.",
       "steps": [
         {
-          "title": "Write one action per scene",
-          "body": "Break your script into four short paragraphs: the tidy finished desk, lifting the monitor stand, routing the cables, and the final check. Paste it into the editor and split any crowded paragraph in two."
+          "title": "First three seconds",
+          "body": "Show the connector resting within reach at the desk edge."
         },
         {
-          "title": "Open on the finished result",
-          "body": "Give the first scene a wide shot of the tidy desk for two to three seconds. Seeing the payoff early gives viewers a reason to watch your hands repeat the process."
+          "title": "Next four seconds",
+          "body": "Show the problem. The loose end slips behind the desk when you let go."
         },
         {
-          "title": "Match close-ups to each line",
-          "body": "Match your hands-only clips to the four scenes, keeping only your hands and the gear in frame. Trim each clip’s duration so the action finishes at the same moment as its caption."
+          "title": "Next five seconds",
+          "body": "Put the cable into a clip beside the place you use it."
         },
         {
-          "title": "Keep captions inside the safe zone",
-          "body": "Let the editor time captions from your script, then slow down any line that changes too fast. Keep text in the central safe zone so platform buttons and progress bars do not cover it."
+          "title": "Next four seconds",
+          "body": "Pull the connector forward and let go. Keep the shot steady."
         },
         {
-          "title": "Mix sound, then check muted playback",
-          "body": "Adjust the audio mix so music sits under any spoken line, and add a simple transition only where a cut feels abrupt. Preview with sound on, then play it once with your phone muted to test the captions alone. For the narration-and-music pass itself, the [video voice editing](/video-voice-editing/) guide walks the checks in the same browser."
+          "title": "Last four seconds",
+          "body": "Show where it stops. Check the whole sequence on mute, then use the [video voice editing](/video-voice-editing/) guide if the sound needs work."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Preview, export, and browser limits",
-      "body": "Once the page has loaded, editing, previewing, saving, and rendering run on your own device, even with the network blocked. Your script and clips stay local; read [how browser storage works](/privacy/) if you want the details.",
+      "title": "What should I keep before I export?",
+      "body": "Keep the original script, media files and a copy of the finished faceless video. The working draft can remember scene settings in this browser but leaves out the actual media. Read [how browser storage works](/privacy/) before relying on it.",
       "items": [
         {
-          "title": "Preview before you render",
-          "body": "Play the cut with picture and sound together to catch rushed lines, covered captions, or a loud music bed before you render."
+          "title": "Check the cut",
+          "body": "Watch the preview through once. Look for a caption that disappears before you finish reading."
         },
         {
-          "title": "Download real MP4 or WebM",
-          "body": "Browser support for MP4 and WebM depends on the codecs inside each container, as [MDN’s media format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains. The editor checks support first and labels the actual file format."
+          "title": "Confirm the format",
+          "body": "The file can be WebM or MP4, depending on the browser and export path. See [MDN’s media format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) for the difference between a container and its codecs."
         },
         {
-          "title": "Use a lighter phone export",
-          "body": "On a mobile browser, choose a lower resolution for a smaller file that still fits your frame. Watch real rendering progress, or cancel if you need to adjust a scene."
+          "title": "Start small",
+          "body": "Test the shorter cut at 720p before committing to a longer export on a phone."
         },
         {
-          "title": "Keep the draft on failure",
-          "body": "If your device lacks a supported audio-and-video combination, the editor keeps your project and explains why instead of falling back to a cloud service or showing a fake success screen."
+          "title": "Leave the tab open",
+          "body": "If an export fails, keep the edit open while checking your connection and the input files."
         },
         {
-          "title": "Reopen the downloaded file",
-          "body": "Check the exported video in a separate player for non-blank frames, exact duration, pixel dimensions, readable captions, and audible music. If a file plays wrong, [report the result](/contact/) with your browser version."
+          "title": "Play the saved copy",
+          "body": "If your faceless video behaves differently in a separate player, [report the result](/contact/) with the browser, file type and point where the problem begins."
         }
       ]
     },
     {
       "id": "shoot-for-the-cut",
-      "title": "Film footage that edits cleanly",
-      "body": "Good faceless footage gives you room to cut. A few habits while recording make each scene easy to swap without reshooting the whole video.",
+      "title": "Make a faceless video someone can follow with the sound off",
+      "body": "A good first project takes six seconds. Show someone where to put a cup, then which way to turn its handle. The camera can stay in one place, and the viewer can tell immediately whether the instruction worked. Use the same two shots to test framing, timing, captions and sound before spending an hour on a longer edit.",
       "items": [
         {
-          "title": "Record the ending first",
-          "body": "Capture a steady shot of the completed dish, repaired device, or clean desk before taking anything apart. That shot gives your opening scene a clear promise."
+          "title": "Decide what the last frame should prove",
+          "body": "Put a mug on a plain table with the handle facing the camera. Make a quick recording or take a photograph. Now turn the handle away. If you can tell the difference between those two pictures on a small screen, you have a clear result for your faceless video. If both views look alike, raise the camera until the outline of the handle separates from the rim."
         },
         {
-          "title": "Hold still at both ends",
-          "body": "Leave two quiet seconds before and after each hand movement, giving you room to trim a cut or place a simple transition."
+          "title": "Write two captions that do different jobs",
+          "body": "Try a first paragraph that says “Set the mug here.” Leave one empty line and write “Turn the handle toward you.” Select Split into scenes. The first shot establishes a position. The second changes it. A line break without an empty line keeps the instructions together in one scene. If the editor shows one entry instead of two, check the space between paragraphs before changing any other setting."
         },
         {
-          "title": "Frame away from captions",
-          "body": "Keep the main action in the upper or middle part of the frame, leaving uncluttered space near the bottom for subtitles and platform controls."
+          "title": "Fit the action into one breath",
+          "body": "Before bringing in any media, read the two instructions while someone moves the cup. If they are still reaching for it when the second line starts, put the mug a little closer or allow another second for the first action. This quick rehearsal gives your faceless video a starting pace that a viewer can actually follow. Make a note of when the hand first touches the handle."
         },
         {
-          "title": "Lock light and camera position",
-          "body": "Mount your phone on a stand and avoid moving the lamp mid-take, so two clips in the same scene do not jump in brightness or scale."
+          "title": "Set a useful pace",
+          "body": "In a fresh faceless video project, those short paragraphs start at three seconds each. Try two seconds for placing the mug and four for the turn. The total stays at six seconds. The extra second belongs to the second shot because the viewer needs time to see both the movement and the final position. Play it straight through without pausing. Trim only the waiting time after the action is clear."
+        },
+        {
+          "title": "Leave room for text in the picture",
+          "body": "With an imported picture, the editor places the caption in the lower part of the frame. Keep the handle above that area. In a faceless video about a repair, move the tool or the joint into the same clear space. Check the preview with the longest caption in place. A short opening line can fit comfortably while the explanation that follows covers the very detail you meant to show."
+        },
+        {
+          "title": "Keep a clear point of reference",
+          "body": "Give the mug a place to land. The edge of a coaster or a folded napkin is easy to recognize in both shots. If the first caption says “here” but the whole table looks the same, the viewer has to guess. Add a visible target to the picture. A faceless video often needs fewer explanatory words when one object stays still throughout the action."
+        },
+        {
+          "title": "Match each photo to a scene",
+          "body": "Select both photographs with Choose files. Open the first scene and check Visual for this scene. Check the second one too. The editor can fill empty positions in sequence, but file order is a poor substitute for watching the result. If the mug turns before you set it down, choose the correct photo for each scene. You can leave the caption timing alone."
+        },
+        {
+          "title": "Use one continuous recording across a cut",
+          "body": "A single six-second recording can supply both shots of a faceless video. Assign the same file to each scene. Leave the first Clip start offset at zero. Set the second to two seconds so it picks up where the first scene ends. Watch the hand at the join. If it jumps back to the start of the table, check the second offset before filming again."
+        },
+        {
+          "title": "Separate picture time from reading time",
+          "body": "Clip start offset chooses a point in the source recording. Caption starts at controls when the writing appears within the scene. To let viewers look at the mug first, delay the second caption by half a second while keeping the source offset at two seconds. The movement should stay continuous. If the caption vanishes entirely, make sure its start is earlier than the end of that scene."
+        },
+        {
+          "title": "Pick a shape for the final destination",
+          "body": "Use 9:16 for a tall faceless video, 1:1 for a square and 16:9 for a wide frame. In a 720p test those choices gave canvases of 720 by 1280, 720 by 720 and 1280 by 720. Changing the frame can crop the sides or top of the source. Check the handle at both the beginning and the end, particularly on a still image with gentle movement."
+        },
+        {
+          "title": "Make a first cut without a camera",
+          "body": "If the recording is not ready, leave the visual on Generated motion graphic. The words appear over an abstract moving background. Use this version to test the order of the instructions. It can also be the final look for a short quote or original text story. For a faceless video about which way the handle should turn, a picture of the result will still help more than another sentence."
+        },
+        {
+          "title": "Test the words on a phone",
+          "body": "Play the faceless video at the size a viewer will see. Read each caption once without stopping. A long sentence can move onto another page within a single scene. If the important direction arrives on the last page, replace the sentence with a shorter instruction or split the action into its own scene. Give numbers, measurements and unfamiliar names an extra moment to register."
+        },
+        {
+          "title": "Place a recording on the right track",
+          "body": "Choose a short recording of yourself reading the two lines. Open the audio options after importing it. The first audio file can appear under Music track even if its filename says voice. Clear that assignment and choose the file for narration. Otherwise your voice can repeat or play twice. Listen beyond the last spoken word. Silence there is a useful check that the recording has been assigned correctly."
+        },
+        {
+          "title": "Choose a full take or separate lines",
+          "body": "For a faceless video with a continuous explanation, one narration file keeps the pauses you recorded. Adjust the length of each picture to meet the next phrase. For separate takes, use the narration selector inside the relevant scene. Leave the full narration track empty while trying that approach. If two versions of a sentence overlap, look for the same file in both places before recording a replacement."
+        },
+        {
+          "title": "Check sound already in the footage",
+          "body": "A camera clip can carry its own audio. Play the scene with the other tracks cleared to hear what the microphone picked up. If background chatter competes with the explanation, use a silent source or replace that shot with a still. For a faceless video recorded at home, listen for a name, a notification or a conversation you would prefer to keep private."
+        },
+        {
+          "title": "Run a last check for personal details",
+          "body": "Pause on the shiniest surface in each shot. A kettle, black phone screen or window can show a face even when nobody stood in front of the camera. For a screen recording, inspect the tabs, account menu and address bar. A faceless video can still reveal who made it. Replace the source with a clean take when you find more information than you intended to share."
+        },
+        {
+          "title": "Export a short test and play it elsewhere",
+          "body": "Select Export video and wait for a download link with the file type. Save it and open the file outside the editor. A six-second portrait test in Chrome produced a 720 by 1280 WebM. Check the start, the cut at two seconds and the last frame. If your final destination requires MP4, confirm that before recording a whole series. Changing the filename alone will not convert the video."
+        },
+        {
+          "title": "Compare the result against the original aim",
+          "body": "Show the faceless video to someone without telling them what to do. Ask them to place a mug and turn it as shown. If they put it in the right place but point the handle the other way, check the camera angle and the words “toward you.” A useful correction might be as small as filming from the viewer's side of the table. Try that before adding a longer explanation."
+        },
+        {
+          "title": "Adapt the lesson for a screen recording",
+          "body": "Replace the coaster with a button and the handle with the result of a click. Keep the pointer still for a moment before selecting the button. Hold the new view long enough to read its heading. In the example above, the change to Scenes (2) is the proof that the split worked. Your own faceless video can use a date, a changed setting or a new item in a list as the final check."
+        },
+        {
+          "title": "Compare two versions before replacing the file",
+          "body": "Save the first cut with a name that records the timing, such as mug-two-four. Try three seconds per shot, save that version separately and watch both without sound. Ask which one leaves enough time to follow the last movement. Keep the better cut even if the other version took longer to make. The best pace for a faceless video comes from the task, and the same total runtime can support very different rhythms."
+        },
+        {
+          "title": "Keep an edit you can rebuild",
+          "body": "Put the script, original media and final download in one folder. Write down the scene lengths and the two-second offset you used. Reopening the editor on the same device can bring back the text and scene settings without the audio and pictures. Choose the original files again and check each assignment. Keep your first successful faceless video as a reference while you make another version."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Cut your first scene",
-      "body": "Paste your lines above and give each one a shot. [Make a video](/#editor)"
+      "title": "Ready for your own first cut?",
+      "body": "Use Add your script below to return to the editor. Try a quick cut before starting the full project. Keep the first draft short enough to check from beginning to end."
     }
   ],
   "faq": [
     {
       "question": "Does Faceless Video generate footage or voices?",
-      "answer": "No. It turns the script you paste into editable scenes, not synthetic footage, stock clips, or spoken audio. You bring your own images, video clips, narration, and music, then assemble and caption them here, so the pacing and final wording stay under your control."
+      "answer": "The editor builds scenes and captions from your words. Use its abstract backgrounds or add your own pictures, clips and recorded voice. It does not create a spoken performance from a script."
     },
     {
-      "question": "Can I publish my faceless video directly to YouTube or TikTok?",
-      "answer": "No. You download the finished file and upload it to each platform yourself. Faceless Video never connects to social accounts, schedules posts, or publishes on your behalf. Before posting, check the platform’s rules on licensed music and label any altered or synthetic media you added elsewhere."
+      "question": "Can I publish directly to YouTube?",
+      "answer": "Download the finished file and check it in another player. Upload it separately through your own channel."
     },
     {
       "question": "Why did my download come out as WebM instead of MP4?",
-      "answer": "The editor saves the container your browser can encode reliably on that device. [MDN’s MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains how browsers check support for a specific media type before recording. Both MP4 and WebM play with sound in modern players; reopen your download in a separate player to confirm it works before uploading."
+      "answer": "The export depends on the encoder and browser. [MDN’s MediaRecorder reference](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains one way recording support is checked. Confirm playback on the device you plan to use."
     },
     {
-      "question": "Can I use copyrighted music or movie clips?",
-      "answer": "Only when you own the material or hold permission that covers your use. Importing a track or clip into the editor does not clear its rights, and a social platform can still mute or remove your post. Use your own recordings, bundled original graphics, or media whose license permits your project, as required by our [terms of use](/terms/)."
+      "question": "What can I put in my faceless video?",
+      "answer": "Use material you made or have permission to include. Check the [terms of use](/terms/) before sharing the result."
     },
     {
-      "question": "Can I make a video longer than twenty seconds?",
-      "answer": "Yes. Twenty seconds is just the worked example on this page, not a cap on your project. Scene durations are adjustable, so you can build a quick vertical clip or a longer landscape lesson. Longer videos use more device memory and take longer to render, so test a short section first on an older phone."
+      "question": "Can I make a longer video?",
+      "answer": "Yes. Start with a short export that uses your actual source format and device. Check it before adding the rest of the scenes."
     },
     {
       "question": "Who runs Faceless Video?",
-      "answer": "Faceless Video is an independent site run by its owner, made for creators who want to turn a written script into a finished short video while keeping control of their footage. It is not affiliated with Faceless.video or any other similarly named service."
+      "answer": "This is an independent site. It has no affiliation with Faceless.video or other similarly named services."
     }
   ],
   "schema": {

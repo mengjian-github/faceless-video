@@ -2,23 +2,61 @@
   "title": "Reddit Story Video Maker — Free, Faceless, No Watermark",
   "description": "Paste a Reddit story, split it into scenes, add background visuals and captions, and export a faceless 9:16 MP4 or WebM. Free, no sign-up, no watermark.",
   "h1": "Reddit Story Video Maker",
-  "heroText": "Paste a Reddit story — it becomes editable, captioned 9:16 scenes. Free, no sign-up, no watermark: your story and files never leave the browser.",
+  "heroText": "Make a Reddit story video from text you wrote or have permission to use. Paste the words into the editor, leave a blank line between story beats and choose Split into scenes. Add your own voice or make a version that works on mute. Save your text before trying the example, since it can replace what is in the script box.",
   "ctas": [],
   "sections": [
     {
       "id": "what-it-is",
-      "title": "What a Reddit story video is",
-      "body": "A Reddit story video is the story text split into scenes, each scene with background visuals and captions, exported in the 9:16 vertical aspect ratio for phones. The editor on this page does exactly that: it runs free in your browser with no sign-up and no watermark, and your story, images and audio stay on your device. Paste your story below — it becomes editable, captioned 9:16 scenes without touching a timeline."
+      "title": "What makes a story worth turning into a video?",
+      "body": "A good Reddit story video gives someone a reason to stay for the answer. Start with a detail that seems out of place. Show what the narrator thought it meant, then reveal what actually happened. The pictures can be simple. If a viewer remembers the background but misses the turning point, the edit needs another pass.",
+      "items": [
+        {
+          "title": "Pick one question",
+          "body": "Imagine a library book that comes back every Friday with a new paper star inside. The librarian never sees who leaves it. The question is easy to picture and easy to remember. Put that detail on the first screen. You can explain the return box and the closing shift later, once the viewer has a reason to care."
+        },
+        {
+          "title": "Choose the perspective",
+          "body": "A librarian notices dates, stamps and the state of a book cover. A child notices the different colors of the stars. Pick one person to tell the story. Keep the details that person could realistically know. If the explanation came later, make that clear before switching from a guess to an answer."
+        },
+        {
+          "title": "Protect the people involved",
+          "body": "For a Reddit story video based on a real event, check permission before adapting another person's words. Leave out usernames, private messages and details that identify someone by accident. A rare job, a small town and an exact date together can reveal more than a first name. A fictional exercise is a useful way to learn the editor before working on a sensitive account."
+        }
+      ]
     },
     {
       "id": "editor-reddit",
-      "title": "The editor, preset for Reddit stories",
-      "body": "The editor below is already set for the job: 9:16 vertical, captioned scenes built from your pasted text. It stays visible as you scroll, on a phone as well as on desktop, so you can keep your story in it while you read the answers underneath."
+      "title": "Turn paragraphs into scenes",
+      "body": "The editor starts with the text you give it. Bring a prepared story in plain text. A link to a post stays a link in the script box. If you want to tell the story in your own words, make those choices before splitting the script.",
+      "items": [
+        {
+          "title": "Break on a change of thought",
+          "body": "In a Reddit story video, a scene can be a discovery, a decision or a reply. Leave an empty line between two beats. A single line break within one paragraph keeps both sentences together. Select Split into scenes and compare the number of entries with the beats you intended."
+        },
+        {
+          "title": "Keep a safe copy",
+          "body": "Save the original text outside the editor. After a split, you can open a numbered scene and edit Caption text directly. A new split builds a fresh sequence from the script, which can replace scene changes you made earlier. Make large structural edits before spending time on individual pictures and timing."
+        },
+        {
+          "title": "Check the frame",
+          "body": "A tall 9:16 canvas is a practical place to start for a phone. Check the ratio after splitting, particularly if the browser has an earlier draft. The same editor can also use a square or wide frame. Set the shape before you decide how to crop photos or where to place a folded star on a page."
+        }
+      ]
     },
     {
       "id": "try-the-preset",
-      "title": "Load the example script, then paste your own",
-      "body": "You can load a built-in original example story first, to see what the output looks like before you commit anything. Loading it is a separate, explicit action and never overwrites a draft you already have. Then paste your own Reddit story text: the editor splits it on paragraph boundaries, keeps your original words, and returns ordered, editable scenes — one caption per scene, straight from your text.",
+      "title": "Try an example without losing your story",
+      "body": "On a fresh page, Try a sample loads a four-scene explanation about ice. Use it to practice timing and preview controls. It does not fetch a post, supply an account or record a voice. Loading it with text already in the unsplit box can replace that text. If your Reddit story video is in progress, copy the script somewhere safe first.",
+      "items": [
+        {
+          "title": "If the story has already been split",
+          "body": "Use the existing scene controls for a trial run. Note the duration of the first scene, play through it and put it back the way it was after the test. Keep a copy before using the editor reset. A separate browser tab on the same device can share local storage with the original tab."
+        },
+        {
+          "title": "If you are starting from a blank page",
+          "body": "Load the practice script, inspect the four scene entries and press Play preview. Check which sentence is on screen when the first picture changes. Clear the practice project when you are done. Paste only the text you want the viewer to read, without the post title, voting numbers or a username copied by mistake."
+        }
+      ],
       "table": {
         "caption": "What the editor does with your story",
         "columns": [
@@ -29,19 +67,19 @@
           {
             "cells": [
               "Load the built-in example",
-              "A look at the output before you commit anything — a separate, explicit action that never overwrites a draft."
+              "Four practice scenes about ice. Save your own script first. Loading the example can replace unsplit text."
             ]
           },
           {
             "cells": [
               "Paste your own story text",
-              "Ordered, editable scenes, split on paragraph boundaries, your original words kept."
+              "Choose Split into scenes to make one scene per paragraph separated by a blank line."
             ]
           },
           {
             "cells": [
               "Read each scene",
-              "One caption per scene, straight from your text."
+              "Caption text starts from the script. A long caption can appear on more than one screen within a scene."
             ]
           }
         ]
@@ -49,55 +87,125 @@
     },
     {
       "id": "shape-the-scenes",
-      "title": "Shape the scenes",
-      "body": "The automatic split is a starting point, not a final cut. Make it yours scene by scene.",
+      "title": "A twenty-second Reddit story video you can build",
+      "body": "The following story is fictional. Use the five quoted lines as five separate paragraphs. After the split, try scene lengths of three, four, four, four and five seconds. Each entry takes a duration in seconds. Watch the total reach twenty seconds, then check the join at the end of each thought.",
       "items": [
         {
-          "title": "Split or merge",
-          "body": "Split a crowded paragraph into two scenes, or merge two short ones, until each caption reads as one beat of the story."
+          "title": "Opening, three seconds",
+          "body": "“Every Friday our library got a paper star.” Show the star on a closed book. Leave the rest of the desk plain. The line promises a pattern, so let the next picture tell the viewer what made it unusual. If the word Friday is hard to read before the cut, shorten the sentence or add time here."
         },
         {
-          "title": "Reorder and time",
-          "body": "Reorder scenes by dragging or with the keyboard, and set each scene's duration to the pace you want."
+          "title": "Discovery, four seconds",
+          "body": "“It was always inside the same green book.” Open the cover and show the corner where the star sits. Keep the book title out of frame if it would distract from the color. In a Reddit story video the second image is a chance to prove that the first line meant something specific."
         },
         {
-          "title": "Draft saves itself",
-          "body": "The draft saves locally as you work, so a reload brings it back where you left it."
+          "title": "A wrong guess, four seconds",
+          "body": "“I thought someone was marking their favorite page.” Put the paper star beside a plain bookmark. Let the viewer share the narrator's guess. There is no need for an extra sentence asking what the audience thinks. The two objects make the question clear."
+        },
+        {
+          "title": "A change, four seconds",
+          "body": "“Then a little envelope fell out.” Move from a wide view of the open book to the corner of the envelope. Keep its writing out of view until the next scene. A readable answer in this picture would give away the ending even if the caption arrived later."
+        },
+        {
+          "title": "The answer, five seconds",
+          "body": "“Each star was a thank-you for another reading lesson.” Show the stars collected together and leave enough time for the final line. A quiet moment after the last word lets the answer settle. In a very short Reddit story video this pause can matter more than an extra transition."
+        },
+        {
+          "title": "Check the timing",
+          "body": "The second scene should begin at three seconds, the third at seven, the fourth at eleven and the last at fifteen. If the answer appears at eleven, check the picture assignment before changing any durations. The wrong photograph can make an otherwise accurate edit feel four seconds early."
+        },
+        {
+          "title": "Try a shorter version",
+          "body": "Remove the guess and see how the story plays in sixteen seconds. The question and answer survive. The narrator loses a little personality. Watch both cuts once and decide whether those four seconds explain something you want the viewer to feel. Keep the chosen script with its timing notes."
+        },
+        {
+          "title": "Adapt the structure",
+          "body": "Use a different object for your own Reddit story video. A missing spoon, an unexplained light or a spare key could each start a story. Write the answer first, then decide which clue belongs on the first screen and which one would reveal too much too early."
+        },
+        {
+          "title": "Check the final wording",
+          "body": "Read the whole account as a message to one person. If an explanation sounds borrowed from a headline, replace it with a detail the narrator actually noticed. Keep any invented version clearly identified as fiction when sharing it. Readers should be able to distinguish an exercise from a real post."
         }
       ]
     },
     {
       "id": "backgrounds-and-voice",
-      "title": "Background visuals and voice",
-      "body": "Batch-import your own images, clips, narration and music in one go, then assign them per scene and swap any of them later without redoing the rest. Where a scene has no visual of yours, the bundled original graphics fill the gap. Narration is your own recorded voice — the tool adds no auto-generated speech."
+      "title": "Choose a background and a voice",
+      "body": "A text-led Reddit story video can work against the editor's moving background. The words carry the scene, and the abstract shapes give the eye a little movement. Add a photograph where the picture explains a clue. A change of color or camera angle on every sentence can make a short story harder to follow.",
+      "items": [
+        {
+          "title": "Use a small set of pictures",
+          "body": "Photograph a book, a paper star and an envelope you made for the exercise. Select them together with Choose files. Open each scene and check Visual for this scene. You can use the same picture twice when you want the viewer to notice a new caption before the next change of shot."
+        },
+        {
+          "title": "Check what a clip reveals",
+          "body": "If one recording spans two scenes, assign it to both and set Clip start offset on the second scene. A close-up that starts too late can show the open envelope before the narrator finds it. Check signs, reflections and any names in the background before using a recording of a real place."
+        },
+        {
+          "title": "Add one continuous reading",
+          "body": "Record your own voice outside the editor. Import the file, open the audio settings and inspect Music track. The first sound file can land there and repeat. Clear it from that slot and select it on Narration track. Play past the last line and listen for the opening sentence starting over."
+        },
+        {
+          "title": "Record separate replies",
+          "body": "For a Reddit story video built around a conversation, use one recording per scene if that makes retakes easier. Use the narration selector in each scene and leave the overall voice assignment clear. If someone sounds doubled, check both the global and scene assignments and any audio already in the footage."
+        }
+      ]
     },
     {
       "id": "captions-and-export",
-      "title": "Caption every scene from your text",
-      "body": "Caption timing follows the script and stays adjustable per scene — there is no auto transcription, because the captions are your story's own lines. In the 9:16 preview, check the safe zones, the cuts between scenes, and the audio mix of your narration over the music. Export returns MP4 or WebM depending on what your browser actually supports; open the finished file in a separate player to verify it plays, sounds and reads the way you previewed it."
+      "title": "Give a phone viewer time to read",
+      "body": "Your captions come from the words you paste. They remain separate from the imported sound, so a change to your recording will not rewrite the caption. Compare the two whenever you cut a phrase or make a new take. Read the whole Reddit story video with the sound off before saving a final version.",
+      "items": [
+        {
+          "title": "Keep each screen short",
+          "body": "A long block of writing can move through several pages inside one scene. If the question and answer both appear there, the answer may arrive before the reader is ready. Give the turning point its own scene. Check the longest line in the smallest view you expect anyone to use."
+        },
+        {
+          "title": "Choose the right timing control",
+          "body": "Change the scene duration to move the next picture. Adjust Caption starts at to let viewers notice something before reading about it. A caption set to begin after its scene ends will never get a useful moment on screen. Make a short preview after every change to a reveal."
+        },
+        {
+          "title": "Save and reopen a real file",
+          "body": "Choose Export video and wait for the download link. Your browser may produce WebM or MP4. Play the saved Reddit story video in a separate player. Check the duration and the order of the pictures. Make sure a voice you added can be heard and that the final words remain visible long enough."
+        }
+      ]
     },
     {
       "id": "make-yours",
-      "title": "Make your first story video",
-      "body": "The editor at the top of this page is ready for your story. Paste it, shape the scenes, and export your first faceless Reddit story video now. If you start from photos and a recorded voice track instead, the [faceless YouTube Shorts](/youtube-shorts/) guide takes that route. And if the open question is which app to trust with your recorded narration and the audio mix, the [video voice editing](/video-voice-editing/) guide runs the four checks that answer it."
+      "title": "Put the story through a last listening test",
+      "body": "Ask a new viewer three questions after one pass. Which object kept coming back? What did the narrator think it meant? What was the real reason? If the answers are unclear, repair the picture or line that carried the missing information. Start with that single change and watch again before adding more scenes.",
+      "items": [
+        {
+          "title": "Keep the material together",
+          "body": "A browser draft can retain the text and scene settings without the actual media files. Keep the originals, your recording and the final Reddit story video together. After reopening, select your media again and check every cue before exporting a revision."
+        },
+        {
+          "title": "Compare a photo-led version",
+          "body": "When the picture tells the story with only a few spoken lines, the [faceless YouTube Shorts](/youtube-shorts/) guide shows a three-photo approach. Use the [video voice editing](/video-voice-editing/) checklist if the problem is getting the narration to sit clearly over the background."
+        },
+        {
+          "title": "Finish with an honest description",
+          "body": "A fictional Reddit story video should be described as a fictional exercise. For an adaptation, check the permission you obtained and any credit the source requested. Remove private details from the title and cover as well as the video itself. Upload the file separately when you are satisfied with the result."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is this an AI Reddit story video generator?",
-      "answer": "The scene split is automatic text segmentation of the story you paste — not a chatbot — and the voice is your own recording, with no generated speech. Most AI Reddit story video generators require an account and generate the speech for you; this one works without sign-up and keeps the voice yours."
+      "question": "Can I paste a Reddit link and have it narrated?",
+      "answer": "Paste text you can use. The editor splits paragraphs into scenes. It does not retrieve a post or speak it for you."
     },
     {
-      "question": "Can I work offline?",
-      "answer": "Yes, after the page's first load: everything runs in your browser, so you can keep editing and exporting with the network off."
+      "question": "Do I need a video background?",
+      "answer": "No. You can use the built-in graphic and captions alone or add media from your device."
     },
     {
-      "question": "Where do my projects live?",
-      "answer": "Locally, in your browser's storage on your device — there is no server copy and no upload of your story or media."
+      "question": "Is the sample safe to load over an unsplit script?",
+      "answer": "Save a separate copy first. Try a sample can replace text in the script box with the practice material."
     },
     {
-      "question": "How is this different from the photo-based Short guide?",
-      "answer": "It starts from text instead of photos: the same editor, preset so a pasted Reddit story becomes the captioned scenes."
+      "question": "Can I continue on another device?",
+      "answer": "Keep the source files and timing notes. The working draft in one browser is not a complete media package you can reopen elsewhere."
     }
   ]
 }
