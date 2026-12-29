@@ -204,13 +204,35 @@ export async function processPaymentEvent({ event, body, env, source = "direct",
     validatePrice(order, price);
     requireField(Number.isInteger(periodEnd) && periodEnd > 0, "period_end_required");
     const deleted = event.type === "customer.subscription.deleted";
-    const active = ["active", "trialing"].includes(object.status) && !deleted;
-    const next = deleted ? "canceled" : active ? "active" : ["past_due", "unpaid", "incomplete_expired"].includes(object.status) ? "canceled" : order.status;
+    const status = text(object.status);
+    // A subscription status alone is not a payment: the paid active
+    // entitlement is granted only when the order already carries a settled
+    // checkout (order.status === "active", verified as payment_status=paid
+    // against the order's amount) or the event itself carries the paid first
+    // invoice for the order's exact amount and currency. A trialing status is
+    // not a payment either: it is preserved separately as an unpaid row that
+    // grants no tier and no access.
+    const invoice = object.latest_invoice && typeof object.latest_invoice === "object" ? object.latest_invoice : null;
+    const invoicePaid = invoice !== null && invoice.status === "paid"
+      && Number(invoice.amount_paid) === order.amount
+      && (!invoice.currency || String(invoice.currency).toLowerCase() === order.currency);
+    const paidActive = !deleted && status === "active" && (order.status === "active" || invoicePaid);
+    const trial = !deleted && status === "trialing" && !paidActive;
+    const lapsing = ["past_due", "unpaid", "incomplete_expired"].includes(status);
+    const next = deleted ? "canceled" : paidActive ? "active" : lapsing ? "canceled" : order.status;
     const stale = event.created < order.event_created || order.status === "refunded";
     if (!stale) {
       statements.push(db.prepare(`UPDATE payment_orders SET subscription=?2,status=?3,period_end=?4,event_created=?5,updated_at=datetime('now')
         WHERE local_order=?1 AND event_created<=?5 AND status<>'refunded'`).bind(order.local_order, id(object), next, periodEnd, event.created));
-      statements.push(billingStatement(db, order, next, periodEnd, id(object.customer)));
+      if (paidActive || deleted || lapsing) {
+        statements.push(billingStatement(db, order, next, periodEnd, id(object.customer)));
+      } else if (trial) {
+        statements.push(billingStatement(db, order, "trialing", periodEnd, id(object.customer)));
+      }
+      // An active status with no verified payment behind it touches neither
+      // the entitlement nor the order status: the order keeps its own status
+      // and only records the subscription and period, so a later settled
+      // checkout event still grants exactly once.
     }
   } else if (event.type === "charge.refunded") {
     requireField(id(object), "provider_reference_required");

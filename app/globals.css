@@ -101,6 +101,9 @@ main :is(h2,h3){max-inline-size:var(--ss-lead)}
 .pricing .offers article>h3{grid-row:1;grid-column:1;align-self:start;font-size:clamp(20px,2.15vw,24px);line-height:1.23;text-wrap:balance}
 .pricing .offers article>.recommended{position:absolute;inset-inline-end:16px;inset-block-start:0;translate:0 -50%;max-width:calc(100% - 32px)}
 .pricing .offers article>p{grid-row:2;grid-column:1/-1}
+/* Price and its description read as separate runs: the 40px price line must not set a 64px line box over the 14px description lines. */
+.pricing .offers article>p strong{display:block;line-height:1.1}
+.pricing .offers article>p .ss-small{display:block;line-height:1.5}
 .pricing .offers article>:is(.ss-primary,b){grid-row:3;grid-column:1/-1;align-self:stretch}
 .pricing .offers article>b{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:48rem){

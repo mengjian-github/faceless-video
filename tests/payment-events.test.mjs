@@ -250,6 +250,145 @@ test("a foreign project on the session is refused", async () => {
   assert.equal(accountRow(sqlite), null);
 });
 
+function subscriptionEvent(id, { type = "customer.subscription.updated", created = 5000, status = "active", object = {} } = {}) {
+  return {
+    id,
+    type,
+    created,
+    livemode: false,
+    data: {
+      object: {
+        id: "sub_1",
+        object: "subscription",
+        customer: "cus_1",
+        status,
+        current_period_end: 1750000000,
+        items: { data: [{ price: { id: PRICE, product: PRODUCT, currency: "usd", unit_amount: 900 } }] },
+        metadata: { shipsite_project_id: PROJECT, shipsite_local_order: ORDER, shipsite_tier_id: "creator" },
+        ...object,
+      },
+    },
+  };
+}
+
+test("a subscription activation on status alone grants no entitlement", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliver(db, subscriptionEvent("evt_sub_unpaid_active"));
+  assert.equal(response.status, 200);
+  // No billing row, no revenue: an `active` status is not a payment.
+  assert.equal(accountRow(sqlite), null);
+  assert.deepEqual(analytics(sqlite), []);
+  // The provider references and period are recorded; the order keeps its own
+  // status so a later settled checkout still grants exactly once.
+  assert.equal(orderRow(sqlite).status, "pending");
+  assert.equal(orderRow(sqlite).subscription, "sub_1");
+  assert.equal(orderRow(sqlite).period_end, 1750000000);
+});
+
+test("a later settled checkout after an unverified subscription update grants exactly once", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  await deliver(db, subscriptionEvent("evt_sub_before_checkout", { created: 500 }));
+  assert.equal(accountRow(sqlite), null);
+  const response = await deliver(db, sessionEvent("evt_paid_after_sub"));
+  assert.equal(response.status, 200);
+  assert.equal(accountRow(sqlite).status, "active");
+  assert.equal(accountRow(sqlite).paid, 1);
+  assert.equal(accountRow(sqlite).tier, "creator");
+  assert.equal(analytics(sqlite).length, 1);
+});
+
+test("a trialing subscription is preserved as an unpaid row that grants nothing", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliver(db, subscriptionEvent("evt_sub_trial", { status: "trialing" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(accountRow(sqlite), { account: ACCOUNT, customer: "cus_1", subscription: null, tier: "free", paid: 0, period_end: 1750000000, status: "trialing", email: null, updated_at: accountRow(sqlite).updated_at });
+  assert.equal(orderRow(sqlite).status, "pending");
+  assert.equal(orderRow(sqlite).subscription, "sub_1");
+  assert.deepEqual(analytics(sqlite), []);
+});
+
+test("an active subscription carrying the paid first invoice for the order's amount grants the entitlement", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  const response = await deliver(db, subscriptionEvent("evt_sub_invoice_paid", {
+    object: { latest_invoice: { id: "in_first", object: "invoice", status: "paid", amount_paid: 700, currency: "usd" } },
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(accountRow(sqlite).status, "active");
+  assert.equal(accountRow(sqlite).paid, 1);
+  assert.equal(accountRow(sqlite).tier, "creator");
+  assert.equal(orderRow(sqlite).status, "active");
+  // The subscription branch records no purchase revenue of its own; the
+  // settled checkout event does that.
+  assert.deepEqual(analytics(sqlite), []);
+});
+
+test("a paid invoice in the wrong amount or currency grants nothing through the subscription", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  // A mismatched invoice is not a payment, so it neither grants nor rejects:
+  // the order keeps pending until a verifiable paid invoice or settled checkout.
+  const short = await deliver(db, subscriptionEvent("evt_sub_invoice_short", {
+    object: { latest_invoice: { id: "in_short", object: "invoice", status: "paid", amount_paid: 500, currency: "usd" } },
+  }));
+  assert.equal(short.status, 200);
+  assert.equal(accountRow(sqlite), null);
+  const eur = await deliver(db, subscriptionEvent("evt_sub_invoice_eur", {
+    object: { latest_invoice: { id: "in_eur", object: "invoice", status: "paid", amount_paid: 700, currency: "eur" } },
+  }));
+  assert.equal(eur.status, 200);
+  assert.equal(accountRow(sqlite), null);
+  assert.equal(orderRow(sqlite).status, "pending");
+  assert.deepEqual(analytics(sqlite), []);
+});
+
+test("an active subscription after a settled checkout keeps the paid entitlement without granting twice", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  await deliver(db, sessionEvent("evt_paid_then_sub"));
+  assert.equal(accountRow(sqlite).paid, 1);
+  const response = await deliver(db, subscriptionEvent("evt_sub_reaffirm", { created: 6000 }));
+  assert.equal(response.status, 200);
+  assert.equal(accountRow(sqlite).status, "active");
+  assert.equal(accountRow(sqlite).paid, 1);
+  assert.equal(analytics(sqlite).length, 1);
+});
+
+test("a subscription price that does not match the order is refused and grants nothing", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  await assert.rejects(deliver(db, subscriptionEvent("evt_sub_wrong_price", {
+    object: { items: { data: [{ price: { id: "price_other", product: PRODUCT, currency: "usd", unit_amount: 900 } }] } },
+  })), (error) => error.code === "unexpected_price" && error.status === 403);
+  assert.equal(accountRow(sqlite), null);
+  assert.equal(orderRow(sqlite).status, "pending");
+});
+
+test("a past_due subscription ends a paid entitlement", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  await deliver(db, sessionEvent("evt_paid_then_lapse"));
+  const response = await deliver(db, subscriptionEvent("evt_sub_past_due", { status: "past_due", created: 6000 }));
+  assert.equal(response.status, 200);
+  assert.equal(accountRow(sqlite).status, "canceled");
+  assert.equal(accountRow(sqlite).paid, 0);
+  assert.equal(orderRow(sqlite).status, "canceled");
+});
+
+test("a deleted subscription cancels a paid entitlement", async () => {
+  const { sqlite, db } = openDb();
+  seedOrder(sqlite);
+  await deliver(db, sessionEvent("evt_paid_then_delete"));
+  const response = await deliver(db, subscriptionEvent("evt_sub_deleted", { type: "customer.subscription.deleted", status: "canceled", created: 6000 }));
+  assert.equal(response.status, 200);
+  assert.equal(accountRow(sqlite).status, "canceled");
+  assert.equal(accountRow(sqlite).paid, 0);
+  assert.equal(orderRow(sqlite).status, "canceled");
+});
+
 // Server event writers stamp site_version_id only from the server's own
 // validated SHIPSITE_EVENT_VERSION, never from anything the event carries;
 // absent or invalid, the column stays empty.
