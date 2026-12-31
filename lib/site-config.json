@@ -256,6 +256,17 @@
       "navLabel": "Voice editing",
       "lastModified": "2026-12-24",
       "canonical": "/video-voice-editing/"
+    },
+    {
+      "path": "/training-videos/",
+      "contentKey": "training-videos",
+      "role": "guide",
+      "title": "How to Make Training Videos from Slides and Narration",
+      "description": "Turn a training script into scenes, add your slide exports and recorded narration, mix the audio, then export a training video in your browser.",
+      "index": true,
+      "navLabel": "Training videos",
+      "lastModified": "2026-12-31",
+      "canonical": "/training-videos/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Voice editing",
       "href": "/video-voice-editing/"
+    },
+    {
+      "label": "Training videos",
+      "href": "/training-videos/"
     },
     {
       "label": "Pricing",

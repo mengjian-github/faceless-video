@@ -15,6 +15,7 @@ import YouTubeShortsPage from "./YouTubeShortsPage";
 import AiAnimePage from "./AiAnimePage";
 import RedditStoryVideoPage from "./RedditStoryVideoPage";
 import VideoVoiceEditingPage from "./VideoVoiceEditingPage";
+import TrainingVideosPage from "./TrainingVideosPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/free-ai-anime-video-generator/": AiAnimePage,
   "/reddit-story-video/": RedditStoryVideoPage,
   "/video-voice-editing/": VideoVoiceEditingPage,
+  "/training-videos/": TrainingVideosPage,
 };
 

@@ -1,0 +1,200 @@
+{
+  "title": "How to Make Training Videos from Slides and Narration",
+  "description": "Turn a training script into scenes, add your slide exports and recorded narration, mix the audio, then export a training video in your browser.",
+  "h1": "How to make training videos from slides and your own narration",
+  "heroText": "This editor does not generate footage or spoken audio. If you are working out how to make training videos from material you already have, paste your training script and it splits into numbered scenes you can edit and reorder. You fill those scenes with your own slide exports, screen clips, narration and music, then render in the browser. Bring the deck and a voice recording; the editor lines them up, captions them from your words, balances the sound and hands you a file.",
+  "ctas": [
+    {
+      "label": "Open the editor with your training script",
+      "href": "/#film",
+      "primary": true
+    },
+    {
+      "label": "Work on the narration and music mix",
+      "href": "/video-voice-editing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "A worked example you can paste and edit",
+      "body": "Here is material small enough to check by ear: an internal procedure, raising a purchase request in a finance portal, written as one sentence per slide. Paste it with an empty line between the sentences, then swap in your own procedure. Learning how to make training videos is mostly this loop — one slide, one explanation, one scene you can fix on its own.\n\nOpen the finance portal and choose Requests from the menu on the left.\n\nEnter the supplier, the amount and the cost centre, then attach the quote.\n\nSubmit the request and copy the reference number into your message to the approving manager.",
+      "items": [
+        {
+          "title": "What the split gives you",
+          "body": "Three numbered scenes in the order you pasted them: the menu instruction, the form fields, the submission. If the paste arrives as one block, add the blank lines and split again rather than typing sentences into scenes by hand."
+        },
+        {
+          "title": "What you assign to each scene",
+          "body": "Slide exports named for what they show — the requests menu, the empty request form, the confirmation with its reference — plus your narration file. Name the files before importing so the assignment list reads like the procedure instead of a row of camera-style filenames."
+        },
+        {
+          "title": "Checked output",
+          "body": "Play the download in a player outside the browser. The menu slide should be visible while the first sentence is spoken, the form during the second, the confirmation during the third. Look at the first frame, a middle frame and the last: none should be black. Listen past the final sentence for a stray repeat of the background."
+        },
+        {
+          "title": "Where this example falls short",
+          "body": "A still export cannot show the menu opening or where the cursor travels. If watching the click matters, record the screen for that step and put the clip in that scene. The example also assumes one straight path; a procedure that branches by role needs its own scenes for each branch."
+        }
+      ]
+    },
+    {
+      "id": "step-1-script",
+      "title": "Step 1 — paste the script and correct the scenes",
+      "body": "Open the [editor on the home page](/#film), paste the whole training script into the script box and split it. You get numbered scenes you can reorder, shorten or rewrite. The split follows your paragraphs; it does not understand your procedure, so read every scene before you touch media. That read is the habit that matters most in how to make training videos.\n\nKeep your own copy of the script where you wrote it. The project is saved on this device as you work, which is convenient for continuing tomorrow, but it is not a backup of your writing.\n\nThe rule for a slide-based lesson: one slide's explanation fits one scene. If a scene covers two slides, split the text; if two scenes describe the same screenshot, join the wording.",
+      "items": [
+        {
+          "title": "Cut where the picture changes",
+          "body": "Read the script aloud and mark every point where you would advance the deck. Those marks are your scene boundaries. A sentence describing what the viewer is still looking at belongs with the previous scene."
+        },
+        {
+          "title": "Write captions and set a speakable length",
+          "body": "Scene text becomes the on-screen wording, so shorten long clauses now and keep the labels staff see in the interface. Then adjust each scene's duration to the phrase you will record, leaving room at the end of a step where the viewer has to act."
+        }
+      ]
+    },
+    {
+      "id": "step-2-slides",
+      "title": "Step 2 — bring in your slides and assign them",
+      "body": "Export the deck as images, one per slide, into a single folder. If the clicking is part of the lesson, record your screen while you advance the deck and keep that recording as a clip instead.\n\nUse Choose files and select the whole set in one go — images, the screen clip, the narration and the music can go in together. Then assign one image or clip per scene. Bulk import saves repeated file dialogs; it does not know which slide belongs to which sentence.\n\nCheck every assignment after import. A swapped slide is the most common mistake in this kind of video and it is easy to miss, because the narration still sounds right. Read the scene list top to bottom against your deck order, looking at the picture rather than the filename.",
+      "items": [
+        {
+          "title": "Export slides you can actually read",
+          "body": "Keep the deck's own proportions so nothing is stretched later. If a slide is dense, crop the export to the region you are talking about instead of shrinking a whole table until the field names disappear."
+        },
+        {
+          "title": "When a clip beats an image",
+          "body": "Use a recording where movement carries meaning: a menu opening, a drag, a scroll to a field below the fold. Trim it in your own screen tool first so the clip starts near the action, then reassign that scene alone if the pictures and words disagree."
+        }
+      ]
+    },
+    {
+      "id": "step-3-narration",
+      "title": "Step 3 — record the narration and place it",
+      "body": "Record the voice outside the editor with whatever recorder you already trust, then import the file. Recording your own take is the part of how to make training videos that nothing here does for you.\n\nPlace the recording as one narration track over the whole video, or assign a separate voice file scene by scene. A single track suits a continuous read-through whose timing is already right. Separate files suit a procedure you expect to revise, because a changed step then means re-recording that sentence alone.\n\nAfterwards, look at the Music track slot. An imported audio file can land there, and if your narration sits in both slots you hear it twice, slightly offset, which no level adjustment will clean up. Set that slot to your background file, or to not used as sound for a dry lesson.",
+      "items": [
+        {
+          "title": "Record in the order you will watch",
+          "body": "Read scene by scene and leave a clear pause between steps. Name each take after its step if you record separately; a folder of unnamed takes is where per-scene assignment goes wrong. Keep the original file before you edit anything."
+        },
+        {
+          "title": "Choose the track layout before you record",
+          "body": "If you know a screen is about to be redesigned, record that step as its own file from the start. Turning one read-through into per-scene files later means cutting the recording in your own audio tool."
+        }
+      ]
+    },
+    {
+      "id": "step-4-mix",
+      "title": "Step 4 — balance the sound and read the captions",
+      "body": "Set the narration and music levels with the sliders, then preview with sound on. A bed that feels pleasant alone can sit right on top of a quiet instruction. Lower the music until the consonants in the voice are distinct, and check on a small speaker as well as headphones — a laptop speaker hides bass and exaggerates the middle, where speech lives.\n\nCaptions are the scene text you typed from your script, not an automatic transcript of your recording, so they will not follow an improvisation. Read them against the audio: if you added a phrase while recording or dropped a field name, the caption still says what you wrote. Fix the wording or re-record the sentence.",
+      "items": [
+        {
+          "title": "Preview the joins and the quietest line",
+          "body": "Play from a moment before each scene change so the instruction arrives while the relevant slide is visible. Then find the softest sentence in your take — usually a warning or an aside — and set the bed under that one."
+        },
+        {
+          "title": "Read it with the sound off",
+          "body": "Mute the preview and read the scene text in order. Someone watching in a shared office should still be able to follow the procedure from the wording alone."
+        }
+      ]
+    },
+    {
+      "id": "step-5-export",
+      "title": "Step 5 — frame the lesson, then render and export",
+      "body": "Pick the landscape 16:9 frame for slide-based training; it matches the deck and the screen your staff will watch on. Set the ink and ground colours so the caption reads against your slides — a light caption over a pale screenshot is the usual failure. Adjust the caption wording once more, then check the text safe zone at the edges so nothing is clipped by a player's own controls.\n\nRender, and keep the tab in front while it works. Your script and media are processed in the browser and not uploaded, so the work happens on your machine and the wait depends on that machine. The download is MP4 or WebM depending on what your browser supports; check which container you received before sending it to a learning platform that expects a particular one.\n\nThen open the exported file outside the browser and watch it through. That file, not the preview, is what your staff get.",
+      "items": [
+        {
+          "title": "Contrast that survives a bright room",
+          "body": "Choose caption colours against the busiest slide in the deck, not the title slide. If a screenshot is dense where the text sits, move the wording over the calmest band of the picture rather than adding a heavier colour."
+        },
+        {
+          "title": "Name the download for the procedure",
+          "body": "Rename the file after the procedure and its revision before it goes on your intranet. A folder of browser-named downloads tells nobody which lesson is current."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the result is wrong, find the cause first",
+      "body": "Most faults in how to make training videos from slides come from the assignment, the audio routing, or wording you edited after recording. Change one thing, preview the same moment again, and only then re-render.",
+      "items": [
+        {
+          "title": "The right words over the wrong slide",
+          "body": "Reassign that scene. If scenes are swapped with each other, correct the assignments rather than reordering the scenes, which would move your captions and durations too."
+        },
+        {
+          "title": "The voice is doubled but the music slot is empty",
+          "body": "A screen recording can carry its own microphone audio. Mute or replace that clip, or use a still export for that scene, and listen to the first sentence again."
+        },
+        {
+          "title": "Captions no longer match what is said",
+          "body": "You rewrote scene text after recording. Decide which version is correct: restore the wording, or re-record that sentence. Do not leave both versions in circulation."
+        },
+        {
+          "title": "The render stalls or the file will not open",
+          "body": "Close other tabs and try again; a browser short of memory can abandon a render. If the file opens but will not play in the intended player, check the container you downloaded before blaming the lesson."
+        }
+      ]
+    },
+    {
+      "id": "nearby-questions",
+      "title": "The nearby questions, answered plainly",
+      "body": "People arrive at how to make training videos with different words for the same job. Here is what those phrasings mean in this editor, without stretching what it does.",
+      "items": [
+        {
+          "title": "“Training video maker free”",
+          "body": "There is no account to create and no paid step between you and the download. Script editing, scene reordering, preview, the local draft and a watermark-free file with sound belong to the same free editor. What is not promised is speed or a fixed output resolution: rendering runs on your device, so a modest laptop takes longer than a desktop."
+        },
+        {
+          "title": "“Employee onboarding video”",
+          "body": "Give each step of the procedure its own scene, in the order the new starter will perform them. When a screen changes later, replace that scene's slide and, if the wording changed, its voice file, then export again. The rest of the lesson stays as you already checked it."
+        },
+        {
+          "title": "“How to make a training video without appearing on camera”",
+          "body": "Slides plus narration is the whole picture; nothing asks you to film yourself. If you would rather not use your own voice, bring a recording made by someone who agreed to it. The editor places the file you supply; it does not invent a presenter."
+        }
+      ]
+    },
+    {
+      "id": "routes-onward",
+      "title": "Where to go next",
+      "body": "Three routes, depending on what your material still needs.",
+      "items": [
+        {
+          "title": "Start with your own script",
+          "body": "Open the [home editor](/#film), paste the procedure you already wrote and split it into scenes."
+        },
+        {
+          "title": "The mix is the problem",
+          "body": "If narration and music are fighting each other, work through [video voice editing](/video-voice-editing/) before you render again."
+        },
+        {
+          "title": "The same lesson, vertical",
+          "body": "If one step has to run as a short vertical clip, use the [YouTube Shorts route](/youtube-shorts/) for that excerpt rather than reframing the whole lesson."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I add a quiz or clickable chapters?",
+      "answer": "No. The export is a linear video file that plays straight through in any player. Put questions in the form or document you send alongside it, and write pauses into the script where you want the viewer to act."
+    },
+    {
+      "question": "Can I make the lesson in another language?",
+      "answer": "Paste the script in the language you want on screen and record the narration in it. Nothing here translates your text or dubs your voice, so keep a separate project for each language version."
+    },
+    {
+      "question": "Can a colleague finish my project?",
+      "answer": "The draft lives in the browser on the device that made it. Send the script, the slide exports and the voice files instead; with those, your colleague can rebuild the scenes and reach the same result."
+    },
+    {
+      "question": "How long should one training video be?",
+      "answer": "Long enough to cover one procedure the viewer will perform in one sitting. When the material moves to a second task, make a second video — separate files are easier to update than one long lesson."
+    },
+    {
+      "question": "Can I record on my phone and edit on my laptop?",
+      "answer": "Yes, provided the recording is transferred to the machine doing the editing first. Import reads local files, so the take must be present on that device before you can assign it."
+    }
+  ]
+}
