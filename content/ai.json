@@ -1,0 +1,97 @@
+{
+  "h1": "Free AI Text to Video Online",
+  "heroText": "Paste a script, preview the scenes and download the finished video — unlimited exports, no watermark, no sign-up.",
+  "keyword": "ai text to video free online",
+  "description": "Turn text into a downloadable video in your browser: unlimited exports, no watermark, no sign-up. Honest limits included — captioned scenes, not AI-generated footage.",
+  "sections": [
+    {
+      "id": "preset",
+      "title": "The editor above, and a preset you can rewrite",
+      "body": "The tool at the top of this page is the site's full editor, not a demo shell. The script box starts empty so your own text has an obvious home. Beside it, Try sample loads a real, editable preset: a four-paragraph explainer about the water cycle, starting with “Where does the ice go?” Each blank line becomes one scene, and every word stays editable — rewrite the lines, delete a paragraph, or paste your own script over it.\n\nIf you searched for ai text to video free online, this is the honest version of that promise: your words become timed captions over built-in animated backgrounds, or over photos and clips you import. Nothing renders on a server, no credits are counted, and the export button is not behind an account. Short lines get three seconds each by default, which is a readable pace for captions; you can change every duration. The next section shows exactly what came out when we ran one short script through the editor, so you can compare your own result against a measured file.\n\nThe preset is a complete project, not a screenshot: four scenes with their own timings, the 9:16 frame and an animated background already set, so one press of Play preview shows a finished cut. Change any line and the captions follow your words."
+    },
+    {
+      "id": "measured",
+      "title": "Measured: one script in, one export out",
+      "script": "Split the script.\n\nCheck both scenes.",
+      "demo": {
+        "src": "/cut.webm",
+        "poster": "/scene5.jpg",
+        "label": "The exported video: two captioned scenes, silent, no watermark"
+      },
+      "body": "We pasted the two-line script below into the editor above, split it into scenes, kept the default 9:16 frame at 720p, and exported. The player holds the actual file this site serves; the table lists what a media probe measured in it on 1 January 2027. Paste the same two lines into the editor and you should get the same shape of result: two scenes, three seconds each.\n\nThe numbers are not marketing rounding. Duration reads 5.999 seconds because the recorder stops on a frame boundary, and the file size is the exact byte count of the WebM this page serves. If your export of the same script differs slightly in size, that is normal — encoder output varies a little between browsers and machines, while the scene count, the timing and the frame should match.",
+      "table": {
+        "caption": "Measured export of the two-line script",
+        "columns": ["Check", "Measured result"],
+        "rows": [
+          {"cells": ["Scenes", "2, split on the blank line"]},
+          {"cells": ["Duration", "6.0 seconds (5.999 s measured)"]},
+          {"cells": ["Frame", "720 × 1280 pixels — 9:16 at the 720p setting"]},
+          {"cells": ["Frame rate", "15 fps"]},
+          {"cells": ["Container and codec", "WebM, VP8 video"]},
+          {"cells": ["File size", "1,374,108 bytes (about 1.3 MB)"]},
+          {"cells": ["Audio", "None — the export is silent"]},
+          {"cells": ["Watermark", "None"]},
+          {"cells": ["Account used", "None — exported as a signed-out visitor"]}
+        ]
+      }
+    },
+    {
+      "id": "free-comparison",
+      "title": "Free allowances: unlimited local exports vs cloud credits",
+      "body": "Most results for ai text to video free unlimited are cloud generators, and their free tiers are metered: credits per month, a watermark on every export, or a sign-up wall before the first download. This editor takes the other route — the video is rendered on your device, so exports are unlimited, unwatermarked and need no account. The trade-off is honest: cloud tools spend those credits generating AI pictures and voices; this editor does not generate either.\n\nWhy can a browser tool be unlimited when cloud tools meter every minute? Because there is no server bill per export: your device does the recording, so there is nothing to ration. Credits on cloud generators pay for the models that synthesize footage and speech — a different job from laying your words over backgrounds you already have.\n\nThe table compares the free tiers as their own pricing pages describe them, checked on 1 January 2027: [Fliki pricing](https://fliki.ai/pricing) and [Kapwing pricing](https://www.kapwing.com/pricing). Allowances change; follow the links before you rely on a number. No prices are quoted here, because this page is about what the free tiers let you finish.",
+      "table": {
+        "caption": "Free tiers compared, checked 2027-01-01",
+        "columns": ["Free tier", "What you can export", "Watermark", "Resolution", "Sign-up"],
+        "rows": [
+          {"cells": ["This editor", "Unlimited videos, rendered on your device", "None", "720p or 1080p", "Not required"]},
+          {"cells": ["Fliki Free", "3 credits a month — about 3 minutes of video; exports up to 5 minutes long", "Fliki watermark", "720p", "Required"]},
+          {"cells": ["Kapwing Free", "Unlimited exports up to 4 minutes each, 30 minutes a month in total; 10 one-time AI credits", "Kapwing watermark", "720p", "Required"]}
+        ]
+      }
+    },
+    {
+      "id": "honest-limits",
+      "title": "What it makes — and what it does not generate",
+      "body": "A free ai text to video tool should say plainly what arrives in your downloads folder. Here is the full contract, with nothing implied beyond it.",
+      "items": [
+        {"title": "Captioned scene videos", "body": "Your text becomes timed captions, scene by scene, over built-in animated backgrounds. Add your own photos or clips per scene and the captions ride on top of them."},
+        {"title": "Your media and your sound", "body": "Import images, video, music and narration you recorded yourself, then balance the levels. The editor mixes what you bring; it does not fetch stock media for you."},
+        {"title": "No AI-generated footage", "body": "Typing a prompt does not conjure new pictures. No model here synthesizes video frames from a description, so a script about a beach will not produce a beach — bring the beach photo yourself."},
+        {"title": "No synthetic voice", "body": "The editor does not read your script aloud. Narration is audio you record or upload; a script-only export, like the measured one above, is silent."}
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps: scenes, seconds, 9:16 or 16:9",
+      "body": "Your draft is kept in this browser: the script, the scene list, the frame and the output size survive a reload, so you can close the tab and finish later. Imported media files are not stored — after a reload, add them again before exporting.",
+      "steps": [
+        {"title": "Paste and split", "body": "Paste your script into the box. A blank line starts a new scene; Split into scenes turns each paragraph into a card you can retime, rewrite or delete. The Try sample preset is a safe first run."},
+        {"title": "Set seconds and shape", "body": "Each scene's duration sits in seconds right beside its input. Pick the frame for the destination: 9:16 for Shorts, Reels and TikTok, 16:9 for YouTube lessons, 1:1 for feeds. Output size — 720p or 1080p — lives under More options."},
+        {"title": "Preview, export, download", "body": "Play preview runs the whole cut with captions. Export video records it in real time with honest progress, and Cancel export stops cleanly. Download then saves the file — faceless-video.webm or faceless-video.mp4, matching the format your browser recorded."}
+      ]
+    },
+    {
+      "id": "export-checks",
+      "title": "Verify the export, recover from errors, start clean",
+      "body": "Check the file, not just the button. Play the download once: count the scenes, read every caption before it changes, and confirm the length and frame match what you set. The measured table above is what a passing export looks like for the two-line script.\n\nTwo failures, two messages. If the encoding script or its WebAssembly cannot load — a blocked request or a dropped connection — the editor says the export support could not load, asks you to check your connection and retry right where you are. Your script, scenes and output size stay untouched; a network failure is never a reason to lower the resolution. If loading succeeded but the recording itself fails, that is a different message, and retrying the export is still the first move.\n\nCancel export stops a recording you no longer want; nothing was uploaded at any point. And when you want a blank slate rather than a retry, Start over clears the script, the scenes, the settings and the saved draft in one deliberate click — it is the only control that discards your edit."
+    },
+    {
+      "id": "related",
+      "title": "Back to the editor, and a guide for each job",
+      "body": "The editor at the top of this page is the same one the [home page](/#film) opens with, and your draft is kept in this browser as you work. For a vertical Short built around one recorded action, follow [How to Make Faceless YouTube Shorts](/youtube-shorts/). Weighing generators that do synthesize pictures? The [free AI anime video generator](/free-ai-anime-video-generator/) guide says what those free tiers really give. Turning a thread into a video is the [Reddit story video maker](/reddit-story-video/) route, and slide-based lessons are covered in [training videos](/training-videos/). What the paid plans add is listed on [Pricing](/pricing/); nothing on this page needs them."
+    }
+  ],
+  "faq": [
+    {"question": "Is this AI text to video free unlimited?", "answer": "For turning text into captioned videos, yes: exports run on your device, with no credits, no monthly minute cap and no watermark. It is not an AI footage generator — it does not synthesize pictures or voices from your prompt, and the limits section above says exactly what it makes instead."},
+    {"question": "Do I need an account to download a video?", "answer": "No. The editor, the preview and the download all work as a signed-out visitor. Accounts exist for the paid plans, not for the free local export."},
+    {"question": "Does the export carry a watermark?", "answer": "No. The measured file above was exported without an account and carries no watermark. The optional Brand field under More options adds your own label only if you type something into it."},
+    {"question": "MP4 or WebM — which file do I get?", "answer": "Pick a preference under Format; the export keeps whatever your browser actually records, and the download names the real format. Both play in current browsers and upload to YouTube, TikTok and Instagram."},
+    {"question": "Why does my export ask me to check the connection?", "answer": "That message means the encoding support failed to load, not that your video is too big. Check the connection and press Export video again — your edit and output size are kept, and lowering the resolution is not the fix for a blocked download."},
+    {"question": "Can I publish these videos on YouTube or TikTok?", "answer": "Yes. There is no watermark and no claim on your export. You remain responsible for the rights to any photos, clips, music or narration you import; a script-only export over the built-in backgrounds carries nothing third-party."},
+    {"question": "Does my script or media get uploaded?", "answer": "No. The scenes are drawn and recorded on your device, and the export never passes through a server. That is also why the free tier can be unlimited: there is no per-video server cost to ration. Sign-in and the paid plans are separate from the local editor."}
+  ],
+  "ctas": [
+    {"label": "Add your script", "href": "#film"}
+  ],
+  "lastUpdated": "2027-01-01"
+}

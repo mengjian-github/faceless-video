@@ -267,6 +267,17 @@
       "navLabel": "Training videos",
       "lastModified": "2026-12-31",
       "canonical": "/training-videos/"
+    },
+    {
+      "path": "/ai/",
+      "contentKey": "ai",
+      "role": "tool_variant",
+      "title": "AI Text to Video Free Online — Unlimited, No Watermark",
+      "description": "Turn text into a downloadable video in your browser: unlimited exports, no watermark, no sign-up. Honest limits included — captioned scenes, not AI-generated footage.",
+      "index": true,
+      "navLabel": "AI text to video",
+      "lastModified": "2027-01-01",
+      "canonical": "/ai/"
     }
   ],
   "nav": [
@@ -281,6 +292,10 @@
     {
       "label": "AI Anime",
       "href": "/free-ai-anime-video-generator/"
+    },
+    {
+      "label": "AI text to video",
+      "href": "/ai/"
     },
     {
       "label": "Reddit story video",
@@ -984,6 +999,10 @@
         {
           "label": "YouTube Shorts",
           "href": "/youtube-shorts/"
+        },
+        {
+          "label": "AI text to video",
+          "href": "/ai/"
         },
         {
           "label": "Pricing",
