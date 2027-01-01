@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* Self-hosted copies of the site's two approved families (Google Fonts'
+   variable woff2, latin subset, weights 400-700 — the same files the
+   fonts.googleapis.com links served). Local files keep every page's load
+   event independent of a third-party host: a slow font CDN must never
+   leave a visitor staring at a page that has not finished loading. */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/public-sans-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: Figtree;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-var.woff2') format('woff2');
+}
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
    styles, anything else). The geometry is the platform's: app/frame.css

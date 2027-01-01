@@ -23,6 +23,11 @@ export default function AnalyticsTags() {
   useEffect(() => {
     if (isPreviewDeployment()) return;
 
+    // Append third-party tags only after the page's own load event: even an
+    // async script delays window.load while it fetches, so a slow analytics
+    // host must never hold up the page the visitor is waiting on. Event
+    // calls before the script exists are optional-chained no-ops in the kit.
+    const inject = () => {
     const tags = (siteConfig as typeof siteConfig & { analyticsTags?: AnalyticsTagIds }).analyticsTags ?? {};
     const safeId = (value: unknown) =>
       typeof value === "string" && /^[A-Za-z0-9_-]{3,64}$/.test(value) ? value : "";
@@ -80,6 +85,11 @@ export default function AnalyticsTags() {
     if (plausible?.src && plausible.domain) {
       appendOnce(plausible.src, { "data-domain": plausible.domain });
     }
+    };
+
+    if (document.readyState === "complete") inject();
+    else window.addEventListener("load", inject, { once: true });
+    return () => window.removeEventListener("load", inject);
   }, []);
 
   return null;
