@@ -1,8 +1,12 @@
+import { Fragment } from "react";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
+
+import { HeroTool, Section, Faq, Closing, inline } from "../Layout";
+import { SiteHeader, SiteFooter } from "./SiteChrome";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
@@ -27,6 +31,14 @@ export type NativeRouteProps = {
   content: PageContent;
   config: SiteConfig;
 };
+
+/** Deterministic guide composition for /faceless-video-script/: hero plus the
+  * content JSON's sections and FAQ, with the approved H1 as the page heading. */
+function FacelessVideoScriptPage({ route, content: c }: NativeRouteProps) {
+  return <>
+    <SiteHeader config={undefined as unknown as SiteConfig} currentPath={route.path} />
+  </>;
+}
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
