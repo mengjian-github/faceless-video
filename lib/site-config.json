@@ -269,6 +269,17 @@
       "canonical": "/training-videos/"
     },
     {
+      "path": "/faceless-video-script/",
+      "contentKey": "faceless-video-script",
+      "role": "guide",
+      "title": "Faceless Video Script: Write One and Turn It into a Video",
+      "description": "Copy a real three-scene faceless video script, paste it into the editor, split it into scenes, add your own shots, captions and timing, then export an MP4 — a full worked walkthrough.",
+      "index": true,
+      "navLabel": "Video script",
+      "lastModified": "2027-01-02",
+      "canonical": "/faceless-video-script/"
+    },
+    {
       "path": "/ai/",
       "contentKey": "ai",
       "role": "tool_variant",
@@ -308,6 +319,10 @@
     {
       "label": "Training videos",
       "href": "/training-videos/"
+    },
+    {
+      "label": "Video script",
+      "href": "/faceless-video-script/"
     },
     {
       "label": "Pricing",
