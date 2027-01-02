@@ -1,0 +1,175 @@
+{
+  "title": "Faceless Video Script: Write One and Turn It into a Video",
+  "description": "Copy a real three-scene faceless video script, paste it into the editor, split it into scenes, add your own shots, captions and timing, then export an MP4 — a full worked walkthrough.",
+  "h1": "Faceless Video Script: Write One, Then Make the Video",
+  "heroText": "A faceless video script is just a few short lines with an empty line between scenes. Paste one below into the editor, select Split into scenes, assign your own pictures or clips, check the captions and durations, and export a finished MP4. This page gives you a real three-scene faceless video script you can copy right now, then walks the whole path to a downloaded file.",
+  "ctas": [
+    {
+      "label": "Make a video",
+      "href": "/#editor",
+      "primary": true,
+      "action": "link"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-a-good-script",
+      "title": "What a good faceless video script looks like",
+      "body": "A faceless video script does not read like an essay. It reads like a shot list that someone can follow with the sound off. Each scene is one short paragraph that names what the viewer should see and, if needed, one instruction. The empty line between paragraphs is the whole trick: the editor on the [home page](/) uses it to split your words into scenes, so the same blank line that makes the script readable on paper is the one that builds the timeline.
+\n\nThree scenes are enough for a first faceless video script. The first scene sets the situation. The second shows the change or the problem. The third proves the result. That shape works for a desk fix, a recipe step, a screen recording and a short story alike, because every scene answers one question: what changed, why it mattered, and how someone can repeat it.",
+      "items": [
+        {
+          "title": "One idea per scene",
+          "body": "If a paragraph contains two actions, split it with an empty line. A scene that tries to say two things produces a caption that changes pages mid-scene and a cut that arrives at the wrong moment."
+        },
+        {
+          "title": "Write for the eyes first",
+          "body": "Every line in your faceless video script should describe something a camera or a screen can show. Abstract sentences like \"it felt different\" leave the editor nothing to put on screen except a caption over a moving background."
+        },
+        {
+          "title": "Keep lines short enough to read",
+          "body": "A caption is read at a glance while the picture moves. Aim for a sentence you can say in one breath. If a line needs a second breath, it is two scenes."
+        }
+      ]
+    },
+    {
+      "id": "the-script",
+      "title": "A three-scene faceless video script you can copy",
+      "body": "Here is a real faceless video script about a charging cable that keeps sliding behind a desk. Copy the three paragraphs exactly, including the empty lines between them, and keep them somewhere safe before pasting. Each paragraph becomes one scene, so you get a three-shot sequence with a beginning, a turn and a proof.",
+      "items": [
+        {
+          "title": "Scene 1 — the situation",
+          "body": "The plug keeps sliding behind the desk every time I let go of the cable."
+        },
+        {
+          "title": "Scene 2 — the change",
+          "body": "I clipped a small cable holder to the desk edge and pressed the cable into it."
+        },
+        {
+          "title": "Scene 3 — the proof",
+          "body": "Now the plug stays within reach, and the connector never disappears again."
+        }
+      ]
+    },
+    {
+      "id": "paste-and-split",
+      "title": "Step 1 — paste the faceless video script and split into scenes",
+      "body": "Open the editor and find the script box labeled Your script. Paste the three paragraphs. Before you touch anything else, keep a copy of the original faceless video script in a separate note: splitting creates a new sequence, and the built-in sample can replace what is in the box.
+\n\nSelect Split into scenes. You should see three numbered entries. Each one carries its paragraph as the caption. If you see one scene instead of three, the empty lines did not survive the paste — some note apps collapse double newlines. Re-copy from the original and check that a full empty line sits between the paragraphs, not just a line break. A single return inside a paragraph keeps its words together in one scene, which is exactly why blank lines, not single breaks, are the separator.",
+      "steps": [
+        {
+          "title": "Paste all three paragraphs at once",
+          "body": "Paste the whole faceless video script in one action rather than one paragraph at a time, so the empty lines arrive together and the split produces the right count on the first try."
+        },
+        {
+          "title": "Check the scene count",
+          "body": "Three paragraphs with empty lines between them should produce Scenes (3). Any other number means a blank line was lost or an extra one crept in."
+        },
+        {
+          "title": "Read each caption",
+          "body": "Open every numbered scene and check that Caption text matches its paragraph. Fix a typo on the scene itself so the timeline stays in place."
+        }
+      ]
+    },
+    {
+      "id": "assign-your-material",
+      "title": "Step 2 — assign your own material to each scene",
+      "body": "A faceless video script becomes a video when each scene gets a picture or a clip. Take or gather one shot per scene before importing: the loose cable slipping behind the desk edge, the clip being pressed onto the cable, and the plug resting within reach. Photograph from the same side of the desk so the three shots read as one sequence, and keep the important object above the lower part of the frame where the caption sits.
+\n\nUse Choose files to import all three in one batch. Then open each numbered scene and check Visual for this scene. Import order is not assignment order; the editor can fill empty positions in sequence, but only looking at each scene confirms the right picture arrived. If scene two shows the finished fix too early, pick the correct file there. Use the arrow buttons to move a whole scene when its caption should travel with it. If a scene has no footage yet, leave it on the built-in moving background — a faceless video script rehearsed text-only still proves the pacing before you commit a single photo. When one of your shots needs movement you cannot film, the [free AI anime video generator](/free-ai-anime-video-generator/) guide explains how to judge a generated clip before relying on it.",
+      "items": [
+        {
+          "title": "Give files recognizable names",
+          "body": "Name the shots scene1, scene2 and scene3 before importing. In a batch of similar desk photos, filenames are the fastest way to check each assignment."
+        },
+        {
+          "title": "Check a clip's start point",
+          "body": "For a video clip whose useful action starts one second in, set Clip start offset to one on that scene. A still picture has no source time to skip."
+        },
+        {
+          "title": "Recheck after any swap",
+          "body": "Replacing a picture does not move the caption. Open the scene, confirm the words still describe the new shot, then continue."
+        }
+      ]
+    },
+    {
+      "id": "captions-and-durations",
+      "title": "Step 3 — set captions, durations and the voice track",
+      "body": "The editor draws each scene's paragraph onto the frames as its caption, so a faceless video script that reads well needs no transcription step. Check the text in a phone-sized preview: a long line can wrap onto a second page inside one scene, and a direction landing on the last page is easy to miss. Shorten the sentence or give the detail its own scene rather than shrinking the text.
+\n\nNow set each scene's duration. Say each caption aloud at a conversational pace and time it. For this script, three, four and five seconds give a twelve-second total: the first line settles by three, the fix holds for four, and the final proof has time to breathe before twelve. The boxes take individual lengths, not cumulative start times. Check the total under the preview, then select Play preview and watch the second picture arrive with the words, not before them.
+\n\nIf you record a voice take, import it and check which track it landed on. The first audio file can appear under Music track even when the filename says voice. Clear that assignment and put the take on narration. A single continuous take keeps your recorded pauses; separate takes per line go in each scene's own narration slot. Listen past the last spoken word — silence there means the recording sits on the right track. When the pictures work but the sound needs work, the [video voice editing](/video-voice-editing/) guide has a listening test that helps.",
+      "steps": [
+        {
+          "title": "Read the captions on mute",
+          "body": "Play the sequence without sound. A viewer should follow what was wrong, what changed and what the result proves from the captions and pictures alone."
+        },
+        {
+          "title": "Set 3, 4 and 5 seconds",
+          "body": "Enter each scene's own length, confirm the twelve-second total, and rewatch the two cut points. Move a second between scenes rather than stretching one shot."
+        },
+        {
+          "title": "Assign narration once",
+          "body": "One continuous take on the overall narration track, or per-line takes in the scene slots — never the same file in both places, or the voice doubles."
+        }
+      ]
+    },
+    {
+      "id": "export-mp4",
+      "title": "Step 4 — export the MP4 and check it outside the editor",
+      "body": "With the sequence timed and the tracks assigned, choose Export video and wait for the download link with its file type. Browsers produce MP4 or WebM depending on the encoder available on the device; if your destination requires MP4, confirm the extension before recording a whole series, because renaming the file does not convert it. A six-second portrait test in Chrome has produced a 720 by 1280 WebM, so check your own output rather than assuming.
+\n\nOpen the downloaded file in a separate player, not just the preview. Scrub across the first cut at three seconds and the second at seven. Watch the last frame — the plug should still be visible within reach before the video ends. If the export fails, keep the tab open: the edit stays in place while you check the connection and the input files, and a retry usually finishes where the first attempt stopped. Keep the original faceless video script, the media files and a note of the scene lengths together in one folder so the cut can be rebuilt anywhere.",
+      "items": [
+        {
+          "title": "Confirm the format first",
+          "body": "Export the shortest possible test before committing to a long render, especially on a phone. Check the extension and playback on the device you plan to publish from."
+        },
+        {
+          "title": "Watch the joins",
+          "body": "If the second picture arrives while you are still saying the first line, shorten scene one by a second and re-export that section only."
+        },
+        {
+          "title": "Keep a rebuildable project",
+          "body": "The browser draft remembers scene settings but not the media files. Keep your shots, voice take and the faceless video script itself in the same folder as the export."
+        }
+      ]
+    },
+    {
+      "id": "reuse-and-variants",
+      "title": "Turn one script into a repeatable process",
+      "body": "Once this three-scene faceless video script exports cleanly, reuse its shape with new subjects: a plant label that will not fade, a drawer that sticks, an earbud cable that tangles. Keep the three questions in every faceless video script you write. What changed? Why did it matter? How can someone repeat it? Swap only the nouns and the shots, keep the empty lines, and the same twelve-second rhythm carries the new story.
+\n\nDifferent destinations want different shapes from the same script. For a vertical short built from still photographs, the [faceless YouTube Shorts](/youtube-shorts/) guide follows a three-act photo sequence through the same editor step by step, including the safe-zone checks a tall crop demands. And when you are ready to run the split yourself, the [faceless video editor on the home page](/) is waiting with your script box and the Split into scenes button — paste, split, assign, time, and export your first MP4 in one sitting.",
+      "items": [
+        {
+          "title": "Scale the pattern up",
+          "body": "A five-shot version adds a second problem and a second fix between scenes one and three. Keep each addition as its own blank-line-separated paragraph."
+        },
+        {
+          "title": "Adapt for screen recordings",
+          "body": "Replace the cable with a button and the clip with a click result. Hold the new view long enough for its heading to be read before the cut."
+        },
+        {
+          "title": "Compare two cuts before replacing",
+          "body": "Save the first export under a name that records its timing, make a second with different scene lengths, and watch both without sound. Keep the one a new viewer follows faster."
+        }
+      ]
+    }
+  ],
+  "lastUpdated": "2027-01-02",
+  "faq": [
+    {
+      "question": "How long should a faceless video script be?",
+      "answer": "Three to six short paragraphs with an empty line between them is a strong start. At three to five seconds per scene that gives a nine to thirty second video, long enough to prove the idea and short enough to check in one sitting."
+    },
+    {
+      "question": "Do the blank lines really control the scenes?",
+      "answer": "Yes. Split into scenes uses empty lines as the separator, so each paragraph becomes one scene with its own caption. A single line break inside a paragraph keeps its sentences together in the same scene."
+    },
+    {
+      "question": "Can I get an MP4 from the export?",
+      "answer": "The editor saves the container your browser can encode reliably, which is MP4 or WebM depending on the device. Export a short test first and check the file extension and playback before producing a whole series."
+    },
+    {
+      "question": "Does the editor write the script for me?",
+      "answer": "No. The editor turns the faceless video script you paste into timed, captioned scenes and mixes in your own media and voice. The words stay yours, which keeps the pacing and the final wording under your control."
+    }
+  ]
+}
